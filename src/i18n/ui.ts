@@ -152,7 +152,7 @@ const en = {
       { role: 'Web Designer', org: 'Freelance', dates: 'Jul 2022 — Present', text: 'Websites for local and international clients, managing requirements, scope and delivery.' },
     ],
     education: [
-      { title: 'Information Systems Engineering', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Since 2023 · Fifth year, expected graduation 2027' },
+      { title: 'Information Systems Engineering', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Since 2023 · Fifth year' },
       { title: 'Front-End Development with React', org: 'Coderhouse', dates: '2022 — 2023 · Course' },
     ],
     learning:
@@ -365,7 +365,7 @@ const es: UI = {
       { role: 'Diseñadora Web', org: 'Freelance', dates: 'Jul 2022 — Actualidad', text: 'Sitios web para clientes locales e internacionales, gestionando requisitos, alcance y entrega.' },
     ],
     education: [
-      { title: 'Ingeniería en Sistemas de Información', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Desde 2023 · Quinto año, egreso previsto en 2027' },
+      { title: 'Ingeniería en Sistemas de Información', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Desde 2023 · Quinto año' },
       { title: 'Desarrollo Front-End con React', org: 'Coderhouse', dates: '2022 — 2023 · Curso' },
     ],
     learning:

@@ -12,7 +12,7 @@ Everything on the site was written from: Sofía's brief, `Sofia_Giraudo_Resume_U
 | Congenia, Sahade | “Professional work at Grupo EON” | Confirmed by the CV (“Selected projects: Congenia Ingeniería (Grupo EON) · Sahade Hotel (Grupo EON)”). Exact share of design vs. build should be checked. |
 | Creación Urbana | “Portfolio project” | From the CV. Public repo `sophiagiraudo/creacion-urbana`. |
 | AI safety course | “Since November 2026 … Technical AI Safety course run by BAISH in Córdoba, based on BlueDot Impact's curriculum” | Taken from `Downloads/resumen-curso-technical-ai-safety.md` (start 4/11/2026). Completion status deliberately not stated. |
-| Education | “Fifth year, expected graduation 2027” | From the brief. The CV says “fourth year completed”: both are consistent, confirm wording. |
+| Education | “Fifth year” (no graduation date) | Confirmed by Sofía (10 Dec 2026). |
 | Experience | “five years delivering digital projects” | Brief wording; CV says “nearly five years”. |
 
 ## Deliberately left out

@@ -587,6 +587,8 @@ a:hover .scroller--hover > img, a:focus-visible .scroller--hover > img, .frame .
 .tt-char > span::after { content: attr(data-c); position: absolute; left: 0; top: 100%; color: var(--accent); }
 a:hover .tt-char > span, a:focus-visible .tt-char > span { transform: translateY(-100%); }
 .type-tile__tag { position: absolute; top: 12px; left: 12px; font-size: 0.75rem; font-weight: 520; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-2); transition: background-color 0.5s, color 0.5s, border-color 0.5s; }
+/* the Figma label sitting on a screenshot */
+.tile__tag { z-index: 2; background: var(--surface); border-color: var(--line); }
 a:hover .type-tile__tag { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .type-tile__lines {
   position: absolute; inset: 0; z-index: -1; opacity: 0.6;

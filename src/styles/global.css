@@ -257,14 +257,17 @@ ul, ol { padding: 0; list-style: none; }
   opacity: 0; transition: opacity 1.2s var(--ease-out);
 }
 .hero__field.is-on { opacity: 1; }
-/* the same warm glow as the footer, drifting behind the right side of the hero */
+/* the footer's glow, turned upside down: a warm light spilling in from the top-right edge,
+   not a round blob */
 .hero__glow {
-  position: absolute; z-index: 0; pointer-events: none; top: -6%; right: -6%; width: min(78vw, 1350px); height: min(92svh, 900px);
+  position: absolute; z-index: 0; pointer-events: none; top: -40px; right: -80px; width: calc(100% + 80px); height: min(115svh, 1100px);
   background:
-    radial-gradient(48% 46% at 66% 52%, #ffa21a 0%, #f66f00 40%, rgb(246 111 0 / 0) 74%),
-    radial-gradient(34% 34% at 30% 78%, rgb(255 140 30 / 0.7) 0%, rgb(255 140 30 / 0) 70%),
-    radial-gradient(60% 46% at 80% 8%, rgb(224 74 0 / 0.75) 0%, rgb(224 74 0 / 0) 70%);
-  filter: blur(14px);
+    radial-gradient(42% 58% at 80% -4%, #ffa21a 0%, #f66f00 38%, rgb(246 111 0 / 0) 72%),
+    radial-gradient(26% 48% at 104% 34%, rgb(255 140 30 / 0.75) 0%, rgb(255 140 30 / 0) 70%),
+    radial-gradient(60% 30% at 58% -12%, rgb(224 74 0 / 0.8) 0%, rgb(224 74 0 / 0) 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.75) 35%, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.75) 35%, transparent 78%);
+  filter: blur(10px); transform-origin: 80% 0;
 }
 :root[data-theme='dark'] .hero__glow { opacity: 0.85; }
 @media (prefers-reduced-motion: no-preference) {
@@ -272,7 +275,7 @@ ul, ol { padding: 0; list-style: none; }
   .js .hero__glow { animation: glow-in 2.2s var(--ease-out) both, glow-drift 14s ease-in-out 2.2s infinite alternate; animation-delay: calc(var(--intro-delay) + 0.3s), calc(var(--intro-delay) + 2.5s); }
 }
 @keyframes glow-in { from { opacity: 0; transform: scale(0.85); } }
-@media (max-width: 767px) { .hero__glow { width: 130vw; height: 44svh; top: -16%; right: -55%; opacity: 0.75; } }
+@media (max-width: 767px) { .hero__glow { height: 62svh; opacity: 0.8; background-size: 170% 100%; background-position: 100% 0; } }
 .hero__body { row-gap: 2rem; align-items: end; padding-top: clamp(1.5rem, 6vh, 4.5rem); }
 .hero__title { grid-column: 1 / -1; }
 .hero__title .w { display: inline-block; }
@@ -358,6 +361,8 @@ a:hover .round-arrow { background: var(--accent); border-color: var(--accent); c
 /* ---------- hero name: SEN · V · AI · IS as seven columns ---------- */
 .hero__eyebrow::before { display: none; }
 .hname__letters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); user-select: none; }
+/* the name goes out of focus as you scroll past it, as the first version of the hero did */
+.js .hname__letters { filter: blur(calc(var(--defocus, 0) * 18px)); opacity: calc(1 - var(--defocus, 0) * 0.55); }
 .js .hname__letters { border-bottom: 0; }
 .hname__l {
   display: block; text-align: center; font-size: calc((min(100vw, var(--max)) - 2 * var(--margin)) * 0.16); font-weight: 640;
@@ -417,22 +422,11 @@ a:hover .round-arrow { background: var(--accent); border-color: var(--accent); c
   height: calc(var(--zh, 58svh) + (100svh - var(--zh, 58svh)) * var(--p));
   border-radius: calc(14px * (1 - var(--p)));
 }
-@media (max-width: 767px) { .js .zoom { --zw: calc(100vw - 2 * var(--margin)); --zh: 46svh; } }
+/* ISOTHERM starts big, so there is no empty band between it and PRISM */
+.js .zoom { --zw: 76vw; --zh: 74svh; margin-top: calc(var(--section) * -0.5); }
+@media (max-width: 767px) { .js .zoom { --zw: calc(100vw - 2 * var(--margin)); --zh: 66svh; } }
 .zoom__media { position: absolute; inset: 0; }
 .zoom__frame { z-index: 1; }
-/* what senvais means runs past above ISOTHERM, until the frame covers it */
-.zoom__band {
-  display: flex; overflow: hidden; white-space: nowrap; margin: 0 0 1.5rem; width: 100%; pointer-events: none;
-  font-size: clamp(2.2rem, min(6.4vw, 11svh), 7.5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1.1;
-}
-.js .zoom__band { position: absolute; left: 0; top: calc((100svh - var(--zh, 58svh)) / 4); margin: 0; transform: translateY(-50%); opacity: calc(1 - var(--p) * 2); }
-.zoom__run { display: flex; align-items: center; flex: none; }
-.zoom__run > span { padding-inline: 0.32em; }
-.zoom__run > .serif { color: var(--accent); font-size: 1.08em; padding-bottom: 0.06em; }
-.zoom__run > i { flex: none; width: 0.2em; height: 0.2em; border-radius: 50%; background: var(--ink); }
-@media (prefers-reduced-motion: no-preference) { .zoom__run { animation: band-run 46s linear infinite; } }
-@keyframes band-run { to { transform: translateX(-100%); } }
-@media (max-width: 767px) { .zoom__band { font-size: 11vw; } }
 .zoom__media .scroller, .zoom__media > img, .zoom__desk, .zoom__mob { display: block; width: 100%; height: 100%; }
 .zoom__mob { display: none; }
 @media (max-width: 767px) { .zoom__media:has(.zoom__mob) .zoom__desk { display: none; } .zoom__mob { display: block; } }
@@ -459,7 +453,6 @@ a:hover .round-arrow { background: var(--accent); border-color: var(--accent); c
   .js .zoom__sticky { position: static; height: auto; padding: var(--section) var(--margin) 0; }
   .js .zoom__frame { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 14px; }
   .js .zoom__cap > span { opacity: 1; transform: none; }
-  .js .zoom__band { position: static; transform: none; opacity: 1; margin-bottom: 1.5rem; }
 }
 
 /* ---------- words light up as you read (scroll) ---------- */

@@ -96,6 +96,22 @@ if ('IntersectionObserver' in window && !reduced.matches) {
   });
 } else reveals.forEach((el) => el.classList.add('is-in'));
 
+/* ---------- hero name: out of focus as it scrolls up past the middle of the screen ---------- */
+const hname = $('.hname');
+if (hname) {
+  const letters = $('.hname__letters', hname) || hname;
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    if (reduced.matches) return;
+    const r = letters.getBoundingClientRect(), from = innerHeight * 0.5;
+    const p = Math.min(1, Math.max(0, (from - r.top) / (from + r.height * 0.5)));
+    hname.style.setProperty('--defocus', (p * p).toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+}
+
 /* ---------- name story: SEN · V · AI · IS ---------- */
 const story = $('[data-story]');
 if (story) {
@@ -298,6 +314,7 @@ if (field) {
   const wctx = wave.getContext('2d')!;
   const WS = 6; // the gradient is drawn small and scaled up: it is soft anyway
   let w = 0, h = 0, dpr = 1, cell = 100, span = 1, left = 0, top = 0, jmin = 0, imin = 0, cols = 0, rows = 0;
+  let stopRow = -1, stopY = 0; // the grid ends at the top of the name: no lines behind the letters
   let heat = new Float32Array(0), want = new Float32Array(0);
   let line = 'rgba(15,15,14,0.09)', ink = '#0d0d0c', pale = '#e4e1d9';
   let dark = new Uint8Array(0);
@@ -321,6 +338,7 @@ if (field) {
     left = ab ? ab.left - hb.left : 0;
     top = ab ? ab.bottom - hb.top : h; // a line runs along the foot of the letters
     jmin = -Math.ceil(left / cell); imin = -Math.ceil(top / cell);
+    stopRow = ab ? Math.floor((ab.top - hb.top + 2 - top) / cell) : -1; stopY = top + stopRow * cell;
     cols = Math.ceil((w - left) / cell) - jmin; rows = Math.ceil((h - top) / cell) - imin;
     heat = new Float32Array(cols * rows); want = new Float32Array(cols * rows); dark = new Uint8Array(cols * rows);
     const rects = (els: HTMLElement[]) => els.map((el) => el.getBoundingClientRect());
@@ -338,7 +356,7 @@ if (field) {
   const cellAt = (x: number, y: number) => {
     const c = Math.floor((x - left) / cell) - jmin, r = Math.floor((y - top) / cell) - imin;
     // nothing lights from the row of letters down: the letters have their own waves
-    return c >= 0 && c < cols && r >= 0 && r + imin < -1 ? r * cols + c : -1;
+    return c >= 0 && c < cols && r >= 0 && r + imin < stopRow ? r * cols + c : -1;
   };
   const letterCol = (x: number) => { const j = Math.floor((x - left) / cell) * span; return x >= left && j >= 0 && j < 7 ? j : -1; };
 
@@ -390,8 +408,8 @@ if (field) {
     }
     // grid lines on top
     ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath();
-    for (let c = 0; c <= cols; c++) { const x = Math.round(left + (c + jmin) * cell) + 0.5; if (x > 0 && x < w) { ctx.moveTo(x, 0); ctx.lineTo(x, h); } }
-    for (let r = 0; r <= rows; r++) { const y = Math.round(top + (r + imin) * cell) + 0.5; if (y > 0 && y < h) { ctx.moveTo(0, y); ctx.lineTo(w, y); } }
+    for (let c = 0; c <= cols; c++) { const x = Math.round(left + (c + jmin) * cell) + 0.5; if (x > 0 && x < w) { ctx.moveTo(x, 0); ctx.lineTo(x, stopY); } }
+    for (let r = 0; r <= rows; r++) { const y = Math.round(top + (r + imin) * cell) + 0.5; if (y > 0 && y < h && y <= stopY + 1) { ctx.moveTo(0, y); ctx.lineTo(w, y); } }
     ctx.stroke();
     return any;
   }
@@ -400,7 +418,7 @@ if (field) {
     const dt = last ? Math.min(64, t - last) : 16; last = t;
     // nobody pointing (phones, or a still mouse): a square lights up now and then
     if (!reduced.matches && t - lastMove > 2500 && t > nextBlink) {
-      const n = (Math.random() * Math.max(0, -1 - imin) * cols) | 0; if (n < want.length) want[n] = 0.85; nextBlink = t + 650 + Math.random() * 700;
+      const n = (Math.random() * Math.max(0, stopRow - imin) * cols) | 0; if (n < want.length) want[n] = 0.85; nextBlink = t + 650 + Math.random() * 700;
     }
     const any = draw(t, dt);
     if (running && (any || !reduced.matches)) raf = requestAnimationFrame(loop); else { running = false; last = 0; }

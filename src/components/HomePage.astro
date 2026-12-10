@@ -76,9 +76,6 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
 
   <section class="zoom" data-zoom aria-labelledby="zoom-title">
     <div class="zoom__sticky">
-      <p class="zoom__band" aria-hidden="true">
-        {[0, 1].map(() => <span class="zoom__run">{t.name.parts.map((p, i) => <Fragment><span class:list={{ serif: i % 2 }}>{p.title}</span><i></i></Fragment>)}</span>)}
-      </p>
       <div class="zoom__frame">
         <span class="zoom__media">
           {isoFull ? <Fragment>

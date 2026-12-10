@@ -14,13 +14,15 @@ const t = ui[locale];
 const n = String(projects.indexOf(p) + 1).padStart(2, '0');
 const tag = p.link.type === 'prototype' ? t.work.protoTile : t.work.figmaTile;
 const sizes = p.size === 'm' ? '(min-width: 768px) 33vw, 100vw' : '(min-width: 768px) 58vw, 100vw';
-const full = hasShot(`${p.slug}-full`);
+// Figma projects keep the typographic tile in grids; their screens live on the case page.
+const figma = p.group === 'design';
+const full = !figma && hasShot(`${p.slug}-full`);
 ---
 <a class={`tile tile--${p.size}`} href={href(locale, `work/${p.slug}/`)} data-reveal="wipe" style={`--d:${(i % 3) * 110}ms`}>
   <div class="frame">
     {full && p.cover
       ? <Scroller src={`${p.slug}-full`} alt={p.cover.alt[locale]} locale={locale} sizes={sizes} />
-      : p.cover ? <Shot src={p.cover.src} alt={p.cover.alt[locale]} sizes={sizes} />
+      : p.cover && !figma ? <Shot src={p.cover.src} alt={p.cover.alt[locale]} sizes={sizes} />
       : <TypeTile name={p.name} tag={tag} small={p.size === 'm'} />}
   </div>
   <div class="tile__meta">

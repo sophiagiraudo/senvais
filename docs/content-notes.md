@@ -26,3 +26,7 @@ Everything on the site was written from: Sofía's brief, `Sofia_Giraudo_Resume_U
 - Facts come from their READMEs and case studies. Both are described as self-initiated and AI-assisted (Claude Code), with Sofía's direction and review decisions as documented in the repos.
 - PRISM: “does not evaluate model safety, run its own tests or train models” is stated explicitly.
 - ISOTHERM: “all data is simulated for a fictional city, Port Calder” is stated on the case study and in the summary context.
+
+## Figma screens (2026-12-10)
+
+Sofía asked for real screens on the Figma case studies (Cruz Roja, Docapoint, IMPULSA, Peusso). They were captured from the public Figma links on 2026-12-10; the "screens only with permission" notes were removed. Grid tiles for these projects stay typographic. Docapoint's mockup footer shows the contact details written in the design file.

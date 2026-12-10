@@ -14,7 +14,7 @@ const a = t.about;
   <div class="wrap grid about-grid" style="padding-bottom:var(--section)">
     <div class="about-main">
       <div class="block">
-        <p class="founder__quote" style="font-size:clamp(1.5rem,1.1rem + 1.6vw,2.6rem)" data-bp><em>{a.interest}</em></p>
+        <p class="founder__quote founder__quote--long" data-bp>{a.interest.split('*').map((part, i) => (i % 2 ? <em>{part}</em> : part))}</p>
         <p class="muted" style="margin-top:1.5rem;max-width:60ch">{a.studioNote}</p>
       </div>
       <section class="block" aria-labelledby="xp">

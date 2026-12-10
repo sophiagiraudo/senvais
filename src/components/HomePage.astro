@@ -85,7 +85,7 @@ const prismFull = hasShot('prism-full');
   <section class="section founder" aria-labelledby="founder-title">
     <div class="wrap grid founder__grid">
       <p class="label founder__label" id="founder-title">{t.about.label}</p>
-      <p class="founder__quote" data-bp>{t.about.lead.split('.')[0]}. <em>{interest}</em></p>
+      <p class="founder__quote founder__quote--long" data-bp>{t.about.lead.split('.')[0]}. <span class="founder__quote-rest">{interest.split('*').map((part, i) => (i % 2 ? <em>{part}</em> : part))}</span></p>
       <div class="founder__side">
         <p class="muted">{t.about.studioNote}</p>
         <div class="btn-row">

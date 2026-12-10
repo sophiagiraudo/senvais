@@ -15,7 +15,7 @@ interface Props {
 const { locale, title, description, current, image = 'og.png' } = Astro.props;
 const t = ui[locale];
 const path = pagePath(Astro.url.pathname);
-const pageTitle = title ? `${title} — senvais.` : `senvais. — ${t.meta.descriptor}`;
+const pageTitle = title ? `${title} · senvais.` : `senvais. · ${t.meta.descriptor}`;
 const desc = description ?? t.meta.description;
 const canonical = new URL(href(locale, path), Astro.site).toString();
 const nav = [
@@ -90,7 +90,7 @@ const nav = [
         </nav>
         <div class="tools drop" style="--h:6">
           <button class="tool hide-sm" type="button" data-blueprint-toggle aria-pressed="false" title={t.a11y.blueprint}>
-            <Icon name="grid" /><span>{t.controls.blueprint}</span><span class="sr-only">— {t.a11y.blueprint}</span>
+            <Icon name="grid" /><span>{t.controls.blueprint}</span><span class="sr-only">: {t.a11y.blueprint}</span>
           </button>
           <button class="tool" type="button" data-theme-toggle aria-label={t.a11y.theme} title={t.a11y.theme}>
             <Icon name="moon" class="theme-icon--light" /><Icon name="sun" class="theme-icon--dark" />
@@ -118,7 +118,7 @@ const nav = [
       </nav>
       <div class="menu__tools">
         <button class="tool" type="button" data-blueprint-toggle aria-pressed="false">
-          <Icon name="grid" /><span>{t.controls.blueprint}</span><span class="sr-only">— {t.a11y.blueprint}</span>
+          <Icon name="grid" /><span>{t.controls.blueprint}</span><span class="sr-only">: {t.a11y.blueprint}</span>
         </button>
         <div class="lang" role="group" aria-label={t.a11y.language}>
           <a href={href('en', path)} hreflang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
@@ -177,11 +177,11 @@ const nav = [
       <h2>{t.blueprint.title}</h2>
       <p>{t.blueprint.body}</p>
       <dl>
-        <dt>{t.blueprint.viewport}</dt><dd data-bp-vp>—</dd>
-        <dt>{t.blueprint.layout}</dt><dd data-bp-layout data-l-mobile={t.blueprint.mobile} data-l-tablet={t.blueprint.tablet} data-l-desktop={t.blueprint.desktop}>—</dd>
-        <dt>{t.blueprint.columns}</dt><dd data-bp-cols>—</dd>
-        <dt>{t.blueprint.scrolled}</dt><dd data-bp-scroll>—</dd>
-        <dt>{t.blueprint.pointer}</dt><dd data-bp-pointer>—</dd>
+        <dt>{t.blueprint.viewport}</dt><dd data-bp-vp>·</dd>
+        <dt>{t.blueprint.layout}</dt><dd data-bp-layout data-l-mobile={t.blueprint.mobile} data-l-tablet={t.blueprint.tablet} data-l-desktop={t.blueprint.desktop}>·</dd>
+        <dt>{t.blueprint.columns}</dt><dd data-bp-cols>·</dd>
+        <dt>{t.blueprint.scrolled}</dt><dd data-bp-scroll>·</dd>
+        <dt>{t.blueprint.pointer}</dt><dd data-bp-pointer>·</dd>
       </dl>
       <div class="bp-swatches"><i style="background:var(--paper)"></i><i style="background:var(--surface)"></i><i style="background:var(--ink-2)"></i><i style="background:var(--ink)"></i><i style="background:var(--accent)"></i></div>
       <button type="button" data-blueprint-off>{t.blueprint.exit}</button>

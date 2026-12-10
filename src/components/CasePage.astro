@@ -35,6 +35,7 @@ const tag = p.link.type === 'prototype' ? t.work.protoTile : t.work.figmaTile;
 const full = hasShot(`${p.slug}-full`);
 const fullM = hasShot(`${p.slug}-full-m`);
 const host = new URL(p.link.url).host.replace(/^www\./, '');
+const isFigma = p.group === 'design';
 ---
 <Base locale={locale} title={p.name} description={p.summary[locale]} current="work">
   <article>
@@ -64,7 +65,7 @@ const host = new URL(p.link.url).host.replace(/^www\./, '');
             ? <figure class="browser" data-bp>
                 <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{host}</span></div>
                 <div class="browser__view"><Scroller src={`${p.slug}-full`} alt={`${t.scroller.label} ${p.name}. ${p.cover.alt[locale]}`} locale={locale} mode="auto" sizes="100vw" eager /></div>
-                <figcaption>{t.scroller.full}</figcaption>
+                <figcaption>{isFigma ? t.scroller.fullFigma : t.scroller.full}</figcaption>
               </figure>
             : p.cover
             ? <div class="frame" data-bp><Shot src={p.cover.src} alt={p.cover.alt[locale]} sizes="100vw" eager /></div>
@@ -104,7 +105,7 @@ const host = new URL(p.link.url).host.replace(/^www\./, '');
           <div class="gallery-mobile" style="margin-top:clamp(1.5rem,3vw,2.5rem)">
             {fullM && (
               <figure data-reveal>
-                <div class="phone"><Scroller src={`${p.slug}-full-m`} alt={`${t.scroller.label} ${p.name} — ${t.scroller.mobile}`} locale={locale} mode="auto" sizes="(min-width: 768px) 22vw, 45vw" /></div>
+                <div class="phone"><Scroller src={`${p.slug}-full-m`} alt={`${t.scroller.label} ${p.name}, ${t.scroller.mobile}`} locale={locale} mode="auto" sizes="(min-width: 768px) 22vw, 45vw" /></div>
                 <figcaption class="small muted" style="margin-top:.6rem">{t.scroller.mobile}</figcaption>
               </figure>
             )}
@@ -116,7 +117,7 @@ const host = new URL(p.link.url).host.replace(/^www\./, '');
             ))}
           </div>
         )}
-        {capturedDate && <p class="cs-captured">{c.capture} {capturedDate}.</p>}
+        {capturedDate && <p class="cs-captured">{isFigma ? c.captureFigma : c.capture} {capturedDate}.</p>}
       </section>
     )}
 

@@ -27,7 +27,7 @@ const en = {
   nav: { studio: 'Studio', work: 'Work', lab: 'Lab', about: 'About', contact: 'Contact', menu: 'Menu', close: 'Close' },
   controls: { blueprint: 'Blueprint', on: 'On', off: 'Off' },
   dock: { text: 'See how this page is built', hint: 'Turn on the blueprint view', key: 'or press', hide: 'Hide this tip' },
-  scroller: { full: 'The whole page, as it looks live', mobile: 'On a phone', pause: 'Pause', play: 'Play', label: 'Scrolling preview of' },
+  scroller: { full: 'The whole page, as it looks live', fullFigma: 'The whole page, as designed in Figma', mobile: 'On a phone', pause: 'Pause', play: 'Play', label: 'Scrolling preview of' },
   blueprint: {
     title: 'Blueprint view',
     body: 'The grid, sizes and spacing behind this page, measured live in your browser.',
@@ -110,7 +110,7 @@ const en = {
     label: 'Studio',
     title: 'What the studio does',
     intro:
-      'SENVAIS is a one-person studio. I take a product from a rough idea to a working, tested interface — and I can build it, not only draw it.',
+      'SENVAIS is a one-person studio. I take a product from a rough idea to a working, tested interface, and I can build it, not only draw it.',
     servicesTitle: 'Services',
     services: [
       { title: 'Product strategy', text: 'Turning a vague idea into a clear problem, a focused scope and a first version worth building.' },
@@ -137,9 +137,9 @@ const en = {
     title: 'Sofía Giraudo',
     role: 'Founder · product & UI/UX designer',
     lead:
-      'I’m a designer and Information Systems Engineering student from Córdoba, Argentina. For five years I’ve been delivering digital projects — websites, interfaces and prototypes — from first requirements to launch.',
+      'I’m a designer and Information Systems Engineering student from Córdoba, Argentina. For five years I’ve been delivering digital projects (websites, interfaces and prototypes) from first requirements to launch.',
     interest:
-      'I’m particularly interested in designing intuitive, trustworthy digital products at the intersection of human-centered design, engineering and AI, including AI safety and evaluation.',
+      'I’m particularly interested in designing *intuitive, trustworthy digital products* at the intersection of human-centered design, engineering and AI, including AI safety and evaluation.',
     studioNote:
       'SENVAIS is my independent studio. It is just me: there is no team behind it. Work I did for employers and clients is shown with its original context.',
     experienceTitle: 'Experience',
@@ -148,14 +148,14 @@ const en = {
     languagesTitle: 'Languages',
     present: 'Present',
     experience: [
-      { role: 'WordPress Developer', org: 'Government of the Province of Córdoba', dates: 'Jul 2026 — Present', text: 'Websites and landing pages for public campaigns and events; contributing to the redesign of the government portal’s structure and navigation.' },
-      { role: 'Senior Web Designer / WordPress Developer', org: 'Grupo EON', dates: 'Nov 2022 — Nov 2026', text: 'Designed and built corporate websites, e-commerce sites and public portals, from requirements to delivery, across up to five projects at a time.' },
-      { role: 'Web Designer', org: 'Freelance', dates: 'Jul 2022 — Present', text: 'Websites for local and international clients, managing requirements, scope and delivery.' },
+      { role: 'WordPress Developer', org: 'Government of the Province of Córdoba', dates: 'Jul 2026 to now', text: 'Websites and landing pages for public campaigns and events; contributing to the redesign of the government portal’s structure and navigation.' },
+      { role: 'Senior Web Designer / WordPress Developer', org: 'Grupo EON', dates: 'Nov 2022 to Nov 2026', text: 'Designed and built corporate websites, e-commerce sites and public portals, from requirements to delivery, across up to five projects at a time.' },
+      { role: 'Web Designer', org: 'Freelance', dates: 'Jul 2022 to now', text: 'Websites for local and international clients, managing requirements, scope and delivery.' },
     ],
     education: [
       { title: 'Technical AI Safety', org: 'BlueDot Impact · in person in Córdoba, with BAISH', dates: '2026 · Selected for the in-person cohort · Certificate', url: 'https://bluedot.org/courses/technical-ai-safety' },
       { title: 'Information Systems Engineering', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Since 2023 · Fifth year' },
-      { title: 'Front-End Development with React', org: 'Coderhouse', dates: '2022 — 2023 · Course' },
+      { title: 'Front-End Development with React', org: 'Coderhouse', dates: '2022 to 2023 · Course' },
     ],
     skills: [
       { group: 'Design', items: ['Figma', 'Adobe Illustrator', 'UI/UX design', 'Design systems for websites', 'Interactive prototyping', 'Information architecture'] },
@@ -174,7 +174,7 @@ const en = {
   contact: {
     label: 'Contact',
     title: 'Let’s talk.',
-    text: 'For projects, roles or a quick question. No forms — just write.',
+    text: 'For projects, roles or a quick question. No forms, just write.',
     email: 'Email',
     linkedin: 'LinkedIn',
     github: 'GitHub',
@@ -209,6 +209,7 @@ const en = {
     source: 'Source code',
     noScreens: 'Why there are no screens here',
     capture: 'Screenshots taken from the public version on',
+    captureFigma: 'Screenshots taken from the Figma file on',
     linkTypes: { 'live-product': 'Open live product', 'live-site': 'Visit live website', figma: 'Open Figma design', prototype: 'Open interactive prototype' },
   },
   notFound: { title: 'Out of focus.', text: 'This page doesn’t exist, or it moved.', home: 'Go to the homepage' },
@@ -239,7 +240,7 @@ const es: UI = {
   nav: { studio: 'Estudio', work: 'Trabajos', lab: 'Lab', about: 'Sobre mí', contact: 'Contacto', menu: 'Menú', close: 'Cerrar' },
   controls: { blueprint: 'Planos', on: 'Sí', off: 'No' },
   dock: { text: 'Mirá cómo está hecha esta página', hint: 'Activá la vista de planos', key: 'o presioná', hide: 'Ocultar este aviso' },
-  scroller: { full: 'La página completa, tal como se ve en vivo', mobile: 'En el teléfono', pause: 'Pausar', play: 'Reproducir', label: 'Vista en movimiento de' },
+  scroller: { full: 'La página completa, tal como se ve en vivo', fullFigma: 'La página completa, tal como está diseñada en Figma', mobile: 'En el teléfono', pause: 'Pausar', play: 'Reproducir', label: 'Vista en movimiento de' },
   blueprint: {
     title: 'Vista de planos',
     body: 'La grilla, los tamaños y los espacios detrás de esta página, medidos en vivo en tu navegador.',
@@ -322,7 +323,7 @@ const es: UI = {
     label: 'Estudio',
     title: 'Qué hace el estudio',
     intro:
-      'SENVAIS es un estudio de una sola persona. Llevo un producto desde una idea suelta hasta una interfaz funcionando y probada — y la puedo construir, no solo dibujar.',
+      'SENVAIS es un estudio de una sola persona. Llevo un producto desde una idea suelta hasta una interfaz funcionando y probada, y la puedo construir, no solo dibujar.',
     servicesTitle: 'Servicios',
     services: [
       { title: 'Estrategia de producto', text: 'Convertir una idea difusa en un problema claro, un alcance acotado y una primera versión que valga la pena.' },
@@ -349,9 +350,9 @@ const es: UI = {
     title: 'Sofía Giraudo',
     role: 'Fundadora · diseñadora de producto y UI/UX',
     lead:
-      'Soy diseñadora y estudiante de Ingeniería en Sistemas de Información en Córdoba, Argentina. Hace cinco años que entrego proyectos digitales — sitios web, interfaces y prototipos — desde los primeros requisitos hasta el lanzamiento.',
+      'Soy diseñadora y estudiante de Ingeniería en Sistemas de Información en Córdoba, Argentina. Hace cinco años que entrego proyectos digitales (sitios web, interfaces y prototipos) desde los primeros requisitos hasta el lanzamiento.',
     interest:
-      'Me interesa especialmente diseñar productos digitales intuitivos y confiables, en el cruce entre el diseño centrado en las personas, la ingeniería y la IA, incluyendo la seguridad y la evaluación de la IA.',
+      'Me interesa especialmente diseñar *productos digitales intuitivos y confiables*, en el cruce entre el diseño centrado en las personas, la ingeniería y la IA, incluyendo la seguridad y la evaluación de la IA.',
     studioNote:
       'SENVAIS es mi estudio independiente. Soy yo sola: no hay un equipo detrás. Los trabajos que hice para empleadores y clientes se muestran con su contexto original.',
     experienceTitle: 'Experiencia',
@@ -360,14 +361,14 @@ const es: UI = {
     languagesTitle: 'Idiomas',
     present: 'Actualidad',
     experience: [
-      { role: 'Desarrolladora WordPress', org: 'Gobierno de la Provincia de Córdoba', dates: 'Jul 2026 — Actualidad', text: 'Sitios y landing pages para campañas y eventos públicos; participo en el rediseño de la estructura y la navegación del portal del gobierno.' },
-      { role: 'Diseñadora Web Senior / Desarrolladora WordPress', org: 'Grupo EON', dates: 'Nov 2022 — Nov 2026', text: 'Diseñé y desarrollé sitios corporativos, e-commerce y portales públicos, desde los requisitos hasta la entrega, con hasta cinco proyectos en paralelo.' },
-      { role: 'Diseñadora Web', org: 'Freelance', dates: 'Jul 2022 — Actualidad', text: 'Sitios web para clientes locales e internacionales, gestionando requisitos, alcance y entrega.' },
+      { role: 'Desarrolladora WordPress', org: 'Gobierno de la Provincia de Córdoba', dates: 'Jul 2026 a hoy', text: 'Sitios y landing pages para campañas y eventos públicos; participo en el rediseño de la estructura y la navegación del portal del gobierno.' },
+      { role: 'Diseñadora Web Senior / Desarrolladora WordPress', org: 'Grupo EON', dates: 'Nov 2022 a Nov 2026', text: 'Diseñé y desarrollé sitios corporativos, e-commerce y portales públicos, desde los requisitos hasta la entrega, con hasta cinco proyectos en paralelo.' },
+      { role: 'Diseñadora Web', org: 'Freelance', dates: 'Jul 2022 a hoy', text: 'Sitios web para clientes locales e internacionales, gestionando requisitos, alcance y entrega.' },
     ],
     education: [
       { title: 'Technical AI Safety', org: 'BlueDot Impact · presencial en Córdoba, con BAISH', dates: '2026 · Seleccionada para la cohorte presencial · Certificado', url: 'https://bluedot.org/courses/technical-ai-safety' },
       { title: 'Ingeniería en Sistemas de Información', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Desde 2023 · Quinto año' },
-      { title: 'Desarrollo Front-End con React', org: 'Coderhouse', dates: '2022 — 2023 · Curso' },
+      { title: 'Desarrollo Front-End con React', org: 'Coderhouse', dates: '2022 a 2023 · Curso' },
     ],
     skills: [
       { group: 'Diseño', items: ['Figma', 'Adobe Illustrator', 'Diseño UX/UI', 'Sistemas de diseño para sitios web', 'Prototipos interactivos', 'Arquitectura de información'] },
@@ -421,6 +422,7 @@ const es: UI = {
     source: 'Código fuente',
     noScreens: 'Por qué no hay pantallas acá',
     capture: 'Capturas tomadas de la versión pública el',
+    captureFigma: 'Capturas tomadas del archivo de Figma el',
     linkTypes: { 'live-product': 'Abrir el producto', 'live-site': 'Visitar el sitio', figma: 'Abrir el diseño en Figma', prototype: 'Abrir el prototipo' },
   },
   notFound: { title: 'Fuera de foco.', text: 'Esta página no existe o se movió.', home: 'Ir al inicio' },

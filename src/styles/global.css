@@ -513,7 +513,10 @@ a:hover .type-tile__lines { background-size: calc(100% / 12) 100%, 100% calc(100
 .founder__grid { row-gap: 2rem; }
 .founder__label { grid-column: 1 / -1; }
 .founder__quote { grid-column: 1 / -1; font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.6rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
-.founder__quote em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--ink-2); }
+/* Serif italic is used only for a short highlighted phrase: long italic runs were hard to read. */
+.founder__quote em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -0.005em; line-height: 1; color: var(--accent-ink); }
+.founder__quote-rest { color: var(--ink-2); }
+.founder__quote--long { font-size: clamp(1.4rem, 1.05rem + 1.4vw, 2.35rem); line-height: 1.22; letter-spacing: -0.02em; font-weight: 450; }
 .founder__side { grid-column: 1 / -1; display: grid; gap: 1.5rem; align-content: start; }
 @media (min-width: 768px) {
   .founder__label { grid-column: 1 / 4; padding-top: 0.6em; }

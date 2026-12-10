@@ -314,7 +314,9 @@ if (field) {
   const wctx = wave.getContext('2d')!;
   const WS = 6; // the gradient is drawn small and scaled up: it is soft anyway
   let w = 0, h = 0, dpr = 1, cell = 100, span = 1, left = 0, top = 0, jmin = 0, imin = 0, cols = 0, rows = 0;
-  let stopRow = -1, stopY = 0; // the grid ends at the top of the name: no lines behind the letters
+  let stopRow = -1, stopY = 0; // the grid fades out just above the name: no lines behind the letters
+  let pinned = -1; // one square near the top right stays lit
+  const allText = pick('.hero__title .w, .hero__eyebrow, .hero__aside > *');
   let heat = new Float32Array(0), want = new Float32Array(0);
   let line = 'rgba(15,15,14,0.09)', ink = '#0d0d0c', pale = '#e4e1d9';
   let dark = new Uint8Array(0);
@@ -347,6 +349,15 @@ if (field) {
       const x = left + ((n % cols) + jmin) * cell + hb.left, y = top + (((n / cols) | 0) + imin) * cell + hb.top; // in viewport coordinates, like the rects
       const hits = (r: DOMRect) => Math.min(x + cell, r.right) - Math.max(x, r.left) > 2 && Math.min(y + cell, r.bottom) - Math.max(y, r.top) > 2;
       if (on.some(hits)) dark[n] = clear.some(hits) ? 2 : 1;
+    }
+    // the lit square: in the next-to-last column of the name, on the highest row clear of the header and of all text
+    pinned = -1;
+    const texts = rects(allText), pc = Math.floor(5 / span) + 1 - jmin;
+    for (let r = 0; r < rows && r + imin < stopRow - 1; r++) {
+      const n = r * cols + pc, x = left + (pc + jmin) * cell + hb.left, y = top + (r + imin) * cell + hb.top;
+      if (pc >= cols || y - hb.top < 56) continue;
+      if (texts.some((q) => Math.min(x + cell, q.right) - Math.max(x, q.left) > 2 && Math.min(y + cell, q.bottom) - Math.max(y, q.top) > 2)) continue;
+      pinned = n; dark[n] = 0; break;
     }
     field.width = Math.round(w * dpr); field.height = Math.round(h * dpr);
     wave.width = Math.ceil(w / WS); wave.height = Math.ceil(h / WS);
@@ -384,7 +395,7 @@ if (field) {
     ctx.clearRect(0, 0, w, h);
     let any = false;
     for (let n = 0; n < heat.length; n++) {
-      const target = n === hot ? 1 : want[n];
+      const target = n === hot || n === pinned ? 1 : want[n];
       if (target > heat[n]) heat[n] = Math.min(target, heat[n] + dt * 0.006); // quick to light
       else heat[n] = Math.max(0, heat[n] - dt * 0.0009); // slow to fade
       if (n !== hot) want[n] = Math.max(0, want[n] - dt * 0.0012);
@@ -406,8 +417,10 @@ if (field) {
       }
       ctx.globalAlpha = 1;
     }
-    // grid lines on top
-    ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath();
+    // grid lines on top, fading out over the last row above the name
+    const fade = ctx.createLinearGradient(0, stopY - cell * 1.1, 0, stopY);
+    fade.addColorStop(0, line); fade.addColorStop(1, line.replace(/[\d.]+\)$/, '0)'));
+    ctx.strokeStyle = fade; ctx.lineWidth = 1; ctx.beginPath();
     for (let c = 0; c <= cols; c++) { const x = Math.round(left + (c + jmin) * cell) + 0.5; if (x > 0 && x < w) { ctx.moveTo(x, 0); ctx.lineTo(x, stopY); } }
     for (let r = 0; r <= rows; r++) { const y = Math.round(top + (r + imin) * cell) + 0.5; if (y > 0 && y < h && y <= stopY + 1) { ctx.moveTo(0, y); ctx.lineTo(w, y); } }
     ctx.stroke();
@@ -551,6 +564,23 @@ if (dock && store.get('senvais-dock') !== 'off' && !root.hasAttribute('data-blue
 const zoom = $('[data-zoom]');
 if (zoom && !reduced.matches) {
   let raf = 0, cur = -1, target = 0;
+  // the name starts above the frame and lands where the caption's (hidden) name sits
+  const head = $<HTMLElement>('.zoom__head', zoom), title = $<HTMLElement>('.zoom__cap strong', zoom);
+  const sticky = $<HTMLElement>('.zoom__sticky', zoom), frame = $<HTMLElement>('.zoom__frame', zoom);
+  const headName = head?.lastElementChild as HTMLElement | null;
+  if (head && title) zoom.classList.add('has-head');
+  const placeHead = () => {
+    if (!head || !title || !sticky || !frame || !headName) return;
+    head.style.fontSize = getComputedStyle(title).fontSize;
+    const sb = sticky.getBoundingClientRect(), fb = frame.getBoundingClientRect(), tb = title.getBoundingClientRect();
+    const nb = headName.getBoundingClientRect(), hb = head.getBoundingClientRect();
+    const k = Math.max(0, cur);
+    const e = k * k * (3 - 2 * k);
+    const sx = fb.left - sb.left, sy = fb.top - sb.top - (hb.height) - 18; // above the frame's top-left corner
+    const ex = tb.left - sb.left, ey = tb.top - sb.top - (nb.top - hb.top); // name on the caption's name
+    head.style.transform = `translate3d(${(sx + (ex - sx) * e).toFixed(1)}px, ${(sy + (ey - sy) * e).toFixed(1)}px, 0)`;
+    head.style.setProperty('--t', Math.min(1, Math.max(0, (e - 0.72) / 0.16)).toFixed(3)); // turns light once it reaches the dark foot of the frame
+  };
   const measure = () => {
     const r = zoom.getBoundingClientRect();
     const span = r.height - innerHeight;
@@ -563,6 +593,7 @@ if (zoom && !reduced.matches) {
     cur = cur < 0 ? target : cur + (target - cur) * 0.09;
     if (Math.abs(target - cur) < 0.0005) cur = target;
     zoom.style.setProperty('--p', cur.toFixed(4));
+    placeHead();
     if (cur !== target) raf = requestAnimationFrame(step);
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(step); };

@@ -17,6 +17,9 @@ const sizes = p.size === 'm' ? '(min-width: 768px) 33vw, 100vw' : '(min-width: 7
 // Product design and most client sites show their name in type; only these two show their screens,
 // and they are spaced out in the list so pictures and type alternate.
 const pictured = ['creacion-urbana', 'congenia'].includes(p.slug);
+// type tiles take turns between three tones
+const tones = { sahade: 'ink', kairos: 'waves', searchmas: 'glow', 'cruz-roja': 'waves', peusso: 'ink' } as const;
+const tone = tones[p.slug as keyof typeof tones] ?? (['ink', 'waves', 'glow'] as const)[projects.indexOf(p) % 3];
 const full = pictured && p.scroll && hasShot(`${p.slug}-full`);
 ---
 <a class={`tile tile--${p.size}`} href={href(locale, `work/${p.slug}/`)} data-reveal="wipe" style={`--d:${(i % 3) * 110}ms`}>
@@ -24,7 +27,7 @@ const full = pictured && p.scroll && hasShot(`${p.slug}-full`);
     {full && p.cover
       ? <Scroller src={`${p.slug}-full`} alt={p.cover.alt[locale]} locale={locale} sizes={sizes} />
       : pictured && p.cover ? <Shot src={p.cover.src} alt={p.cover.alt[locale]} sizes={sizes} />
-      : <TypeTile name={p.name} tag={tag} small={p.size === 'm'} />}
+      : <TypeTile name={p.name} tag={tag} small={p.size === 'm'} tone={tone} />}
   </div>
   <div class="tile__meta">
     <span class="num">{n}</span>

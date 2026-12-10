@@ -76,6 +76,7 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
 
   <section class="zoom" data-zoom aria-labelledby="zoom-title">
     <div class="zoom__sticky">
+      <p class="zoom__head" aria-hidden="true"><small>02 / {String(projects.length).padStart(2, '0')} · {t.nav.lab} · {isotherm.year}</small><span>{isotherm.name}</span></p>
       <div class="zoom__frame">
         <span class="zoom__media">
           {isoFull ? <Fragment>

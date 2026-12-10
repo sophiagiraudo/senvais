@@ -422,9 +422,19 @@ a:hover .round-arrow { background: var(--accent); border-color: var(--accent); c
   height: calc(var(--zh, 58svh) + (100svh - var(--zh, 58svh)) * var(--p));
   border-radius: calc(14px * (1 - var(--p)));
 }
-/* ISOTHERM starts big, so there is no empty band between it and PRISM */
-.js .zoom { --zw: 76vw; --zh: 74svh; margin-top: calc(var(--section) * -0.5); }
-@media (max-width: 767px) { .js .zoom { --zw: calc(100vw - 2 * var(--margin)); --zh: 66svh; } }
+/* ISOTHERM starts with its name above the frame; while the frame grows the name
+   travels down into its bottom-left corner (see app.ts) */
+.js .zoom { --zw: calc(100vw - 2 * var(--margin)); --zh: 60svh; --zoff: 14svh; margin-top: calc(var(--section) * -0.5); }
+.js .zoom__frame { transform: translateY(calc(var(--zoff) * (1 - var(--p)))); }
+@media (max-width: 767px) { .js .zoom { --zh: 58svh; --zoff: 12svh; } }
+.zoom__head { display: none; }
+.zoom.has-head .zoom__head {
+  --t: 0; display: block; position: absolute; z-index: 3; left: 0; top: 0; margin: 0; pointer-events: none; will-change: transform;
+  font-weight: 620; letter-spacing: -0.06em; line-height: 0.9; white-space: nowrap;
+  color: color-mix(in srgb, #f4f1ec calc(var(--t) * 100%), var(--ink));
+}
+.zoom__head small { display: block; margin-bottom: 0.9rem; font-size: var(--fs-micro); font-weight: 450; letter-spacing: 0.02em; line-height: 1; color: var(--ink-2); opacity: calc(1 - var(--t) * 3); }
+.zoom.has-head .zoom__cap strong { visibility: hidden; }
 .zoom__media { position: absolute; inset: 0; }
 .zoom__frame { z-index: 1; }
 .zoom__media .scroller, .zoom__media > img, .zoom__desk, .zoom__mob { display: block; width: 100%; height: 100%; }
@@ -636,6 +646,26 @@ a:hover .type-tile__tag { background: var(--accent); border-color: var(--accent)
 }
 a:hover .type-tile__lines { background-size: calc(100% / 12) 100%, 100% calc(100% / 6); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .tt-char > span, .type-tile__lines { transition: none; } }
+/* three tones, so the tiles are not all grey at rest: dark with the footer's glow, orange waves, light with a glow */
+.type-tile__glow { position: absolute; inset: -20%; z-index: -1; pointer-events: none; filter: blur(14px); }
+.type-tile--ink { --line: rgb(244 241 236 / 0.12); --line-strong: rgb(244 241 236 / 0.4); background: #0d0d0c; color: #f4f1ec; }
+.type-tile--ink .type-tile__tag { color: rgb(244 241 236 / 0.85); }
+.type-tile--ink .type-tile__glow {
+  background: radial-gradient(45% 40% at 78% 96%, #ffa21a 0%, #f66f00 38%, rgb(246 111 0 / 0) 72%), radial-gradient(35% 30% at 20% 104%, rgb(255 140 30 / 0.7) 0%, rgb(255 140 30 / 0) 70%);
+}
+.type-tile--waves { --line: rgb(13 13 12 / 0.14); --line-strong: rgb(13 13 12 / 0.45); background: var(--waves); background-size: 320% 320%, 100% 100%; color: #0d0d0c; }
+.type-tile--waves .type-tile__tag { color: #0d0d0c; }
+.type-tile--waves .tt-char > span::after { color: #fff; }
+a:hover .type-tile--waves .type-tile__tag { background: #0d0d0c; border-color: #0d0d0c; color: #fff; }
+.type-tile--glow .type-tile__glow {
+  background: radial-gradient(34% 40% at 76% 26%, #ffa21a 0%, rgb(246 111 0 / 0.85) 40%, rgb(246 111 0 / 0) 72%), radial-gradient(26% 26% at 24% 76%, rgb(255 140 30 / 0.55) 0%, rgb(255 140 30 / 0) 70%);
+}
+.type-tile--glow .type-tile__lines { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .type-tile__glow { animation: glow-drift 11s ease-in-out infinite alternate; }
+  .type-tile--waves { animation: letter-waves 10s ease-in-out infinite alternate; }
+  .tile:nth-child(2n) .type-tile__glow { animation-delay: -5s; }
+}
 
 /* ---------- founder ---------- */
 .founder { border-top: 1px solid var(--line); }
@@ -1003,6 +1033,8 @@ a:hover .type-tile__lines { background-size: calc(100% / 12) 100%, 100% calc(100
 /* ---------- the waves, reused: text fills on hover, arrows and orange surfaces ---------- */
 .index__title, .pager strong, .tile__name {
   width: fit-content; background-size: 320% 320%, 100% 100%;
+  /* room around the glyphs, so the fill reaches their edges (tight letter-spacing pushes them out) */
+  padding: 0.12em 0.1em 0.12em 0.06em; margin: -0.12em -0.1em -0.12em -0.06em;
   -webkit-background-clip: text; background-clip: text; transition: color 0.45s var(--ease-out);
 }
 .pager a + a strong { justify-self: end; }

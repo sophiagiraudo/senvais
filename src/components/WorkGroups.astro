@@ -13,7 +13,7 @@ const t = ui[locale];
       <p>{t.work.groupIntro[g]}</p>
     </div>
     <div class={`tiles tiles--${g}`}>
-      {projects.filter((p) => p.group === g).map((p) => <Tile p={p} locale={locale} />)}
+      {projects.filter((p) => p.group === g).map((p, i) => <Tile p={p} locale={locale} i={i} />)}
     </div>
   </section>
 ))}

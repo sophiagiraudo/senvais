@@ -48,8 +48,7 @@ const nav = [
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_AR'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ecebe7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ecebe7" />
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <script is:inline>
@@ -59,27 +58,37 @@ const nav = [
         d.classList.add('js');
         try {
           var s = localStorage.getItem('senvais-theme');
-          var dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = s === 'dark'; // light by default; dark only when chosen
           d.dataset.theme = dark ? 'dark' : 'light';
           if (localStorage.getItem('senvais-blueprint') === '1') d.setAttribute('data-blueprint', '');
+        } catch (e) {}
+        // Opening animation: once per visit, never with reduced motion.
+        try {
+          if (!sessionStorage.getItem('senvais-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('intro');
+            sessionStorage.setItem('senvais-intro', '1');
+          }
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
+    <div class="intro-curtain" aria-hidden="true" data-intro>
+      <p class="intro-curtain__word">{'senvais'.split('').map((l, i) => <span style={`--i:${i}`}>{l}</span>)}<span class="intro-curtain__dot"></span></p>
+    </div>
     <a class="skip" href="#main">{t.a11y.skip}</a>
 
     <header class="site-header" data-header>
       <div class="wrap site-header__inner">
-        <a class="brand" href={href(locale)} aria-label={t.a11y.home} data-bp>senvais<span class="dot">.</span></a>
+        <a class="brand drop" style="--h:0" href={href(locale)} aria-label={t.a11y.home} data-bp>senvais<span class="dot">.</span></a>
         <nav class="nav" aria-label={t.a11y.mainNav}>
           <ul>
-            {nav.map((n) => (
-              <li><a href={n.to} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+            {nav.map((n, i) => (
+              <li class="drop" style={`--h:${i + 1}`}><a href={n.to} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>
         </nav>
-        <div class="tools">
+        <div class="tools drop" style="--h:6">
           <button class="tool hide-sm" type="button" data-blueprint-toggle aria-pressed="false" title={t.a11y.blueprint}>
             <Icon name="grid" /><span>{t.controls.blueprint}</span><span class="sr-only">— {t.a11y.blueprint}</span>
           </button>
@@ -143,11 +152,21 @@ const nav = [
         </div>
         <div class="footer-bottom">
           <span>© 2026 senvais. {t.footer.rights}</span>
-          <span>{t.footer.built}</span>
           <a href="#main">{t.footer.top} ↑</a>
         </div>
       </div>
     </footer>
+
+    <div class="dock" data-dock hidden>
+      <button class="dock__main" type="button" data-blueprint-toggle aria-pressed="false">
+        <span class="dock__dot" aria-hidden="true"><Icon name="grid" /></span>
+        <span class="dock__body">
+          <span class="dock__text">{t.dock.text}</span>
+          <span class="dock__hint">{t.dock.hint}<span class="dock__key"> · {t.dock.key} <kbd>B</kbd></span></span>
+        </span>
+      </button>
+      <button class="dock__close" type="button" data-dock-close aria-label={t.dock.hide} title={t.dock.hide}><Icon name="close" /></button>
+    </div>
 
     <div class="bp-layer" aria-hidden="true">
       <div class="bp-cols"><div class="wrap"><div class="grid">{Array.from({ length: 12 }, () => <i />)}</div></div></div>

@@ -47,6 +47,8 @@ docs/                    direction, content notes (open questions), asset origin
 
 **Add screenshots:** capture the public page, then add the name → file pair to `scripts/optimize.mjs` and run `node scripts/optimize.mjs`. Reference it as `cover: { src: 'name', alt: t('…', '…') }` or in `gallery`.
 
+**Scrolling previews:** `node scripts/capture-full.mjs [name,name]` captures the whole public page (desktop and phone) into `public/shots/<name>-full.webp` and `-full-m.webp`. Then make the small version for cards with sharp (`-full-640.webp`, 640 px wide). Projects with these files scroll on hover in the work list and on a loop, with a pause button, in their case study.
+
 **Edit interface text:** `src/i18n/ui.ts`. TypeScript will fail the build if the Spanish dictionary misses a key.
 
 ## Deploy (GitHub Pages)

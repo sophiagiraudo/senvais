@@ -26,6 +26,8 @@ const en = {
   },
   nav: { studio: 'Studio', work: 'Work', lab: 'Lab', about: 'About', contact: 'Contact', menu: 'Menu', close: 'Close' },
   controls: { blueprint: 'Blueprint', on: 'On', off: 'Off' },
+  dock: { text: 'See how this page is built', hint: 'Turn on the blueprint view', key: 'or press', hide: 'Hide this tip' },
+  scroller: { full: 'The whole page, as it looks live', mobile: 'On a phone', pause: 'Pause', play: 'Play', label: 'Scrolling preview of' },
   blueprint: {
     title: 'Blueprint view',
     body: 'The grid, sizes and spacing behind this page, measured live in your browser.',
@@ -41,11 +43,11 @@ const en = {
   },
   hero: {
     eyebrow: 'Independent Design Studio & Innovation Lab',
-    location: 'Córdoba, Argentina — working worldwide',
     localTime: 'Local time',
     headlineA: 'Where design',
     headlineB: 'meets',
     headlineC: 'engineering.',
+    rotate: ['engineering.', 'AI.', 'product.'],
     copy: 'Designing thoughtful digital products at the intersection of human creativity, engineering and artificial intelligence.',
     founder: 'Founded and led by',
     founderRole: 'product & UI/UX designer',
@@ -181,7 +183,6 @@ const en = {
   },
   footer: {
     rights: 'Independent studio of Sofía Giraudo.',
-    built: 'Designed and built in Córdoba with Astro. No tracking, no cookies.',
     top: 'Back to top',
   },
   cs: {
@@ -237,6 +238,8 @@ const es: UI = {
   },
   nav: { studio: 'Estudio', work: 'Trabajos', lab: 'Lab', about: 'Sobre mí', contact: 'Contacto', menu: 'Menú', close: 'Cerrar' },
   controls: { blueprint: 'Planos', on: 'Sí', off: 'No' },
+  dock: { text: 'Mirá cómo está hecha esta página', hint: 'Activá la vista de planos', key: 'o presioná', hide: 'Ocultar este aviso' },
+  scroller: { full: 'La página completa, tal como se ve en vivo', mobile: 'En el teléfono', pause: 'Pausar', play: 'Reproducir', label: 'Vista en movimiento de' },
   blueprint: {
     title: 'Vista de planos',
     body: 'La grilla, los tamaños y los espacios detrás de esta página, medidos en vivo en tu navegador.',
@@ -252,11 +255,11 @@ const es: UI = {
   },
   hero: {
     eyebrow: 'Estudio de diseño independiente y laboratorio de innovación',
-    location: 'Córdoba, Argentina — trabajo para todo el mundo',
     localTime: 'Hora local',
     headlineA: 'Donde el diseño',
     headlineB: 'se encuentra con',
     headlineC: 'la ingeniería.',
+    rotate: ['la ingeniería.', 'la IA.', 'el producto.'],
     copy: 'Diseño productos digitales cuidados, en el cruce entre la creatividad humana, la ingeniería y la inteligencia artificial.',
     founder: 'Fundado y dirigido por',
     founderRole: 'diseñadora de producto y UI/UX',
@@ -392,7 +395,6 @@ const es: UI = {
   },
   footer: {
     rights: 'Estudio independiente de Sofía Giraudo.',
-    built: 'Diseñado y desarrollado en Córdoba con Astro. Sin rastreo ni cookies.',
     top: 'Volver arriba',
   },
   cs: {

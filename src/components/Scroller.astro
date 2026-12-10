@@ -1,0 +1,36 @@
+---
+// A full-page capture that scrolls inside its frame, like a screen recording.
+// mode "hover": scrolls down while hovered/focused (and while centred on touch screens).
+// mode "auto":  scrolls down and back up on a loop while in view, with a pause button.
+import sharp from 'sharp';
+import path from 'node:path';
+import fs from 'node:fs';
+import { asset } from '../lib/paths';
+import { ui, type Locale } from '../i18n/ui';
+interface Props { src: string; alt: string; locale: Locale; mode?: 'hover' | 'auto'; sizes?: string; eager?: boolean }
+const { src, alt, locale, mode = 'hover', sizes = '100vw', eager = false } = Astro.props;
+const t = ui[locale].scroller;
+const file = (n: string) => path.join(process.cwd(), 'public/shots', `${n}.webp`);
+const meta = await sharp(file(src)).metadata();
+const ratio = (meta.height ?? 1) / (meta.width ?? 1);
+const small = fs.existsSync(file(`${src}-640`));
+// travel time grows with page length so the speed feels the same everywhere
+const travel = Math.max(4, Math.min(16, ratio * 2.1)).toFixed(1);
+---
+<div class={`scroller scroller--${mode}`} data-scroller={mode} style={`--travel:${travel}s;--cycle:${(Number(travel) * 2.6).toFixed(1)}s`}>
+  <img
+    src={asset(`shots/${src}.webp`)}
+    srcset={small ? `${asset(`shots/${src}-640.webp`)} 640w, ${asset(`shots/${src}.webp`)} ${meta.width}w` : undefined}
+    sizes={small ? sizes : undefined}
+    width={meta.width}
+    height={meta.height}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+  {mode === 'auto' && (
+    <button class="scroller__toggle" type="button" data-scroller-toggle data-l-pause={t.pause} data-l-play={t.play}>
+      <span class="scroller__icon" aria-hidden="true"></span><span data-scroller-label>{t.pause}</span>
+    </button>
+  )}
+</div>

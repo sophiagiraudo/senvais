@@ -8,35 +8,49 @@ import Shot from './Shot.astro';
 import Feature from './Feature.astro';
 import WorkGroups from './WorkGroups.astro';
 import NameStory from './NameStory.astro';
+import Scroller from './Scroller.astro';
+import { hasShot } from '../lib/shots';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = ui[locale];
 const [prism, isotherm] = projects;
 const word = 'senvais'.split('');
 const interest = t.about.interest;
+const wordsA = t.hero.headlineA.split(' ');
+const prismFull = hasShot('prism-full');
 ---
 <Base locale={locale}>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="hero-title" data-hero>
+    <canvas class="hero__field" data-field aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="grid hero__meta">
-        <p>{t.hero.eyebrow}</p>
-        <p>{t.hero.location}</p>
-        <p>{t.hero.localTime} <span class="num" data-clock>--:--</span> <span aria-hidden="true">ART</span></p>
+        <p class="in" style="--d:0">{t.hero.eyebrow}</p>
+        <p class="in" style="--d:1">{t.hero.localTime} <span class="num" data-clock>--:--</span></p>
       </div>
       <div class="grid hero__body">
         <h1 class="display hero__title" id="hero-title" data-bp>
-          {t.hero.headlineA} <span class="serif">{t.hero.headlineB}</span> {t.hero.headlineC}
+          <span class="sr-only">{t.hero.headlineA} {t.hero.headlineB} {t.hero.rotate.join(' · ')}</span>
+          <span aria-hidden="true">
+            {wordsA.map((w, i) => <Fragment><span class="w"><span style={`--w:${i}`}>{w}</span></span>{' '}</Fragment>)}
+            <span class="w"><span class="serif" style={`--w:${wordsA.length}`}>{t.hero.headlineB}</span></span>{' '}
+            <span class="w rot" data-rotator style={`--w:${wordsA.length + 1}`}>
+              {t.hero.rotate.map((r, i) => <span class:list={['rot__item', { 'is-on': i === 0 }]}>{r}</span>)}
+            </span>
+          </span>
         </h1>
         <div class="hero__aside">
-          <p class="lead">{t.hero.copy}</p>
-          <div class="btn-row">
+          <p class="lead in" style="--d:6">{t.hero.copy}</p>
+          <div class="btn-row in" style="--d:7">
             <a class="btn btn--solid" href="#work">{t.hero.explore} <Icon name="arrow" class="arrow" /></a>
             <a class="btn btn--ghost" href="#contact">{t.hero.contact}</a>
           </div>
-          <p class="hero__founder">{t.hero.founder} <a class="link" href={href(locale, 'about/')}>Sofía Giraudo</a>, {t.hero.founderRole}.</p>
+          <p class="hero__founder in" style="--d:8">{t.hero.founder} <a class="link" href={href(locale, 'about/')}>Sofía Giraudo</a>, {t.hero.founderRole}.</p>
         </div>
-        <a class="feature-chip hero__feature" href={href(locale, 'work/prism/')} data-bp>
-          <span class="feature-chip__img"><Shot src="prism-overview" alt="" sizes="(min-width: 1100px) 22vw, (min-width: 768px) 30vw, 90vw" eager /></span>
+        <a class="feature-chip hero__feature" href={href(locale, 'work/prism/')} data-tilt data-bp>
+          <span class="feature-chip__img">
+            {prismFull ? <Scroller src="prism-full" alt="" locale={locale} sizes="(min-width: 1100px) 24vw, (min-width: 768px) 32vw, 40vw" eager />
+              : <Shot src="prism-overview" alt="" sizes="(min-width: 1100px) 22vw, (min-width: 768px) 30vw, 90vw" eager />}
+          </span>
           <span class="feature-chip__row">
             <span>
               <span class="label">{t.hero.featured}</span>
@@ -49,7 +63,7 @@ const interest = t.about.interest;
       </div>
     </div>
     <div class="wrap hero__wm">
-      <p class="wm" data-wm data-bp aria-hidden="true">{word.map((l, i) => <span style={`--i:${i}`}>{l}</span>)}<span class="dot" style="--i:7">.</span></p>
+      <p class="wm" data-wm data-bp aria-hidden="true">{word.map((l, i) => <span class="wm__l" style={`--i:${i}`}><span>{l}</span></span>)}<span class="wm__l dot" style="--i:7"><span>.</span></span></p>
     </div>
   </section>
 

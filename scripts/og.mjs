@@ -9,11 +9,11 @@ const html = `<!doctype html><html><head><style>
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#ecebe7;color:#0f0f0e;font-family:G;padding:56px 64px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .top{display:flex;justify-content:space-between;font-size:20px;color:#4f4e49}
 h1{font-size:76px;font-weight:560;letter-spacing:-.045em;line-height:.98;margin-top:56px}
-h1 em{font-family:S;font-weight:400;color:#b8310d;font-size:1.06em}
+h1 em{font-family:S;font-weight:400;color:#2a35f0;font-size:1.06em}
 .wm{position:absolute;left:52px;bottom:-62px;font-size:330px;font-weight:640;letter-spacing:-.075em;line-height:1}
-.wm b{color:#ff4a1c;font-weight:640}
-.ghost{position:absolute;right:-40px;top:120px;font-size:300px;font-weight:640;letter-spacing:-.07em;color:#ff4a1c;filter:blur(40px);opacity:.35}
-</style></head><body><div class="ghost">ai</div><div class="top"><span>Independent Design Studio &amp; Innovation Lab</span><span>Sofía Giraudo · Córdoba, AR</span></div>
+.wm b{color:#2a35f0;font-weight:640}
+.ghost{position:absolute;right:-40px;top:120px;font-size:300px;font-weight:640;letter-spacing:-.07em;color:#2a35f0;filter:blur(40px);opacity:.35}
+</style></head><body><div class="ghost">ai</div><div class="top"><span>Independent Design Studio &amp; Innovation Lab</span><span>Sofía Giraudo</span></div>
 <h1>Where design <em>meets</em><br>engineering.</h1><div class="wm">senvais<b>.</b></div></body></html>`;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });

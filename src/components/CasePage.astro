@@ -6,6 +6,8 @@ import { href } from '../lib/paths';
 import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import TypeTile from './TypeTile.astro';
+import Scroller from './Scroller.astro';
+import { hasShot } from '../lib/shots';
 interface Props { p: Project; locale: Locale }
 const { p, locale } = Astro.props;
 const t = ui[locale];
@@ -30,6 +32,9 @@ const desktopShots = (p.gallery ?? []).filter((g) => !g.mobile);
 const mobileShots = (p.gallery ?? []).filter((g) => g.mobile);
 const capturedDate = p.captured ? new Date(p.captured + 'T12:00:00Z').toLocaleDateString(locale === 'es' ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
 const tag = p.link.type === 'prototype' ? t.work.protoTile : t.work.figmaTile;
+const full = hasShot(`${p.slug}-full`);
+const fullM = hasShot(`${p.slug}-full-m`);
+const host = new URL(p.link.url).host.replace(/^www\./, '');
 ---
 <Base locale={locale} title={p.name} description={p.summary[locale]} current="work">
   <article>
@@ -55,7 +60,13 @@ const tag = p.link.type === 'prototype' ? t.work.protoTile : t.work.figmaTile;
           {p.repo && <a class="btn btn--ghost" href={p.repo} target="_blank" rel="noopener">{c.source} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>}
         </div>
         <div class="cs-cover" data-reveal>
-          {p.cover
+          {full && p.cover
+            ? <figure class="browser" data-bp>
+                <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{host}</span></div>
+                <div class="browser__view"><Scroller src={`${p.slug}-full`} alt={`${t.scroller.label} ${p.name}. ${p.cover.alt[locale]}`} locale={locale} mode="auto" sizes="100vw" eager /></div>
+                <figcaption>{t.scroller.full}</figcaption>
+              </figure>
+            : p.cover
             ? <div class="frame" data-bp><Shot src={p.cover.src} alt={p.cover.alt[locale]} sizes="100vw" eager /></div>
             : <div class="frame" data-bp><TypeTile name={p.name} tag={tag} /></div>}
         </div>
@@ -78,7 +89,7 @@ const tag = p.link.type === 'prototype' ? t.work.protoTile : t.work.figmaTile;
       </div>
     </div>
 
-    {(desktopShots.length > 0 || mobileShots.length > 0) && (
+    {(desktopShots.length > 0 || mobileShots.length > 0 || fullM) && (
       <section class="wrap" aria-labelledby="gallery-h">
         <h2 class="sr-only" id="gallery-h">{c.gallery}</h2>
         <div class="gallery">
@@ -89,8 +100,14 @@ const tag = p.link.type === 'prototype' ? t.work.protoTile : t.work.figmaTile;
             </figure>
           ))}
         </div>
-        {mobileShots.length > 0 && (
+        {(mobileShots.length > 0 || fullM) && (
           <div class="gallery-mobile" style="margin-top:clamp(1.5rem,3vw,2.5rem)">
+            {fullM && (
+              <figure data-reveal>
+                <div class="phone"><Scroller src={`${p.slug}-full-m`} alt={`${t.scroller.label} ${p.name} — ${t.scroller.mobile}`} locale={locale} mode="auto" sizes="(min-width: 768px) 22vw, 45vw" /></div>
+                <figcaption class="small muted" style="margin-top:.6rem">{t.scroller.mobile}</figcaption>
+              </figure>
+            )}
             {mobileShots.map((g) => (
               <figure data-reveal>
                 <div class="frame"><Shot src={g.src} alt={g.alt[locale]} mobile sizes="(min-width: 768px) 22vw, 45vw" /></div>

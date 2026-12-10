@@ -6,7 +6,7 @@ Everything on the site was written from: Sofía's brief, `Sofia_Giraudo_Resume_U
 | Item | What the site says now | Why it needs review |
 |---|---|---|
 | Cruz Roja México, Docapoint, IMPULSA | “Freelance work”, role “Interface design in Figma”, no screens | Context confirmed by Sofía (freelance, 10 Dec 2026). Exact role and permission to show screens still unknown; Figma files need login. |
-| Peusso | “Professional work”, prototype screenshot shown | Sofía confirmed the screenshot can be shown (10 Dec 2026). |
+| Peusso | “Professional work”, typographic tile (no screenshot) | Sofía asked to show it like the other Figma projects (10 Dec 2026). |
 | Kairos Estrategia | “Professional work at Grupo EON · review server” | Confirmed by Sofía: Grupo EON, design and development (10 Dec 2026). Staging (InstaWP) site with a client-comment widget. |
 | SearchMAS AI | “Professional work at Grupo EON”, role “Web design and development” | Confirmed by Sofía (10 Dec 2026). |
 | Congenia, Sahade | “Professional work at Grupo EON” | Confirmed by the CV (“Selected projects: Congenia Ingeniería (Grupo EON) · Sahade Hotel (Grupo EON)”). Exact share of design vs. build should be checked. |

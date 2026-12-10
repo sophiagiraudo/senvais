@@ -207,6 +207,9 @@ function setBlueprint(on: boolean, say = true) {
   bpButtons.forEach((b) => b.setAttribute('aria-pressed', String(on)));
   store.set('senvais-blueprint', on ? '1' : null);
   if (on) {
+    // they found it: the tip has done its job
+    store.set('senvais-dock', 'off');
+    const tip = $('[data-dock]'); if (tip) tip.hidden = true;
     measureSpecs(); readout();
     addEventListener('pointermove', onPointer, { passive: true });
     addEventListener('scroll', readout, { passive: true });
@@ -228,4 +231,166 @@ addEventListener('keydown', (e) => {
 if (root.hasAttribute('data-blueprint')) {
   setBlueprint(true, false);
   document.fonts?.ready.then(measureSpecs);
+}
+
+/* ==========================================================================
+   Motion layer: opening, rotating headline word, dot field, tilt card,
+   scrolling page previews and the blueprint tip.
+   ========================================================================== */
+const introOn = root.classList.contains('intro');
+const introMs = introOn ? 1750 : 50;
+
+/* ---------- opening curtain: click or any key skips it ---------- */
+if (introOn) {
+  const curtain = $('[data-intro]');
+  const done = () => root.classList.add('intro-done');
+  curtain?.addEventListener('click', done);
+  addEventListener('keydown', done, { once: true });
+  window.setTimeout(done, 2700);
+}
+
+/* ---------- rotating word in the headline ---------- */
+const rot = $('[data-rotator]');
+if (rot && !reduced.matches) {
+  const items = $$('.rot__item', rot);
+  const every = 3000;
+  rot.style.setProperty('--rot-ms', `${every}ms`);
+  let i = 0, timer: number | undefined;
+  const step = () => {
+    const cur = items[i];
+    i = (i + 1) % items.length;
+    cur.classList.remove('is-on'); cur.classList.add('is-out');
+    window.setTimeout(() => cur.classList.remove('is-out'), 800);
+    items[i].classList.add('is-on');
+  };
+  const start = () => { if (timer) return; rot.classList.add('is-running'); timer = window.setInterval(step, every); };
+  const stop = () => { window.clearInterval(timer); timer = undefined; rot.classList.remove('is-running'); };
+  window.setTimeout(() => {
+    start();
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(rot);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  }, introMs + 1200);
+}
+
+/* ---------- dot field behind the hero: reacts to the pointer, a slow wave passes ---------- */
+const field = $<HTMLCanvasElement>('[data-field]');
+if (field) {
+  const ctx = field.getContext('2d')!;
+  const hero = field.parentElement!;
+  let w = 0, h = 0, dpr = 1, gap = 26, cols = 0, rows = 0;
+  let running = false, raf = 0;
+  const target = { x: -9999, y: -9999 }, ptr = { x: -9999, y: -9999 };
+  let ink = '#0f0f0e', accent = '#2a35f0';
+  const readColors = () => { const cs = getComputedStyle(root); ink = cs.getPropertyValue('--ink').trim(); accent = cs.getPropertyValue('--accent').trim(); };
+  const size = () => {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    w = hero.clientWidth; h = hero.clientHeight;
+    gap = w < 768 ? 22 : 26;
+    field.width = Math.round(w * dpr); field.height = Math.round(h * dpr);
+    cols = Math.ceil(w / gap) + 1; rows = Math.ceil(h / gap) + 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!running) draw(0);
+  };
+  const R = 180;
+  function draw(t: number) {
+    ctx.clearRect(0, 0, w, h);
+    ptr.x += (target.x - ptr.x) * 0.12; ptr.y += (target.y - ptr.y) * 0.12;
+    const hot: [number, number, number, number][] = [];
+    ctx.beginPath();
+    ctx.fillStyle = ink; ctx.globalAlpha = 0.16;
+    const off = (gap / 2);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        let x = c * gap + off - gap / 2, y = r * gap + off - gap / 2;
+        let rad = 1.05;
+        const wave = reduced.matches ? 0 : Math.sin(x * 0.0045 + y * 0.007 - t * 0.0011);
+        if (wave > 0.9) rad += ((wave - 0.9) / 0.1) * 0.9;
+        const dx = x - ptr.x, dy = y - ptr.y, d = Math.hypot(dx, dy);
+        if (d < R) {
+          const f = (1 - d / R) ** 2;
+          x += (dx / (d || 1)) * f * 12; y += (dy / (d || 1)) * f * 12;
+          hot.push([x, y, rad + f * 2.6, f]);
+          continue;
+        }
+        ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+    ctx.fillStyle = accent;
+    for (const [x, y, rad, f] of hot) { ctx.globalAlpha = 0.18 + f * 0.82; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  const loop = (t: number) => { draw(t); raf = requestAnimationFrame(loop); };
+  const play = () => { if (running || reduced.matches) return; running = true; raf = requestAnimationFrame(loop); };
+  const pause = () => { running = false; cancelAnimationFrame(raf); };
+  readColors(); size();
+  new ResizeObserver(size).observe(hero);
+  new MutationObserver(() => { readColors(); if (!running) draw(0); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  hero.addEventListener('pointermove', (e) => { const b = hero.getBoundingClientRect(); target.x = e.clientX - b.left; target.y = e.clientY - b.top; if (ptr.x < -999) { ptr.x = target.x; ptr.y = target.y; } }, { passive: true });
+  hero.addEventListener('pointerleave', () => { target.x = -9999; target.y = -9999; });
+  window.setTimeout(() => {
+    field.classList.add('is-on');
+    new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? play() : pause())).observe(hero);
+    document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
+  }, introMs + 300);
+}
+
+/* ---------- featured card: gentle tilt and light that follow the pointer ---------- */
+if (matchMedia('(hover: hover)').matches && !reduced.matches) {
+  $$('[data-tilt]').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const b = card.getBoundingClientRect();
+      const px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+      card.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
+      card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+  });
+}
+
+/* ---------- scrolling page previews ---------- */
+if ('IntersectionObserver' in window && !reduced.matches) {
+  // auto: play while at least a third is on screen, unless paused by hand
+  const autos = $$('[data-scroller="auto"]');
+  const ioAuto = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const el = e.target as HTMLElement;
+    if (el.dataset.paused) return;
+    el.classList.toggle('is-playing', e.isIntersecting);
+  }), { threshold: 0.35 });
+  autos.forEach((el) => {
+    ioAuto.observe(el);
+    const btn = $<HTMLButtonElement>('[data-scroller-toggle]', el);
+    const label = btn && $('[data-scroller-label]', btn);
+    btn?.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const paused = !el.dataset.paused;
+      if (paused) { el.dataset.paused = '1'; el.classList.remove('is-playing'); btn.setAttribute('data-paused', ''); }
+      else { delete el.dataset.paused; el.classList.add('is-playing'); btn.removeAttribute('data-paused'); }
+      if (label) label.textContent = (paused ? btn.dataset.lPlay : btn.dataset.lPause) ?? '';
+    });
+  });
+  // hover previews on touch screens: play while the card crosses the middle of the screen
+  if (matchMedia('(hover: none)').matches) {
+    const ioMid = new IntersectionObserver((entries) => entries.forEach((e) => (e.target as HTMLElement).classList.toggle('is-playing', e.isIntersecting)), { rootMargin: '-30% 0px -30% 0px' });
+    $$('[data-scroller="hover"]').forEach((el) => ioMid.observe(el));
+  }
+}
+
+/* ---------- blueprint tip ---------- */
+const dock = $('[data-dock]');
+if (dock && store.get('senvais-dock') !== 'off' && !root.hasAttribute('data-blueprint')) {
+  const away = (forever: boolean) => {
+    if (forever) store.set('senvais-dock', 'off');
+    dock.classList.add('is-away');
+    if (forever) window.setTimeout(() => (dock.hidden = true), 700);
+  };
+  window.setTimeout(() => { dock.hidden = false; dock.classList.add('is-shown'); }, introMs + 1700);
+  $('[data-dock-close]', dock)?.addEventListener('click', () => away(true));
+  const nearEnd = () => {
+    if (store.get('senvais-dock') === 'off') return;
+    dock.classList.toggle('is-away', scrollY + innerHeight > document.documentElement.scrollHeight - 220);
+  };
+  addEventListener('scroll', nearEnd, { passive: true });
 }

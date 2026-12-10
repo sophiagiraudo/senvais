@@ -34,10 +34,19 @@ const t = ui[locale];
     </div>
   </section>
   <section class="wrap" aria-labelledby="cta-title" style="padding-bottom:var(--section)">
-    <div class="callout">
-      <h2 class="h2" id="cta-title">{t.studio.cta}</h2>
-      <p class="lead">{t.studio.ctaText}</p>
-      <div class="btn-row"><a class="btn btn--solid" href={`mailto:${EMAIL}`}>{t.studio.write} <Icon name="arrow" class="arrow" /></a></div>
+    <div class="callout" data-reveal>
+      <span class="callout__dots" aria-hidden="true"></span>
+      <span class="callout__ghost" aria-hidden="true">senvais<b>.</b></span>
+      <div class="callout__text">
+        <p class="callout__label">{t.contact.label}</p>
+        <h2 class="callout__title" id="cta-title" data-bp>{t.studio.cta}</h2>
+        <p class="callout__lead">{t.studio.ctaText}</p>
+        <div class="callout__actions">
+          <a class="btn callout__btn" href={`mailto:${EMAIL}`}>{t.studio.write} <Icon name="arrow" class="arrow" /></a>
+          <span class="callout__mail">{EMAIL}</span>
+        </div>
+      </div>
+      <a class="callout__circle" href={`mailto:${EMAIL}`} aria-hidden="true" tabindex="-1"><Icon name="arrow-ne" size={44} /></a>
     </div>
   </section>
 </Base>

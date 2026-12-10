@@ -261,7 +261,6 @@ export const projects: Project[] = [
     tools: ['Figma'],
     link: { url: 'https://www.figma.com/proto/RQt0Kriq2KO31qH5D1iRLE/Peusso---Home?node-id=0-1&t=vFw3zuhB6XFeB9Qs-1', type: 'prototype' },
     summary: t('A clickable prototype of the home page for Peusso, an electrical and lighting retailer.', 'Un prototipo navegable de la página de inicio de Peusso, una casa de electricidad e iluminación.'),
-    cover: { src: 'peusso', alt: t('Peusso prototype home: search bar, category menu, a promotional banner and a row of purchase benefits.', 'Inicio del prototipo de Peusso: buscador, menú de categorías, un banner promocional y una fila de beneficios de compra.') },
     overview: [
       t('An online-store home page for Peusso (“Energía en expansión desde 1942”), built as an interactive Figma prototype with eight screens you can click through.', 'La página de inicio de una tienda online para Peusso (“Energía en expansión desde 1942”), hecha como prototipo interactivo en Figma con ocho pantallas navegables.'),
     ],
@@ -270,7 +269,6 @@ export const projects: Project[] = [
       t('Category navigation for electricity, lighting and outlet.', 'Navegación por categorías: electricidad, iluminación y outlet.'),
       t('A promotional carousel, a row of purchase benefits (instalments, shipping, payment methods, support) and best sellers by category.', 'Un carrusel de promociones, una fila de beneficios (cuotas, envíos, medios de pago, atención) y los más vendidos por categoría.'),
     ],
-    captured: '2026-12-10',
   },
   {
     slug: 'congenia',

@@ -901,7 +901,7 @@ a:hover .type-tile--waves .type-tile__tag { background: #0d0d0c; border-color: #
   color: #0d0d0c;
 }
 .foot__wm span { display: inline-block; }
-.foot__wm .dot { margin-left: 0.06em; }
+.foot__wm .dot { margin-left: 0.03em; color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .js .foot__wm span { transform: translateY(60%); opacity: 0; filter: blur(12px); transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease, filter 1s ease; transition-delay: calc(var(--i) * 60ms); }
   .js .foot__wm.is-in span { transform: none; opacity: 1; filter: none; }

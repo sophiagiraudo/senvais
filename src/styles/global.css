@@ -898,10 +898,10 @@ a:hover .type-tile--waves .type-tile__tag { background: #0d0d0c; border-color: #
 .foot__wm-wrap { overflow: hidden; }
 .foot__wm {
   font-size: calc((min(100vw, var(--max)) - 2 * var(--margin)) * 0.29); font-weight: 640; letter-spacing: -0.075em; line-height: 0.8; white-space: nowrap; margin: clamp(1.5rem, 4vw, 3rem) 0 0 -0.04em; padding-bottom: 0.04em; user-select: none;
-  color: #f4f1ec;
+  color: #0d0d0c;
 }
 .foot__wm span { display: inline-block; }
-.foot__wm .dot { color: #0d0d0c; }
+.foot__wm .dot { margin-left: 0.06em; }
 @media (prefers-reduced-motion: no-preference) {
   .js .foot__wm span { transform: translateY(60%); opacity: 0; filter: blur(12px); transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease, filter 1s ease; transition-delay: calc(var(--i) * 60ms); }
   .js .foot__wm.is-in span { transform: none; opacity: 1; filter: none; }

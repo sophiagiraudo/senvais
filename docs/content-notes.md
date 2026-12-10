@@ -5,10 +5,10 @@ Everything on the site was written from: Sofía's brief, `Sofia_Giraudo_Resume_U
 ## Needs Sofía's confirmation
 | Item | What the site says now | Why it needs review |
 |---|---|---|
-| Cruz Roja México, Docapoint, IMPULSA | “Professional work”, role “Interface design in Figma”, no screens | Context (employer/freelance), exact role and permission to show screens are unknown. Figma blocked the logged-out browser (HTTP 403), so the files could not be inspected. Descriptions are kept minimal on purpose. |
-| Peusso | “Professional work”, prototype screenshot shown | The prototype link opened publicly. Confirm the client is OK with the screenshot, or remove `cover` in `src/data/projects.ts`. |
-| Kairos Estrategia | “Professional work · review server” | Context/role unconfirmed. `http://kairos.instawp.xyz/` redirects to a valid HTTPS address, so the HTTPS URL is used. It is a staging (InstaWP) site with a client-comment widget. |
-| SearchMAS AI | “Professional work”, role “Web design” | Context and exact role unconfirmed. |
+| Cruz Roja México, Docapoint, IMPULSA | “Freelance work”, role “Interface design in Figma”, no screens | Context confirmed by Sofía (freelance, 10 Dec 2026). Exact role and permission to show screens still unknown; Figma files need login. |
+| Peusso | “Professional work”, prototype screenshot shown | Sofía confirmed the screenshot can be shown (10 Dec 2026). |
+| Kairos Estrategia | “Professional work at Grupo EON · review server” | Confirmed by Sofía: Grupo EON, design and development (10 Dec 2026). Staging (InstaWP) site with a client-comment widget. |
+| SearchMAS AI | “Professional work at Grupo EON”, role “Web design and development” | Confirmed by Sofía (10 Dec 2026). |
 | Congenia, Sahade | “Professional work at Grupo EON” | Confirmed by the CV (“Selected projects: Congenia Ingeniería (Grupo EON) · Sahade Hotel (Grupo EON)”). Exact share of design vs. build should be checked. |
 | Creación Urbana | “Portfolio project” | From the CV. Public repo `sophiagiraudo/creacion-urbana`. |
 | AI safety course | “Since November 2026 … Technical AI Safety course run by BAISH in Córdoba, based on BlueDot Impact's curriculum” | Taken from `Downloads/resumen-curso-technical-ai-safety.md` (start 4/11/2026). Completion status deliberately not stated. |
@@ -17,7 +17,7 @@ Everything on the site was written from: Sofía's brief, `Sofia_Giraudo_Resume_U
 
 ## Deliberately left out
 - Phone number (on the CV) — not published.
-- CV download — not added until Sofía approves publishing it.
+- CV download — Sofía chose not to publish it for now (10 Dec 2026).
 - Photos of Sofía — none supplied; none invented.
 - TodoFloral projects — excluded per brief.
 - Any metrics, clients, testimonials or research not documented.

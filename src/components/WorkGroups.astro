@@ -1,0 +1,19 @@
+---
+import { projects, groups } from '../data/projects';
+import { ui, type Locale } from '../i18n/ui';
+import Tile from './Tile.astro';
+interface Props { locale: Locale; include?: ('design' | 'web')[] }
+const { locale, include = ['design', 'web'] } = Astro.props;
+const t = ui[locale];
+---
+{groups.filter((g) => (include as string[]).includes(g)).map((g) => (
+  <section class="group" data-group={g} aria-labelledby={`g-${g}`}>
+    <div class="group__head">
+      <h3 class="h3" id={`g-${g}`}>{t.work.groups[g]}</h3>
+      <p>{t.work.groupIntro[g]}</p>
+    </div>
+    <div class={`tiles tiles--${g}`}>
+      {projects.filter((p) => p.group === g).map((p) => <Tile p={p} locale={locale} />)}
+    </div>
+  </section>
+))}

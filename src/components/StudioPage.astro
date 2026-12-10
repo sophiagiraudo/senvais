@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Locale } from '../i18n/ui';
+import { EMAIL } from '../lib/paths';
+import PageHead from './PageHead.astro';
+import Icon from './Icon.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+<Base locale={locale} title={t.studio.label} current="studio" description={t.studio.intro}>
+  <PageHead label={t.studio.label} title={t.studio.title} intro={t.studio.intro} />
+  <section class="wrap" aria-labelledby="services-title">
+    <h2 class="sr-only" id="services-title">{t.studio.servicesTitle}</h2>
+    <ol class="services">
+      {t.studio.services.map((s, i) => (
+        <li class="service" data-reveal>
+          <span class="num">0{i + 1}</span>
+          <h3 data-bp>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="section" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="grid shead">
+        <p class="label shead__label">{t.studio.servicesTitle}</p>
+        <h2 class="h2 shead__title" id="process-title" data-bp>{t.studio.processTitle}</h2>
+      </div>
+      <ol class="steps">
+        {t.studio.process.map((s, i) => <li class="step" data-reveal><span class="num">0{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="wrap" aria-labelledby="cta-title" style="padding-bottom:var(--section)">
+    <div class="callout">
+      <h2 class="h2" id="cta-title">{t.studio.cta}</h2>
+      <p class="lead">{t.studio.ctaText}</p>
+      <div class="btn-row"><a class="btn btn--solid" href={`mailto:${EMAIL}`}>{t.studio.write} <Icon name="arrow" class="arrow" /></a></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+// Small inline icon set (stroke icons drawn for this site).
+interface Props { name: 'arrow' | 'arrow-ne' | 'arrow-left' | 'sun' | 'moon' | 'grid' | 'menu' | 'close' | 'copy'; class?: string; size?: number }
+const { name, class: cls, size = 16 } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  arrow: 'M3 8h10M9 4l4 4-4 4',
+  'arrow-ne': 'M4.5 11.5l7-7M5.5 4.5h6v6',
+  'arrow-left': 'M13 8H3M7 4L3 8l4 4',
+  sun: 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1',
+  moon: 'M13.5 9.6A5.5 5.5 0 016.4 2.5a5.5 5.5 0 107.1 7.1z',
+  grid: 'M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12',
+  menu: 'M2 5.5h12M2 10.5h12',
+  close: 'M3.5 3.5l9 9M12.5 3.5l-9 9',
+  copy: 'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',
+};
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>

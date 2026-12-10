@@ -1,0 +1,12 @@
+---
+// Typographic tile for projects whose screens can't be published. The blurred
+// ghost comes into focus on hover: the studio's "blur → focus" idea.
+interface Props { name: string; tag: string; small?: boolean }
+const { name, tag, small = false } = Astro.props;
+---
+<div class:list={['type-tile', { 'type-tile--sm': small }]}>
+  <span class="type-tile__lines" aria-hidden="true"></span>
+  <span class="type-tile__tag">{tag}</span>
+  <span class="type-tile__ghost" aria-hidden="true">{name}</span>
+  <span class="type-tile__word" aria-hidden="true">{name}</span>
+</div>

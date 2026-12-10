@@ -1,0 +1,12 @@
+---
+interface Props { label: string; title: string; intro?: string; id?: string }
+const { label, title, intro, id = 'page-title' } = Astro.props;
+---
+<header class="phead">
+  <div class="wrap grid phead__grid">
+    <p class="label phead__label">{label}</p>
+    <h1 class="h1 phead__title" id={id} data-bp>{title}</h1>
+    {intro && <p class="lead phead__intro">{intro}</p>}
+    <slot />
+  </div>
+</header>

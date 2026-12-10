@@ -1,0 +1,30 @@
+---
+// Editorial feature for the flagship products (PRISM, ISOTHERM).
+import type { Project } from '../data/projects';
+import { projects } from '../data/projects';
+import { ui, type Locale } from '../i18n/ui';
+import { href } from '../lib/paths';
+import Shot from './Shot.astro';
+import Icon from './Icon.astro';
+interface Props { p: Project; locale: Locale; flip?: boolean; heading?: 'h2' | 'h3' }
+const { p, locale, flip = false, heading = 'h3' } = Astro.props;
+const t = ui[locale];
+const n = String(projects.indexOf(p) + 1).padStart(2, '0');
+const H = heading;
+---
+<article class:list={['grid feature', { 'feature--flip': flip }]}>
+  <a class="frame frame--16x10 feature__media" href={href(locale, `work/${p.slug}/`)} tabindex="-1" aria-hidden="true" data-reveal data-bp>
+    {p.cover && <Shot src={p.cover.src} alt="" sizes="(min-width: 900px) 66vw, 100vw" />}
+    <span class="frame__badge">{t.nav.lab} · {p.year}</span>
+  </a>
+  <div class="feature__text">
+    <div class="feature__index"><span class="num">{n} / {String(projects.length).padStart(2, '0')}</span><span class="num">{p.year}</span></div>
+    <H class="feature__name" data-bp>{p.name}</H>
+    <p class="feature__type">{p.type[locale]}</p>
+    <p class="feature__summary">{p.summary[locale]}</p>
+    <div class="btn-row">
+      <a class="btn btn--solid" href={href(locale, `work/${p.slug}/`)}>{t.work.viewCase} <Icon name="arrow" class="arrow" /><span class="sr-only">: {p.name}</span></a>
+      <a class="btn btn--ghost" href={p.link.url} target="_blank" rel="noopener">{t.work.openLive} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">: {p.name} ({t.a11y.external})</span></a>
+    </div>
+  </div>
+</article>

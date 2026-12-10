@@ -1,0 +1,176 @@
+---
+import '../styles/global.css';
+import { ui, type Locale } from '../i18n/ui';
+import { href, asset, pagePath, EMAIL, LINKEDIN, GITHUB } from '../lib/paths';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** which nav item is current */
+  current?: 'studio' | 'work' | 'lab' | 'about';
+  image?: string;
+}
+const { locale, title, description, current, image = 'og.png' } = Astro.props;
+const t = ui[locale];
+const path = pagePath(Astro.url.pathname);
+const pageTitle = title ? `${title} — senvais.` : `senvais. — ${t.meta.descriptor}`;
+const desc = description ?? t.meta.description;
+const canonical = new URL(href(locale, path), Astro.site).toString();
+const nav = [
+  { key: 'studio', label: t.nav.studio, to: href(locale, 'studio/') },
+  { key: 'work', label: t.nav.work, to: href(locale, 'work/') },
+  { key: 'lab', label: t.nav.lab, to: href(locale, 'lab/') },
+  { key: 'about', label: t.nav.about, to: href(locale, 'about/') },
+  { key: 'contact', label: t.nav.contact, to: '#contact' },
+] as const;
+---
+<!doctype html>
+<html lang={locale} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en', path), Astro.site).toString()} />
+    <link rel="alternate" hreflang="es" href={new URL(href('es', path), Astro.site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site).toString()} />
+    <meta name="author" content="Sofía Giraudo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="senvais." />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(asset(image), Astro.site).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_AR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ecebe7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <script is:inline>
+      // Set theme and blueprint before first paint to avoid a flash.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var s = localStorage.getItem('senvais-theme');
+          var dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          d.dataset.theme = dark ? 'dark' : 'light';
+          if (localStorage.getItem('senvais-blueprint') === '1') d.setAttribute('data-blueprint', '');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.a11y.skip}</a>
+
+    <header class="site-header" data-header>
+      <div class="wrap site-header__inner">
+        <a class="brand" href={href(locale)} aria-label={t.a11y.home} data-bp>senvais<span class="dot">.</span></a>
+        <nav class="nav" aria-label={t.a11y.mainNav}>
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.to} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="tools">
+          <button class="tool hide-sm" type="button" data-blueprint-toggle aria-pressed="false" title={t.a11y.blueprint}>
+            <Icon name="grid" /><span>{t.controls.blueprint}</span><span class="sr-only">— {t.a11y.blueprint}</span>
+          </button>
+          <button class="tool" type="button" data-theme-toggle aria-label={t.a11y.theme} title={t.a11y.theme}>
+            <Icon name="moon" class="theme-icon--light" /><Icon name="sun" class="theme-icon--dark" />
+          </button>
+          <div class="lang hide-sm" role="group" aria-label={t.a11y.language}>
+            <a href={href('en', path)} hreflang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+            <a href={href('es', path)} hreflang="es" lang="es" aria-current={locale === 'es' ? 'true' : undefined}>ES</a>
+          </div>
+          <button class="tool menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu">
+            <Icon name="menu" /><span>{t.nav.menu}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label={t.nav.menu} data-menu>
+      <button class="tool menu__close" type="button" data-menu-close><Icon name="close" /><span>{t.nav.close}</span></button>
+      <a class="brand" href={href(locale)} style="position:absolute;top:20px;left:var(--margin)" tabindex="-1" aria-hidden="true">senvais<span class="dot">.</span></a>
+      <nav aria-label={t.a11y.mainNav}>
+        <ul class="menu__links">
+          {nav.map((n, i) => (
+            <li><a href={n.to} style={`--i:${i}`} aria-current={current === n.key ? 'page' : undefined} data-menu-link><span class="num">0{i + 1}</span>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="menu__tools">
+        <button class="tool" type="button" data-blueprint-toggle aria-pressed="false">
+          <Icon name="grid" /><span>{t.controls.blueprint}</span><span class="sr-only">— {t.a11y.blueprint}</span>
+        </button>
+        <div class="lang" role="group" aria-label={t.a11y.language}>
+          <a href={href('en', path)} hreflang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+          <a href={href('es', path)} hreflang="es" lang="es" aria-current={locale === 'es' ? 'true' : undefined}>ES</a>
+        </div>
+      </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="contact" id="contact">
+      <div class="wrap">
+        <div class="grid contact__grid">
+          <p class="label contact__label">{t.contact.label}</p>
+          <div class="contact__main">
+            <h2 class="contact__title" data-bp>{t.contact.title}</h2>
+            <p class="lead">{t.contact.text}</p>
+            <div class="contact__email">
+              <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <button class="tool" type="button" data-copy={EMAIL} data-copied-label={t.contact.copied}>
+                <Icon name="copy" /><span data-copy-label>{t.contact.copy}</span>
+              </button>
+            </div>
+            <div class="contact__links">
+              <a class="btn btn--ghost" href={LINKEDIN} target="_blank" rel="noopener">{t.contact.linkedin} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>
+              <a class="btn btn--ghost" href={GITHUB} target="_blank" rel="noopener">{t.contact.github} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 senvais. {t.footer.rights}</span>
+          <span>{t.footer.built}</span>
+          <a href="#main">{t.footer.top} ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="bp-layer" aria-hidden="true">
+      <div class="bp-cols"><div class="wrap"><div class="grid">{Array.from({ length: 12 }, () => <i />)}</div></div></div>
+      <div class="bp-cross-x" data-bp-x></div>
+      <div class="bp-cross-y" data-bp-y></div>
+    </div>
+    <aside class="bp-layer bp-panel" aria-label={t.blueprint.title} data-bp-panel>
+      <h2>{t.blueprint.title}</h2>
+      <p>{t.blueprint.body}</p>
+      <dl>
+        <dt>{t.blueprint.viewport}</dt><dd data-bp-vp>—</dd>
+        <dt>{t.blueprint.layout}</dt><dd data-bp-layout data-l-mobile={t.blueprint.mobile} data-l-tablet={t.blueprint.tablet} data-l-desktop={t.blueprint.desktop}>—</dd>
+        <dt>{t.blueprint.columns}</dt><dd data-bp-cols>—</dd>
+        <dt>{t.blueprint.scrolled}</dt><dd data-bp-scroll>—</dd>
+        <dt>{t.blueprint.pointer}</dt><dd data-bp-pointer>—</dd>
+      </dl>
+      <div class="bp-swatches"><i style="background:var(--paper)"></i><i style="background:var(--surface)"></i><i style="background:var(--ink-2)"></i><i style="background:var(--ink)"></i><i style="background:var(--accent)"></i></div>
+      <button type="button" data-blueprint-off>{t.blueprint.exit}</button>
+    </aside>
+    <p class="sr-only" aria-live="polite" data-live></p>
+
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

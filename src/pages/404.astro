@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+import { href } from '../lib/paths';
+const t = ui.en;
+const s = ui.es;
+---
+<Base locale="en" title="404">
+  <section class="nf">
+    <h1>{t.notFound.title}</h1>
+    <p class="lead">{t.notFound.text} <span lang="es">{s.notFound.text}</span></p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn--solid" href={href('en')}>{t.notFound.home}</a>
+      <a class="btn btn--ghost" href={href('es')} lang="es">{s.notFound.home}</a>
+    </div>
+  </section>
+</Base>

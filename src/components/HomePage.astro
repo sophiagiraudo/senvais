@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Locale } from '../i18n/ui';
+import { projects } from '../data/projects';
+import { href, EMAIL, LINKEDIN } from '../lib/paths';
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+import Feature from './Feature.astro';
+import WorkGroups from './WorkGroups.astro';
+import NameStory from './NameStory.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const [prism, isotherm] = projects;
+const word = 'senvais'.split('');
+const interest = t.about.interest;
+---
+<Base locale={locale}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="grid hero__meta">
+        <p>{t.hero.eyebrow}</p>
+        <p>{t.hero.location}</p>
+        <p>{t.hero.localTime} <span class="num" data-clock>--:--</span> <span aria-hidden="true">ART</span></p>
+      </div>
+      <div class="grid hero__body">
+        <h1 class="display hero__title" id="hero-title" data-bp>
+          {t.hero.headlineA} <span class="serif">{t.hero.headlineB}</span> {t.hero.headlineC}
+        </h1>
+        <div class="hero__aside">
+          <p class="lead">{t.hero.copy}</p>
+          <div class="btn-row">
+            <a class="btn btn--solid" href="#work">{t.hero.explore} <Icon name="arrow" class="arrow" /></a>
+            <a class="btn btn--ghost" href="#contact">{t.hero.contact}</a>
+          </div>
+          <p class="hero__founder">{t.hero.founder} <a class="link" href={href(locale, 'about/')}>Sofía Giraudo</a>, {t.hero.founderRole}.</p>
+        </div>
+        <a class="feature-chip hero__feature" href={href(locale, 'work/prism/')} data-bp>
+          <span class="feature-chip__img"><Shot src="prism-overview" alt="" sizes="(min-width: 1100px) 22vw, (min-width: 768px) 30vw, 90vw" eager /></span>
+          <span class="feature-chip__row">
+            <span>
+              <span class="label">{t.hero.featured}</span>
+              <strong>PRISM</strong>
+              <p>{t.hero.featuredText}</p>
+            </span>
+            <span class="round-arrow"><Icon name="arrow" /></span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="wrap hero__wm">
+      <p class="wm" data-wm data-bp aria-hidden="true">{word.map((l, i) => <span style={`--i:${i}`}>{l}</span>)}<span class="dot" style="--i:7">.</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title" style="padding-top:clamp(3rem,6vw,6rem)">
+    <div class="wrap">
+      <div class="grid shead">
+        <p class="label shead__label">{projects.length} {t.work.count}</p>
+        <h2 class="h1 shead__title" id="work-title" data-bp>{t.work.label}</h2>
+        <div class="shead__side" style="text-align:left;justify-self:start;display:grid;gap:1rem"><p class="muted">{t.work.intro}</p><a class="link small" style="justify-self:start" href={href(locale, 'work/')}>{t.work.seeAll}</a></div>
+      </div>
+      <Feature p={prism} locale={locale} />
+      <Feature p={isotherm} locale={locale} flip />
+      <WorkGroups locale={locale} />
+    </div>
+  </section>
+
+  <NameStory locale={locale} />
+
+  <section class="section founder" aria-labelledby="founder-title">
+    <div class="wrap grid founder__grid">
+      <p class="label founder__label" id="founder-title">{t.about.label}</p>
+      <p class="founder__quote" data-bp>{t.about.lead.split('.')[0]}. <em>{interest}</em></p>
+      <div class="founder__side">
+        <p class="muted">{t.about.studioNote}</p>
+        <div class="btn-row">
+          <a class="btn btn--solid" href={href(locale, 'about/')}>{t.about.more} <Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn--ghost" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>
+          <a class="btn btn--ghost" href={`mailto:${EMAIL}`}>{t.about.emailMe}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="index" aria-label={`${t.nav.studio}, ${t.nav.lab}, ${t.nav.about}`}>
+    <div class="wrap">
+      {[
+        { to: 'studio/', title: t.nav.studio, text: t.studio.intro.split('.')[0] + '.' },
+        { to: 'lab/', title: t.nav.lab, text: t.lab.teaser },
+        { to: 'about/', title: t.nav.about, text: t.about.teaser },
+      ].map((r, i) => (
+        <a class="index__row" href={href(locale, r.to)}>
+          <span class="num">0{i + 1}</span>
+          <span class="index__title">{r.title}</span>
+          <span class="index__text">{r.text}</span>
+          <span class="round-arrow"><Icon name="arrow" size={18} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

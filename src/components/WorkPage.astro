@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Locale } from '../i18n/ui';
+import { projects, groups } from '../data/projects';
+import PageHead from './PageHead.astro';
+import Feature from './Feature.astro';
+import WorkGroups from './WorkGroups.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const count = (g: string) => projects.filter((p) => p.group === g).length;
+---
+<Base locale={locale} title={t.work.title} current="work">
+  <PageHead label={`${projects.length} ${t.work.count}`} title={t.work.title} intro={t.work.intro} />
+  <div class="wrap">
+    <div class="filters" role="group" aria-label={t.work.filterLabel}>
+      <span class="filters__label" aria-hidden="true">{t.work.filterLabel}</span>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">{t.work.all} <span class="num">{projects.length}</span></button>
+      {groups.map((g) => <button class="chip" type="button" data-filter={g} aria-pressed="false">{t.work.groupsShort[g]} <span class="num">{count(g)}</span></button>)}
+    </div>
+    <section class="group" data-group="product" aria-labelledby="g-product">
+      <div class="group__head">
+        <h2 class="h3" id="g-product">{t.work.groups.product}</h2>
+        <p>{t.work.groupIntro.product}</p>
+      </div>
+      <Feature p={projects[0]} locale={locale} />
+      <Feature p={projects[1]} locale={locale} flip />
+    </section>
+    <WorkGroups locale={locale} />
+  </div>
+</Base>

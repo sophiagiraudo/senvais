@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Locale } from '../i18n/ui';
+import { projects } from '../data/projects';
+import PageHead from './PageHead.astro';
+import Feature from './Feature.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+<Base locale={locale} title={t.lab.title} current="lab" description={t.lab.intro}>
+  <PageHead label={t.lab.label} title={t.lab.title} intro={t.lab.intro} />
+  <div class="wrap">
+    {projects.filter((p) => p.group === 'product').map((p, i) => <Feature p={p} locale={locale} flip={i % 2 === 1} heading="h2" />)}
+  </div>
+  <section class="section" aria-labelledby="rules-title">
+    <div class="wrap">
+      <div class="grid shead">
+        <p class="label shead__label">{t.lab.label}</p>
+        <h2 class="h2 shead__title" id="rules-title" data-bp>{t.lab.principles}</h2>
+      </div>
+      <ol class="rules">
+        {t.lab.rules.map((r, i) => <li data-reveal><span class="num" style="color:var(--accent-ink);font-size:var(--fs-micro)">0{i + 1}</span><strong>{r.title}</strong><span>{r.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+</Base>

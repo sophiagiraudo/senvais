@@ -21,6 +21,8 @@ export interface Project {
   group: Group;
   /** visual weight in grids */
   size: 'xl' | 'l' | 'm';
+  /** the grid tile scrolls through the full page on hover (only a few, on purpose) */
+  scroll?: boolean;
   type: T;
   context: T;
   role: T;
@@ -264,6 +266,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'congenia',
+    scroll: true,
     name: 'Congenia Ingeniería',
     group: 'web',
     size: 'm',
@@ -290,6 +293,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'kairos',
+    scroll: true,
     name: 'Kairos Estrategia',
     group: 'web',
     size: 'm',

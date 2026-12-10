@@ -59,6 +59,7 @@ const en = {
     featured: 'Featured product',
     featuredText: 'Compare AI models with the evidence in view.',
     featuredCta: 'See the case study',
+    isoText: 'See heatwave risk coming and plan the response.',
     scroll: 'Scroll',
   },
   name: {
@@ -288,6 +289,7 @@ const es: UI = {
     featured: 'Producto destacado',
     featuredText: 'Compará modelos de IA con la evidencia a la vista.',
     featuredCta: 'Ver el caso',
+    isoText: 'Anticipá el riesgo de una ola de calor y planificá la respuesta.',
     scroll: 'Bajá',
   },
   name: {

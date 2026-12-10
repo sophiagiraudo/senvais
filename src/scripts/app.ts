@@ -407,22 +407,29 @@ if (dock && store.get('senvais-dock') !== 'off' && !root.hasAttribute('data-blue
   addEventListener('scroll', nearEnd, { passive: true });
 }
 
-/* ---------- PRISM frame grows to full screen while scrolling ---------- */
+/* ---------- ISOTHERM frame grows to full screen while scrolling ---------- */
+// The frame eases toward the scroll position instead of snapping to it, so it glides.
 const zoom = $('[data-zoom]');
 if (zoom && !reduced.matches) {
-  let raf = 0;
-  const update = () => {
-    raf = 0;
+  let raf = 0, cur = -1, target = 0;
+  const measure = () => {
     const r = zoom.getBoundingClientRect();
     const span = r.height - innerHeight;
-    const p = span > 0 ? Math.min(1, Math.max(0, -r.top / (span * 0.7))) : 1;
-    const e = 1 - Math.pow(1 - p, 3); // ease out
-    zoom.style.setProperty('--p', e.toFixed(4));
+    const p = span > 0 ? Math.min(1, Math.max(0, -r.top / (span * 0.75))) : 1;
+    target = p * p * (3 - 2 * p); // smoothstep: slow start, slow finish
   };
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  const step = () => {
+    raf = 0;
+    measure();
+    cur = cur < 0 ? target : cur + (target - cur) * 0.09;
+    if (Math.abs(target - cur) < 0.0005) cur = target;
+    zoom.style.setProperty('--p', cur.toFixed(4));
+    if (cur !== target) raf = requestAnimationFrame(step);
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(step); };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
-  update();
+  step();
 }
 
 /* ---------- words light up one by one as the reader scrolls ---------- */

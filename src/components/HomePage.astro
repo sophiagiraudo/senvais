@@ -7,17 +7,18 @@ import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import Feature from './Feature.astro';
 import WorkGroups from './WorkGroups.astro';
-import NameStory from './NameStory.astro';
 import Scroller from './Scroller.astro';
 import { hasShot } from '../lib/shots';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = ui[locale];
 const [prism, isotherm] = projects;
-const word = 'senvais'.split('');
+// SENVAIS as seven columns; each letter knows which idea it belongs to (the I is shared)
+const letters: [string, string][] = [['S', 'sen'], ['E', 'sen'], ['N', 'sen'], ['V', 'v'], ['A', 'ai'], ['I', 'ai is'], ['S', 'is']];
+const bars: Record<string, [number, number]> = { sen: [1, 4], v: [4, 5], ai: [5, 7], is: [6, 8] };
 const interest = t.about.interest;
 const wordsA = t.hero.headlineA.split(' ');
-const prismFull = hasShot('prism-full');
+const isoFull = hasShot('isotherm-full');
 const words = (str: string) => str.split(/\s+/).filter(Boolean);
 ---
 <Base locale={locale}>
@@ -50,30 +51,16 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
         </div>
       </div>
     </div>
-    <div class="wrap hero__wm">
-      <p class="wm" data-wm data-bp aria-hidden="true">{word.map((l, i) => <span class="wm__l" style={`--i:${i}`}><span>{l}</span></span>)}<span class="wm__l dot" style="--i:7"><span>.</span></span></p>
-    </div>
-  </section>
-
-  <section class="zoom" data-zoom aria-labelledby="zoom-title">
-    <div class="zoom__sticky">
-      <div class="zoom__frame">
-        <span class="zoom__media">
-          {prismFull ? <Fragment>
-              <span class="zoom__desk"><Scroller src="prism-full" alt="" locale={locale} mode="auto" sizes="100vw" /></span>
-              {hasShot('prism-full-m') && <span class="zoom__mob"><Scroller src="prism-full-m" alt="" locale={locale} mode="auto" sizes="100vw" /></span>}
-            </Fragment>
-            : <Shot src="prism-overview" alt="" sizes="100vw" />}
-        </span>
-        <span class="zoom__cap">
-          <span>
-            <span class="label">{t.hero.featured}</span>
-            <strong id="zoom-title">PRISM</strong>
-            <span class="zoom__text">{t.hero.featuredText}</span>
-          </span>
-          <a class="zoom__cta" href={href(locale, 'work/prism/')}>{t.hero.featuredCta} <span class="round-arrow"><Icon name="arrow" /></span><span class="sr-only">: PRISM</span></a>
-        </span>
-      </div>
+    <div class="wrap hero__wm hname" data-story>
+      <p class="hname__letters" data-bp aria-hidden="true">{letters.map(([l, g], i) => <span class="hname__l" data-letter={g} style={`--i:${i}`}><span>{l}</span></span>)}</p>
+      <p class="sr-only">{t.name.intro}</p>
+      <ul class="hname__bars" aria-label={t.name.label}>
+        {t.name.parts.map((p, i) => (
+          <li style={`grid-column:${bars[p.key][0]} / ${bars[p.key][1]};--i:${i}`}>
+            <button type="button" class="hname__bar" data-part={p.key}><b>{p.letters}</b><span>{p.title}</span></button>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -85,12 +72,36 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
         <div class="shead__side" style="text-align:left;justify-self:start;display:grid;gap:1rem"><p class="muted">{t.work.intro}</p><a class="link small" style="justify-self:start" href={href(locale, 'work/')}>{t.work.seeAll}</a></div>
       </div>
       <Feature p={prism} locale={locale} />
-      <Feature p={isotherm} locale={locale} flip />
-      <WorkGroups locale={locale} />
     </div>
   </section>
 
-  <NameStory locale={locale} />
+  <section class="zoom" data-zoom aria-labelledby="zoom-title">
+    <div class="zoom__sticky">
+      <div class="zoom__frame">
+        <span class="zoom__media">
+          {isoFull ? <Fragment>
+              <span class="zoom__desk"><Scroller src="isotherm-full" alt="" locale={locale} mode="auto" sizes="100vw" /></span>
+              {hasShot('isotherm-full-m') && <span class="zoom__mob"><Scroller src="isotherm-full-m" alt="" locale={locale} mode="auto" sizes="100vw" /></span>}
+            </Fragment>
+            : isotherm.cover && <Shot src={isotherm.cover.src} alt="" sizes="100vw" />}
+        </span>
+        <span class="zoom__cap">
+          <span>
+            <span class="zoom__kicker">02 / {String(projects.length).padStart(2, '0')} · {t.nav.lab} · {isotherm.year}</span>
+            <strong id="zoom-title">{isotherm.name}</strong>
+            <span class="zoom__text">{t.hero.isoText}</span>
+          </span>
+          <a class="zoom__cta" href={href(locale, 'work/isotherm/')}>{t.hero.featuredCta} <span class="round-arrow"><Icon name="arrow" /></span><span class="sr-only">: {isotherm.name}</span></a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label={`${t.work.groups.web}, ${t.work.groups.design}`} style="padding-top:clamp(3rem,6vw,6rem)">
+    <div class="wrap">
+      <WorkGroups locale={locale} />
+    </div>
+  </section>
 
   <section class="section founder" aria-labelledby="founder-title">
     <div class="wrap grid founder__grid">

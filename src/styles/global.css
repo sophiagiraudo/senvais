@@ -355,14 +355,51 @@ a:hover .round-arrow { background: var(--accent); border-color: var(--accent); c
 @keyframes focus-in { from { opacity: 0; filter: blur(22px); transform: translateY(0.12em); } }
 @media (prefers-reduced-motion: reduce) { .wm { filter: none; opacity: 1; } .rot__item { transition: none !important; } }
 
-/* ---------- PRISM grows to fill the screen while scrolling ---------- */
+/* ---------- hero name: SEN · V · AI · IS as seven columns ---------- */
+.hero__eyebrow::before { display: none; }
+.hname__letters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--line); user-select: none; }
+.hname__l {
+  display: block; text-align: center; font-size: calc((min(100vw, var(--max)) - 2 * var(--margin)) * 0.16); font-weight: 640;
+  letter-spacing: -0.04em; line-height: 0.8; padding-top: 0.08em; border-left: 1px dashed var(--line);
+  clip-path: inset(-0.3em -0.1em 0 -0.1em); transition: color 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+.hname__l:first-child { border-left: 0; }
+.hname__l > span { display: inline-block; }
+.hname__bars { list-style: none; margin: 0; padding: 10px 0 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 0; }
+.hname__bars li { display: flex; padding-inline: 3px; min-width: 0; }
+.hname__bar {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.6rem; min-height: 30px; padding: 0.3rem 12px; border: 1px solid var(--line-strong);
+  border-radius: 999px; background: var(--paper); font-size: var(--fs-micro); color: var(--ink-2); text-align: left; cursor: pointer;
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s, opacity 0.4s;
+}
+.hname__bar b { font-family: var(--font-mono); font-weight: 600; color: var(--ink); transition: color 0.4s; }
+.hname__bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hname[data-active] .hname__l { opacity: 0.18; }
+.hname[data-active] .hname__l.is-on { opacity: 1; color: var(--accent); }
+.hname[data-active] .hname__bar { opacity: 0.55; }
+.hname[data-active] .hname__bar.is-on { opacity: 1; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.hname[data-active] .hname__bar.is-on b { color: var(--on-accent); }
+@media (max-width: 1099px) {
+  .hname__bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hname__bars li { grid-column: auto !important; }
+}
+@media (max-width: 599px) {
+  .hname__l { font-size: calc((100vw - 2 * var(--margin)) * 0.19); }
+  .hname__bars { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .hname__l > span { animation: wm-rise 1.25s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--intro-delay) + 0.35s + var(--i) * 70ms); }
+  .js .hname__bars li { animation: word-in 0.9s var(--ease-out) both; animation-delay: calc(var(--intro-delay) + 0.9s + var(--i) * 90ms); }
+}
+
+/* ---------- ISOTHERM grows to fill the screen while scrolling ---------- */
 .zoom { --p: 0; position: relative; }
 .zoom__sticky { display: grid; place-items: center; padding: var(--section) var(--margin) 0; }
 .zoom__frame {
   position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 100svh; overflow: hidden; border-radius: 14px;
   background: var(--paper-2); box-shadow: var(--shadow);
 }
-.js .zoom { height: 260svh; }
+.js .zoom { height: 300svh; }
 .js .zoom__sticky { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
 .js .zoom__frame {
   aspect-ratio: auto;
@@ -383,7 +420,8 @@ a:hover .round-arrow { background: var(--accent); border-color: var(--accent); c
   background: linear-gradient(to top, rgb(13 13 12 / 0.94) 0%, rgb(13 13 12 / 0.78) 45%, rgb(13 13 12 / 0.3) 78%, transparent);
   --ink-2: rgb(244 241 236 / 0.82);
 }
-.zoom__cap .label { color: rgb(244 241 236 / 0.85); }
+@media (max-width: 767px) { .zoom__cap { background: linear-gradient(to top, #0d0d0c 0%, #0d0d0c 74%, rgb(13 13 12 / 0.6) 90%, transparent); } }
+.zoom__kicker { display: block; font-size: var(--fs-micro); letter-spacing: 0.02em; color: rgb(244 241 236 / 0.85); }
 .zoom__cap strong { display: block; font-size: clamp(2.4rem, 1.2rem + 6vw, 7rem); font-weight: 620; letter-spacing: -0.06em; line-height: 0.9; margin-top: 0.4rem; }
 .zoom__text { display: block; margin-top: 0.6rem; font-size: var(--fs-lead); color: rgb(244 241 236 / 0.85); max-width: 32ch; }
 .zoom__cta { display: inline-flex; align-items: center; gap: 0.75rem; font-size: var(--fs-small); font-weight: 520; }

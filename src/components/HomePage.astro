@@ -16,9 +16,8 @@ const [prism, isotherm] = projects;
 // SENVAIS as seven columns; each letter knows which idea it belongs to (the I is shared)
 const letters: [string, string][] = [['S', 'sen'], ['E', 'sen'], ['N', 'sen'], ['V', 'v'], ['A', 'ai'], ['I', 'ai is'], ['S', 'is']];
 const bars: Record<string, [number, number]> = { sen: [1, 4], v: [4, 5], ai: [5, 7], is: [6, 8] };
-// what each letter column means, for the squares that light up behind the hero
+// which idea each letter column belongs to, so pointing at a column highlights it
 const colKeys = letters.map(([, g]) => g.split(' ')[0]);
-const colLabels = letters.map(([l], i) => { const p = t.name.parts.find((x) => x.key === colKeys[i])!; return `${l} · ${p.title}`; });
 const interest = t.about.interest;
 const wordsA = t.hero.headlineA.split(' ');
 const isoFull = hasShot('isotherm-full');
@@ -26,7 +25,8 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
 ---
 <Base locale={locale}>
   <section class="hero" aria-labelledby="hero-title" data-hero>
-    <canvas class="hero__field" data-field data-keys={JSON.stringify(colKeys)} data-labels={JSON.stringify(colLabels)} aria-hidden="true"></canvas>
+    <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
+    <canvas class="hero__field" data-field data-keys={JSON.stringify(colKeys)} aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="grid hero__body">
         <h1 class="display hero__title" id="hero-title" data-bp>
@@ -63,7 +63,7 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-title" style="padding-top:clamp(3rem,6vw,6rem)">
+  <section class="section" id="work" aria-labelledby="work-title" style="padding-block:clamp(3rem,6vw,6rem) clamp(1rem,2vw,2rem)">
     <div class="wrap">
       <div class="grid shead">
         <p class="label shead__label">{projects.length} {t.work.count}</p>
@@ -76,6 +76,9 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
 
   <section class="zoom" data-zoom aria-labelledby="zoom-title">
     <div class="zoom__sticky">
+      <p class="zoom__band" aria-hidden="true">
+        {[0, 1].map(() => <span class="zoom__run">{t.name.parts.map((p, i) => <Fragment><span class:list={{ serif: i % 2 }}>{p.title}</span><i></i></Fragment>)}</span>)}
+      </p>
       <div class="zoom__frame">
         <span class="zoom__media">
           {isoFull ? <Fragment>

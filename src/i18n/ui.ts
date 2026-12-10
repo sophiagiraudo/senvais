@@ -45,7 +45,6 @@ const en = {
   },
   hero: {
     eyebrow: 'Independent Design Studio & Innovation Lab',
-    localTime: 'Local time',
     headlineA: 'Where design',
     headlineB: 'meets',
     headlineC: 'engineering.',
@@ -95,6 +94,7 @@ const en = {
     },
     figmaTile: 'Figma file',
     protoTile: 'Figma prototype',
+    siteTile: 'Website',
   },
   lab: {
     label: 'Lab',
@@ -275,7 +275,6 @@ const es: UI = {
   },
   hero: {
     eyebrow: 'Estudio de diseño independiente y laboratorio de innovación',
-    localTime: 'Hora local',
     headlineA: 'Donde el diseño',
     headlineB: 'se encuentra con',
     headlineC: 'la ingeniería.',
@@ -325,6 +324,7 @@ const es: UI = {
     },
     figmaTile: 'Archivo de Figma',
     protoTile: 'Prototipo en Figma',
+    siteTile: 'Sitio web',
   },
   lab: {
     label: 'Lab',

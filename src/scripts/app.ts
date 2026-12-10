@@ -53,15 +53,6 @@ menu?.addEventListener('keydown', (e) => {
 });
 matchMedia('(min-width: 1000px)').addEventListener('change', (m) => { if (m.matches && menu?.classList.contains('is-open')) setMenu(false); });
 
-/* ---------- local time in Córdoba ---------- */
-const clocks = $$('[data-clock]');
-if (clocks.length) {
-  const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-AR' : 'en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Cordoba' });
-  const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
-  tick();
-  setInterval(tick, 20_000);
-}
-
 /* ---------- wordmark: fit to width, defocus on scroll ---------- */
 const wm = $('[data-wm]');
 function fitWordmark() {
@@ -286,8 +277,10 @@ if (rot && !reduced.matches) {
 }
 
 /* ---------- hero grid: big squares, lined up with the seven letters of the name.
-   The square under the cursor lights up with a slowly moving orange gradient,
-   shows what its letter means and highlights that idea in the name below. ---------- */
+   The square under the cursor lights up with a slowly moving orange gradient
+   (dark behind the orange serif word, so it stays readable). The squares stop
+   above the name, whose letters carry the same waves; pointing at a column
+   highlights that idea in the name. ---------- */
 const field = $<HTMLCanvasElement>('[data-field]');
 if (field) {
   const ctx = field.getContext('2d')!;
@@ -295,20 +288,27 @@ if (field) {
   const anchor = $('.hname__letters', hero);
   const storyEl = $('[data-story]', hero);
   const keys: string[] = JSON.parse(field.dataset.keys || '[]');
-  const labels: string[] = JSON.parse(field.dataset.labels || '[]');
+  // Behind the orange serif word (and the small line under it, which inverts its colour,
+  // see .hero__eyebrow) squares turn dark instead of orange, or pale where they would
+  // also sit under other black text.
+  const pick = (sel: string) => Array.from(hero.querySelectorAll<HTMLElement>(sel));
+  const darkOn = pick('.hero__title .serif, .hero__eyebrow');
+  const keepClear = pick('.hero__title .w:not(:has(.serif)), .hero__aside > *');
   const wave = document.createElement('canvas');
   const wctx = wave.getContext('2d')!;
   const WS = 6; // the gradient is drawn small and scaled up: it is soft anyway
   let w = 0, h = 0, dpr = 1, cell = 100, span = 1, left = 0, top = 0, jmin = 0, imin = 0, cols = 0, rows = 0;
   let heat = new Float32Array(0), want = new Float32Array(0);
-  let line = 'rgba(15,15,14,0.09)', mono = 'ui-monospace, monospace';
+  let line = 'rgba(15,15,14,0.09)', ink = '#0d0d0c', pale = '#e4e1d9';
+  let dark = new Uint8Array(0);
   let raf = 0, running = false, last = 0, visible = false;
   let px = -1, py = -1, hot = -1, lastMove = 0, lastCol = -2, nextBlink = 0;
 
   const readColors = () => {
     const cs = getComputedStyle(root);
     line = root.dataset.theme === 'dark' ? 'rgba(237,236,232,0.1)' : 'rgba(15,15,14,0.09)';
-    mono = cs.getPropertyValue('--font-mono').trim() || mono;
+    ink = cs.getPropertyValue('--ink').trim() || ink;
+    pale = root.dataset.theme === 'dark' ? '#2c2b28' : '#e4e1d9';
   };
   const size = () => {
     dpr = Math.min(2, devicePixelRatio || 1);
@@ -322,7 +322,14 @@ if (field) {
     top = ab ? ab.bottom - hb.top : h; // a line runs along the foot of the letters
     jmin = -Math.ceil(left / cell); imin = -Math.ceil(top / cell);
     cols = Math.ceil((w - left) / cell) - jmin; rows = Math.ceil((h - top) / cell) - imin;
-    heat = new Float32Array(cols * rows); want = new Float32Array(cols * rows);
+    heat = new Float32Array(cols * rows); want = new Float32Array(cols * rows); dark = new Uint8Array(cols * rows);
+    const rects = (els: HTMLElement[]) => els.map((el) => el.getBoundingClientRect());
+    const on = rects(darkOn), clear = rects(keepClear);
+    for (let n = 0; n < dark.length; n++) {
+      const x = left + ((n % cols) + jmin) * cell + hb.left, y = top + (((n / cols) | 0) + imin) * cell + hb.top; // in viewport coordinates, like the rects
+      const hits = (r: DOMRect) => Math.min(x + cell, r.right) - Math.max(x, r.left) > 2 && Math.min(y + cell, r.bottom) - Math.max(y, r.top) > 2;
+      if (on.some(hits)) dark[n] = clear.some(hits) ? 2 : 1;
+    }
     field.width = Math.round(w * dpr); field.height = Math.round(h * dpr);
     wave.width = Math.ceil(w / WS); wave.height = Math.ceil(h / WS);
     hot = -1;
@@ -330,9 +337,10 @@ if (field) {
   };
   const cellAt = (x: number, y: number) => {
     const c = Math.floor((x - left) / cell) - jmin, r = Math.floor((y - top) / cell) - imin;
-    return c >= 0 && c < cols && r >= 0 && r < rows ? r * cols + c : -1;
+    // nothing lights from the row of letters down: the letters have their own waves
+    return c >= 0 && c < cols && r >= 0 && r + imin < -1 ? r * cols + c : -1;
   };
-  const letterCol = (c: number) => { const j = (c + jmin) * span; return j >= 0 && j < 7 ? j : -1; };
+  const letterCol = (x: number) => { const j = Math.floor((x - left) / cell) * span; return x >= left && j >= 0 && j < 7 ? j : -1; };
 
   function drawWave(t: number) {
     const W = wave.width, H = wave.height;
@@ -367,7 +375,6 @@ if (field) {
     if (any) {
       drawWave(t);
       ctx.imageSmoothingEnabled = true;
-      ctx.font = `500 11px ${mono}`; ctx.textBaseline = 'top';
       for (let n = 0; n < heat.length; n++) {
         const e = heat[n]; if (e <= 0.001) continue;
         const a = e * e * (3 - 2 * e);
@@ -376,14 +383,8 @@ if (field) {
         const x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(w, x + cell), y1 = Math.min(h, y + cell);
         if (x1 <= x0 || y1 <= y0) continue;
         ctx.globalAlpha = a;
-        ctx.drawImage(wave, x0 / WS, y0 / WS, (x1 - x0) / WS, (y1 - y0) / WS, x0, y0, x1 - x0, y1 - y0);
-        const lc = letterCol(c);
-        if (lc >= 0 && cell >= 120 && a > 0.4 && labels[lc]) {
-          ctx.globalAlpha = (a - 0.4) / 0.6;
-          ctx.fillStyle = '#fff8ef';
-          const full = labels[lc].toUpperCase();
-          ctx.fillText(ctx.measureText(full).width <= cell - 24 ? full : full.split(' · ')[0], x + 12, y + 12);
-        }
+        if (dark[n]) { ctx.fillStyle = dark[n] === 1 ? ink : pale; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); }
+        else ctx.drawImage(wave, x0 / WS, y0 / WS, (x1 - x0) / WS, (y1 - y0) / WS, x0, y0, x1 - x0, y1 - y0);
       }
       ctx.globalAlpha = 1;
     }
@@ -399,7 +400,7 @@ if (field) {
     const dt = last ? Math.min(64, t - last) : 16; last = t;
     // nobody pointing (phones, or a still mouse): a square lights up now and then
     if (!reduced.matches && t - lastMove > 2500 && t > nextBlink) {
-      const n = (Math.random() * heat.length) | 0; want[n] = 0.85; nextBlink = t + 650 + Math.random() * 700;
+      const n = (Math.random() * Math.max(0, -1 - imin) * cols) | 0; if (n < want.length) want[n] = 0.85; nextBlink = t + 650 + Math.random() * 700;
     }
     const any = draw(t, dt);
     if (running && (any || !reduced.matches)) raf = requestAnimationFrame(loop); else { running = false; last = 0; }
@@ -418,7 +419,7 @@ if (field) {
     const n = cellAt(x, y);
     if (hot >= 0 && hot !== n) want[hot] = 1;
     hot = n;
-    const lc = n >= 0 ? letterCol(n % cols) : -1;
+    const lc = letterCol(x);
     if (!onBars && lc !== lastCol) { lastCol = lc; tell(lc >= 0 ? keys[lc] : null); }
     play();
   };
@@ -441,7 +442,7 @@ if (field) {
   document.fonts?.ready.then(size);
   new MutationObserver(() => { readColors(); if (!running) draw(performance.now(), 0); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   window.setTimeout(() => {
-    field.classList.add('is-on');
+    field.classList.add('is-on'); size(); // the hero text has settled by now
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : pause(); }).observe(hero);
     document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
   }, introMs + 300);

@@ -22,6 +22,7 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
 ---
 <Base locale={locale}>
   <section class="hero" aria-labelledby="hero-title" data-hero>
+    <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
     <canvas class="hero__field" data-field aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="grid hero__meta">
@@ -38,8 +39,8 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
             </span>
           </span>
         </h1>
+        <p class="label hero__eyebrow in" style="--d:5">{t.hero.eyebrow}</p>
         <div class="hero__aside">
-          <p class="label hero__eyebrow in" style="--d:5">{t.hero.eyebrow}</p>
           <p class="lead in" style="--d:6">{t.hero.copy}</p>
           <div class="btn-row in" style="--d:7">
             <a class="btn btn--solid" href="#work">{t.hero.explore} <Icon name="arrow" class="arrow" /></a>

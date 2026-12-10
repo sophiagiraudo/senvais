@@ -90,8 +90,19 @@ if (wm) {
 /* ---------- reveal on scroll (focus-in) ---------- */
 const reveals = $$('[data-reveal]');
 if ('IntersectionObserver' in window && !reduced.matches) {
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  reveals.forEach((el) => io.observe(el));
+  // A wiped frame is clipped to nothing until it is revealed, and Chrome then never
+  // reports it as visible. Watch its parent instead and reveal the frame itself.
+  const owner = new Map<Element, Element>();
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    (owner.get(e.target) ?? e.target).classList.add('is-in');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  reveals.forEach((el) => {
+    const watch = el.matches('[data-reveal="wipe"].frame') && el.parentElement ? el.parentElement : el;
+    if (watch !== el) owner.set(watch, el);
+    io.observe(watch);
+  });
 } else reveals.forEach((el) => el.classList.add('is-in'));
 
 /* ---------- name story: SEN · V · AI · IS ---------- */
@@ -280,8 +291,8 @@ if (field) {
   let w = 0, h = 0, dpr = 1, gap = 26, cols = 0, rows = 0;
   let running = false, raf = 0;
   const target = { x: -9999, y: -9999 }, ptr = { x: -9999, y: -9999 };
-  let ink = '#0f0f0e', accent = '#f2432c';
-  const readColors = () => { const cs = getComputedStyle(root); ink = cs.getPropertyValue('--ink').trim(); accent = cs.getPropertyValue('--accent').trim(); };
+  let ink = '#0f0f0e';
+  const readColors = () => { ink = getComputedStyle(root).getPropertyValue('--ink').trim(); };
   const size = () => {
     dpr = Math.min(2, devicePixelRatio || 1);
     w = hero.clientWidth; h = hero.clientHeight;
@@ -316,8 +327,9 @@ if (field) {
       }
     }
     ctx.fill();
-    ctx.fillStyle = accent;
-    for (const [x, y, rad, f] of hot) { ctx.globalAlpha = 0.18 + f * 0.82; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill(); }
+    // dots near the pointer only move aside and darken slightly: no colour
+    ctx.fillStyle = ink;
+    for (const [x, y, , f] of hot) { ctx.globalAlpha = 0.16 + f * 0.22; ctx.beginPath(); ctx.arc(x, y, 1.05 + f * 0.6, 0, Math.PI * 2); ctx.fill(); }
     ctx.globalAlpha = 1;
   }
   const loop = (t: number) => { draw(t); raf = requestAnimationFrame(loop); };

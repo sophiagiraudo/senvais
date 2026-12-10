@@ -8,8 +8,10 @@ const en = {
   meta: {
     siteName: 'senvais.',
     descriptor: 'Independent Design Studio & Innovation Lab',
+    homeTitle: 'Sofía Giraudo · Digital Product Designer & Creative Developer',
+    jobTitle: 'Product Designer & Creative Developer',
     description:
-      'SENVAIS is the independent design studio of Sofía Giraudo: digital products at the intersection of human creativity, engineering and artificial intelligence.',
+      'Portfolio of Sofía Giraudo, Digital Product Designer and Creative Developer. SENVAIS is her independent design studio and innovation lab: product design, UI/UX, data visualization and AI-assisted development.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -48,9 +50,10 @@ const en = {
     headlineB: 'meets',
     headlineC: 'engineering.',
     rotate: ['engineering.', 'AI.', 'product.'],
-    copy: 'Designing thoughtful digital products at the intersection of human creativity, engineering and artificial intelligence.',
-    founder: 'Founded and led by',
-    founderRole: 'product & UI/UX designer',
+    copy: 'Designing and building digital products that turn complex problems into intuitive solutions through design, engineering and artificial intelligence.',
+    founder: 'Founded by',
+    founderRole: 'Digital Product Designer, Creative Developer & Systems Engineering Student',
+    portfolio: 'This is my personal studio and portfolio.',
     explore: 'Explore work',
     contact: 'Get in touch',
     featured: 'Featured product',
@@ -74,7 +77,7 @@ const en = {
     label: 'Selected work',
     title: 'Work',
     intro:
-      'Independent products first, then interface design and websites made for clients and employers. Each project has its own page.',
+      'Independent products first, then websites and product design made for clients and employers. Each project has its own page explaining what I did and why.',
     count: 'projects',
     all: 'All',
     filterLabel: 'Show',
@@ -95,7 +98,11 @@ const en = {
     label: 'Lab',
     title: 'The lab',
     intro:
-      'The lab is where I build independent products to explore questions I care about: how people make decisions with complex data, and how to make AI easier to understand and trust. These are not client projects.',
+      'An independent space for experimentation at the intersection of design, engineering and artificial intelligence.',
+    body: [
+      'The Lab explores emerging technologies, complex systems and new ways of solving real-world problems through digital products.',
+      'From interfaces that make AI model evaluations easier to compare to data-driven decision tools, each project is an opportunity to question, experiment, build and learn. Lab projects are working prototypes and independent products, not client work.',
+    ],
     principles: 'How lab projects are made',
     rules: [
       { title: 'Real data, honestly labelled', text: 'Sources are cited and dated. Simulated data is called simulated.' },
@@ -103,14 +110,14 @@ const en = {
       { title: 'AI-assisted, human-directed', text: 'I write the brief, set the direction and review every step. AI helps me research, write code and test faster.' },
       { title: 'Limits in the open', text: 'What a product does not do is written down, not hidden.' },
     ],
-    teaser: 'Independent products that explore decision-making, data and AI.',
+    teaser: 'Experiments at the intersection of design, engineering and AI.',
     open: 'Visit the lab',
   },
   studio: {
     label: 'Studio',
     title: 'What the studio does',
     intro:
-      'SENVAIS is a one-person studio. I take a product from a rough idea to a working, tested interface, and I can build it, not only draw it.',
+      'SENVAIS is an independent design studio and innovation lab founded by Sofía Giraudo. I take a product from a rough idea to a working, tested interface, and I can build it, not only draw it.',
     servicesTitle: 'Services',
     services: [
       { title: 'Product strategy', text: 'Turning a vague idea into a clear problem, a focused scope and a first version worth building.' },
@@ -119,7 +126,7 @@ const en = {
       { title: 'Design systems', text: 'Tokens, type scales and components for websites, so the whole product stays consistent.' },
       { title: 'Interactive prototyping', text: 'Clickable prototypes to try an idea before investing in it.' },
       { title: 'Creative frontend development', text: 'Responsive, accessible builds in HTML, CSS, JavaScript and WordPress, with motion where it helps.' },
-      { title: 'AI-assisted workflows', text: 'Using tools like Claude Code to explore, build and iterate faster, with human review at every step.' },
+      { title: 'AI-assisted workflows', text: 'Using tools like Claude Code to explore alternatives and bridge design and development, while I keep ownership of the creative and technical decisions.' },
     ],
     processTitle: 'How a project runs',
     process: [
@@ -135,40 +142,47 @@ const en = {
   about: {
     label: 'About',
     title: 'Sofía Giraudo',
-    role: 'Founder · product & UI/UX designer',
+    role: 'Product Designer & Creative Developer · Systems Engineering · AI-Driven Innovation',
     lead:
-      'I’m a designer and Information Systems Engineering student from Córdoba, Argentina. For five years I’ve been delivering digital projects (websites, interfaces and prototypes) from first requirements to launch.',
+      'I’m Sofía Giraudo, a Digital Product Designer, Creative Developer and Information Systems Engineering student based in Córdoba, Argentina. With five years of experience designing and building digital experiences, I combine creative thinking, technical understanding and a problem-solving mindset to turn complex ideas into intuitive, meaningful products.',
     interest:
-      'I’m particularly interested in designing *intuitive, trustworthy digital products* at the intersection of human-centered design, engineering and AI, including AI safety and evaluation.',
+      'I’m particularly interested in the intersection of design, engineering and artificial intelligence: how emerging technologies can help us build *more intelligent, accessible and trustworthy* digital experiences.',
     studioNote:
-      'SENVAIS is my independent studio. It is just me: there is no team behind it. Work I did for employers and clients is shown with its original context.',
+      'SENVAIS is an independent design studio and innovation lab founded by Sofía Giraudo, exploring the intersection of design, engineering and emerging technologies. Work done for employers and clients is shown with its original context.',
+    labNote:
+      'Through SENVAIS, I experiment with new ideas, develop digital products and explore the possibilities of human-centered technology. I believe design is not just about how something looks, but about how it works, what it solves and what it makes possible.',
+    aiTitle: 'How I work with AI',
+    aiText:
+      'I don’t use AI as a replacement for design thinking. I use it to accelerate experimentation, explore alternatives and bridge the gap between design and development, while keeping ownership of the creative and technical decisions: defining the problem, the product direction, the information architecture and the visual identity, and reviewing every result before it ships.',
     experienceTitle: 'Experience',
     educationTitle: 'Education',
     skillsTitle: 'Tools and skills',
     languagesTitle: 'Languages',
     present: 'Present',
     experience: [
-      { role: 'WordPress Developer', org: 'Government of the Province of Córdoba', dates: 'Jul 2026 to now', text: 'Websites and landing pages for public campaigns and events; contributing to the redesign of the government portal’s structure and navigation.' },
-      { role: 'Senior Web Designer / WordPress Developer', org: 'Grupo EON', dates: 'Nov 2022 to Nov 2026', text: 'Designed and built corporate websites, e-commerce sites and public portals, from requirements to delivery, across up to five projects at a time.' },
-      { role: 'Web Designer', org: 'Freelance', dates: 'Jul 2022 to now', text: 'Websites for local and international clients, managing requirements, scope and delivery.' },
+      { role: 'WordPress Developer', org: 'Government of the Province of Córdoba', dates: 'Jul 2026 to now', text: 'Websites and landing pages for public campaigns and events. Contributing to the redesign of the government portal’s structure and navigation, so citizens find services faster.' },
+      { role: 'Senior Web Designer / WordPress Developer', org: 'Grupo EON', dates: 'Nov 2022 to Nov 2026', text: 'Designed and built corporate websites, e-commerce sites and public portals, from requirements and information architecture to visual design, development, QA and delivery, coordinating up to five projects at a time.' },
+      { role: 'Web Designer', org: 'Freelance', dates: 'Jul 2022 to now', text: 'Websites and product interfaces for local and international clients, owning requirements, scope, design and delivery.' },
     ],
     education: [
       { title: 'Technical AI Safety', org: 'BlueDot Impact · in person in Córdoba, with BAISH', dates: '2026 · Selected for the in-person cohort · Certificate', url: 'https://bluedot.org/courses/technical-ai-safety' },
-      { title: 'Information Systems Engineering', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Since 2023 · Fifth year' },
+      { title: 'Information Systems Engineering', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Since 2023 · Fifth year · In progress' },
       { title: 'Front-End Development with React', org: 'Coderhouse', dates: '2022 to 2023 · Course' },
     ],
     skills: [
-      { group: 'Design', items: ['Figma', 'Adobe Illustrator', 'UI/UX design', 'Design systems for websites', 'Interactive prototyping', 'Information architecture'] },
-      { group: 'Build', items: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'WordPress / Elementor', 'Git / GitHub', 'React (coursework)'] },
-      { group: 'AI tools', items: ['Claude Code', 'Claude Design', 'Google Stitch'] },
-      { group: 'Ways of working', items: ['Agile, sprint-based teams', 'Cross-functional collaboration', 'Cross-device QA'] },
+      { group: 'Product Design & UX/UI', items: ['Figma (advanced)', 'User-centered design', 'Information architecture', 'User journeys', 'Interactive prototyping', 'Visual design', 'Interface systems', 'Responsive experiences', 'Accessibility considerations', 'Data visualization', 'Adobe Illustrator'] },
+      { group: 'Creative Development', items: ['HTML', 'CSS', 'JavaScript', 'Interactive interfaces', 'Animations and microinteractions', 'GSAP', 'WordPress', 'Elementor', 'Custom WordPress functionality', 'Integrations', 'Git / GitHub', 'QA and performance', 'React (coursework)'] },
+      { group: 'AI-Assisted Workflows', items: ['Claude Code', 'Claude Design', 'Google Stitch', 'Rapid prototyping', 'AI-assisted frontend development', 'Reviewing and validating generated output'] },
+      { group: 'Product & Project Collaboration', items: ['Agile and sprints', 'Project coordination', 'ClickUp', 'Notion', 'Asana', 'Cross-functional collaboration', 'Cross-device QA'] },
+      { group: 'Engineering & Emerging Technologies', note: 'Studying and exploring', items: ['Information Systems Engineering (in progress)', 'Systems thinking', 'Technical problem-solving', 'Responsible AI', 'AI Safety', 'Human-centered technology'] },
     ],
-    languages: 'Spanish (native) · English (upper-intermediate)',
+    languages: 'Spanish (native) · English (advanced, professional working proficiency)',
     recruiters: 'Hiring?',
     recruitersText:
-      'I’m open to UI/UX and Product Designer roles, especially at companies working on AI products. Email me directly or reach me on LinkedIn.',
+      'Open to international remote opportunities in product design, creative development and emerging technologies. Email me directly or reach me on LinkedIn.',
+    resume: 'Download résumé',
     emailMe: 'Email me',
-    teaser: 'Designer and engineering student. Five years delivering digital projects.',
+    teaser: 'Digital Product Designer & Creative Developer. Five years designing and building digital experiences.',
     more: 'More about me',
   },
   contact: {
@@ -182,7 +196,7 @@ const en = {
     copied: 'Copied',
   },
   footer: {
-    rights: 'Independent studio of Sofía Giraudo.',
+    rights: 'Independent studio and portfolio of Sofía Giraudo.',
     top: 'Back to top',
   },
   cs: {
@@ -221,8 +235,10 @@ const es: UI = {
   meta: {
     siteName: 'senvais.',
     descriptor: 'Estudio de diseño independiente y laboratorio de innovación',
+    homeTitle: 'Sofía Giraudo · Diseñadora de producto digital y desarrolladora creativa',
+    jobTitle: 'Diseñadora de producto y desarrolladora creativa',
     description:
-      'SENVAIS es el estudio de diseño independiente de Sofía Giraudo: productos digitales en el cruce entre creatividad humana, ingeniería e inteligencia artificial.',
+      'Portfolio de Sofía Giraudo, diseñadora de producto digital y desarrolladora creativa. SENVAIS es su estudio de diseño independiente y laboratorio de innovación: diseño de producto, UX/UI, visualización de datos y desarrollo asistido por IA.',
   },
   a11y: {
     skip: 'Ir al contenido',
@@ -261,9 +277,10 @@ const es: UI = {
     headlineB: 'se encuentra con',
     headlineC: 'la ingeniería.',
     rotate: ['la ingeniería.', 'la IA.', 'el producto.'],
-    copy: 'Diseño productos digitales cuidados, en el cruce entre la creatividad humana, la ingeniería y la inteligencia artificial.',
-    founder: 'Fundado y dirigido por',
-    founderRole: 'diseñadora de producto y UI/UX',
+    copy: 'Diseño y construyo productos digitales que convierten problemas complejos en soluciones intuitivas, combinando diseño, ingeniería e inteligencia artificial.',
+    founder: 'Fundado por',
+    founderRole: 'diseñadora de producto digital, desarrolladora creativa y estudiante de Ingeniería en Sistemas',
+    portfolio: 'Este es mi estudio y portfolio personal.',
     explore: 'Ver trabajos',
     contact: 'Escribime',
     featured: 'Producto destacado',
@@ -287,7 +304,7 @@ const es: UI = {
     label: 'Trabajos seleccionados',
     title: 'Trabajos',
     intro:
-      'Primero los productos independientes; después diseño de interfaces y sitios web hechos para clientes y empleadores. Cada proyecto tiene su propia página.',
+      'Primero los productos independientes; después sitios web y diseño de producto hechos para clientes y empleadores. Cada proyecto tiene su página, con qué hice y por qué.',
     count: 'proyectos',
     all: 'Todos',
     filterLabel: 'Mostrar',
@@ -308,7 +325,11 @@ const es: UI = {
     label: 'Lab',
     title: 'El lab',
     intro:
-      'El lab es donde construyo productos independientes para explorar preguntas que me importan: cómo decide la gente con datos complejos y cómo hacer que la IA sea más fácil de entender y de confiar. No son proyectos de clientes.',
+      'Un espacio independiente para experimentar en el cruce entre diseño, ingeniería e inteligencia artificial.',
+    body: [
+      'El Lab explora tecnologías emergentes, sistemas complejos y nuevas formas de resolver problemas reales con productos digitales.',
+      'Desde interfaces que hacen más fácil comparar evaluaciones de modelos de IA hasta herramientas de decisión basadas en datos, cada proyecto es una oportunidad para cuestionar, experimentar, construir y aprender. Son prototipos funcionales y productos propios, no trabajos para clientes.',
+    ],
     principles: 'Cómo se hacen los proyectos del lab',
     rules: [
       { title: 'Datos reales, bien etiquetados', text: 'Las fuentes se citan con fecha. Los datos simulados se llaman simulados.' },
@@ -316,14 +337,14 @@ const es: UI = {
       { title: 'Con IA, dirigido por una persona', text: 'Yo escribo el brief, defino la dirección y reviso cada paso. La IA me ayuda a investigar, programar y testear más rápido.' },
       { title: 'Límites a la vista', text: 'Lo que un producto no hace queda escrito, no escondido.' },
     ],
-    teaser: 'Productos independientes que exploran decisiones, datos e IA.',
+    teaser: 'Experimentos en el cruce entre diseño, ingeniería e IA.',
     open: 'Ir al lab',
   },
   studio: {
     label: 'Estudio',
     title: 'Qué hace el estudio',
     intro:
-      'SENVAIS es un estudio de una sola persona. Llevo un producto desde una idea suelta hasta una interfaz funcionando y probada, y la puedo construir, no solo dibujar.',
+      'SENVAIS es un estudio de diseño independiente y laboratorio de innovación fundado por Sofía Giraudo. Llevo un producto desde una idea suelta hasta una interfaz funcionando y probada, y la puedo construir, no solo dibujar.',
     servicesTitle: 'Servicios',
     services: [
       { title: 'Estrategia de producto', text: 'Convertir una idea difusa en un problema claro, un alcance acotado y una primera versión que valga la pena.' },
@@ -332,7 +353,7 @@ const es: UI = {
       { title: 'Sistemas de diseño', text: 'Tokens, escalas tipográficas y componentes para sitios web, para que todo el producto sea coherente.' },
       { title: 'Prototipos interactivos', text: 'Prototipos navegables para probar una idea antes de invertir en ella.' },
       { title: 'Desarrollo frontend creativo', text: 'Sitios responsive y accesibles en HTML, CSS, JavaScript y WordPress, con movimiento donde suma.' },
-      { title: 'Flujos de trabajo con IA', text: 'Herramientas como Claude Code para explorar, construir e iterar más rápido, con revisión humana en cada paso.' },
+      { title: 'Flujos de trabajo con IA', text: 'Herramientas como Claude Code para explorar alternativas y unir diseño y desarrollo, mientras las decisiones creativas y técnicas siguen siendo mías.' },
     ],
     processTitle: 'Cómo avanza un proyecto',
     process: [
@@ -348,40 +369,47 @@ const es: UI = {
   about: {
     label: 'Sobre mí',
     title: 'Sofía Giraudo',
-    role: 'Fundadora · diseñadora de producto y UI/UX',
+    role: 'Diseñadora de producto y desarrolladora creativa · Ingeniería en Sistemas · Innovación con IA',
     lead:
-      'Soy diseñadora y estudiante de Ingeniería en Sistemas de Información en Córdoba, Argentina. Hace cinco años que entrego proyectos digitales (sitios web, interfaces y prototipos) desde los primeros requisitos hasta el lanzamiento.',
+      'Soy Sofía Giraudo, diseñadora de producto digital, desarrolladora creativa y estudiante de Ingeniería en Sistemas de Información en Córdoba, Argentina. Hace cinco años que diseño y construyo experiencias digitales, y combino pensamiento creativo, comprensión técnica y foco en resolver problemas para convertir ideas complejas en productos intuitivos y con sentido.',
     interest:
-      'Me interesa especialmente diseñar *productos digitales intuitivos y confiables*, en el cruce entre el diseño centrado en las personas, la ingeniería y la IA, incluyendo la seguridad y la evaluación de la IA.',
+      'Me interesa especialmente el cruce entre diseño, ingeniería e inteligencia artificial: cómo las tecnologías emergentes pueden ayudarnos a crear experiencias digitales *más inteligentes, accesibles y confiables*.',
     studioNote:
-      'SENVAIS es mi estudio independiente. Soy yo sola: no hay un equipo detrás. Los trabajos que hice para empleadores y clientes se muestran con su contexto original.',
+      'SENVAIS es un estudio de diseño independiente y laboratorio de innovación fundado por Sofía Giraudo, que explora el cruce entre diseño, ingeniería y tecnologías emergentes. Los trabajos para empleadores y clientes se muestran con su contexto original.',
+    labNote:
+      'Con SENVAIS experimento con ideas nuevas, desarrollo productos digitales y exploro lo que puede hacer la tecnología centrada en las personas. Creo que el diseño no se trata solo de cómo se ve algo, sino de cómo funciona, qué resuelve y qué hace posible.',
+    aiTitle: 'Cómo trabajo con IA',
+    aiText:
+      'No uso la IA para reemplazar el pensamiento de diseño. La uso para experimentar más rápido, explorar alternativas y acortar la distancia entre diseño y desarrollo, sin delegar las decisiones creativas y técnicas: definir el problema, la dirección del producto, la arquitectura de información y la identidad visual, y revisar cada resultado antes de publicarlo.',
     experienceTitle: 'Experiencia',
     educationTitle: 'Formación',
     skillsTitle: 'Herramientas y habilidades',
     languagesTitle: 'Idiomas',
     present: 'Actualidad',
     experience: [
-      { role: 'Desarrolladora WordPress', org: 'Gobierno de la Provincia de Córdoba', dates: 'Jul 2026 a hoy', text: 'Sitios y landing pages para campañas y eventos públicos; participo en el rediseño de la estructura y la navegación del portal del gobierno.' },
-      { role: 'Diseñadora Web Senior / Desarrolladora WordPress', org: 'Grupo EON', dates: 'Nov 2022 a Nov 2026', text: 'Diseñé y desarrollé sitios corporativos, e-commerce y portales públicos, desde los requisitos hasta la entrega, con hasta cinco proyectos en paralelo.' },
-      { role: 'Diseñadora Web', org: 'Freelance', dates: 'Jul 2022 a hoy', text: 'Sitios web para clientes locales e internacionales, gestionando requisitos, alcance y entrega.' },
+      { role: 'Desarrolladora WordPress', org: 'Gobierno de la Provincia de Córdoba', dates: 'Jul 2026 a hoy', text: 'Sitios y landing pages para campañas y eventos públicos. Participo en el rediseño de la estructura y la navegación del portal del gobierno, para que la gente encuentre los trámites más rápido.' },
+      { role: 'Diseñadora Web Senior / Desarrolladora WordPress', org: 'Grupo EON', dates: 'Nov 2022 a Nov 2026', text: 'Diseñé y desarrollé sitios corporativos, e-commerce y portales públicos: requisitos, arquitectura de información, diseño visual, desarrollo, QA y entrega, coordinando hasta cinco proyectos en paralelo.' },
+      { role: 'Diseñadora Web', org: 'Freelance', dates: 'Jul 2022 a hoy', text: 'Sitios web e interfaces de producto para clientes locales e internacionales, a cargo de requisitos, alcance, diseño y entrega.' },
     ],
     education: [
       { title: 'Technical AI Safety', org: 'BlueDot Impact · presencial en Córdoba, con BAISH', dates: '2026 · Seleccionada para la cohorte presencial · Certificado', url: 'https://bluedot.org/courses/technical-ai-safety' },
-      { title: 'Ingeniería en Sistemas de Información', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Desde 2023 · Quinto año' },
+      { title: 'Ingeniería en Sistemas de Información', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Desde 2023 · Quinto año · En curso' },
       { title: 'Desarrollo Front-End con React', org: 'Coderhouse', dates: '2022 a 2023 · Curso' },
     ],
     skills: [
-      { group: 'Diseño', items: ['Figma', 'Adobe Illustrator', 'Diseño UX/UI', 'Sistemas de diseño para sitios web', 'Prototipos interactivos', 'Arquitectura de información'] },
-      { group: 'Desarrollo', items: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'WordPress / Elementor', 'Git / GitHub', 'React (curso)'] },
-      { group: 'Herramientas de IA', items: ['Claude Code', 'Claude Design', 'Google Stitch'] },
-      { group: 'Forma de trabajo', items: ['Equipos ágiles por sprints', 'Colaboración interdisciplinaria', 'QA en distintos dispositivos'] },
+      { group: 'Diseño de producto y UX/UI', items: ['Figma (avanzado)', 'Diseño centrado en las personas', 'Arquitectura de información', 'Recorridos de usuario', 'Prototipos interactivos', 'Diseño visual', 'Sistemas de interfaz', 'Experiencias responsive', 'Criterios de accesibilidad', 'Visualización de datos', 'Adobe Illustrator'] },
+      { group: 'Desarrollo creativo', items: ['HTML', 'CSS', 'JavaScript', 'Interfaces interactivas', 'Animaciones y microinteracciones', 'GSAP', 'WordPress', 'Elementor', 'Funcionalidades a medida en WordPress', 'Integraciones', 'Git / GitHub', 'QA y rendimiento', 'React (curso)'] },
+      { group: 'Flujos de trabajo con IA', items: ['Claude Code', 'Claude Design', 'Google Stitch', 'Prototipado rápido', 'Desarrollo frontend asistido por IA', 'Revisión y validación de lo generado'] },
+      { group: 'Producto y coordinación', items: ['Metodologías ágiles y sprints', 'Coordinación de proyectos', 'ClickUp', 'Notion', 'Asana', 'Colaboración interdisciplinaria', 'QA en distintos dispositivos'] },
+      { group: 'Ingeniería y tecnologías emergentes', note: 'En estudio y exploración', items: ['Ingeniería en Sistemas de Información (en curso)', 'Pensamiento sistémico', 'Resolución de problemas técnicos', 'IA responsable', 'AI Safety', 'Tecnología centrada en las personas'] },
     ],
-    languages: 'Español (nativo) · Inglés (intermedio alto)',
+    languages: 'Español (nativo) · Inglés (avanzado, nivel profesional)',
     recruiters: '¿Estás buscando a alguien?',
     recruitersText:
-      'Estoy abierta a puestos de diseño UI/UX y de producto, sobre todo en empresas que hacen productos con IA. Escribime directo o contactame por LinkedIn.',
+      'Abierta a oportunidades remotas e internacionales en diseño de producto, desarrollo creativo y tecnologías emergentes. Escribime directo o contactame por LinkedIn.',
+    resume: 'Descargar CV',
     emailMe: 'Escribime',
-    teaser: 'Diseñadora y estudiante de ingeniería. Cinco años entregando proyectos digitales.',
+    teaser: 'Diseñadora de producto digital y desarrolladora creativa. Cinco años diseñando y construyendo experiencias digitales.',
     more: 'Más sobre mí',
   },
   contact: {
@@ -395,7 +423,7 @@ const es: UI = {
     copied: 'Copiado',
   },
   footer: {
-    rights: 'Estudio independiente de Sofía Giraudo.',
+    rights: 'Estudio independiente y portfolio de Sofía Giraudo.',
     top: 'Volver arriba',
   },
   cs: {

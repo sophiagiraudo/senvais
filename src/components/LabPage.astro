@@ -9,7 +9,9 @@ const { locale } = Astro.props;
 const t = ui[locale];
 ---
 <Base locale={locale} title={t.lab.title} current="lab" description={t.lab.intro}>
-  <PageHead label={t.lab.label} title={t.lab.title} intro={t.lab.intro} />
+  <PageHead label={t.lab.label} title={t.lab.title} intro={t.lab.intro}>
+    <div class="phead__body">{t.lab.body.map((p) => <p>{p}</p>)}</div>
+  </PageHead>
   <div class="wrap">
     {projects.filter((p) => p.group === 'product').map((p, i) => <Feature p={p} locale={locale} flip={i % 2 === 1} heading="h2" />)}
   </div>

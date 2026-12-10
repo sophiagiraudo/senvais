@@ -30,3 +30,12 @@ Everything on the site was written from: Sofía's brief, `Sofia_Giraudo_Resume_U
 ## Figma screens (2026-12-10)
 
 Sofía asked for real screens on the Figma case studies (Cruz Roja, Docapoint, IMPULSA, Peusso). They were captured from the public Figma links on 2026-12-10; the "screens only with permission" notes were removed. Grid tiles for these projects stay typographic. Docapoint's mockup footer shows the contact details written in the design file.
+
+## Positioning brief (2026-12-10)
+
+Applied from `SENVAIS_Claude_Code_Prompt.md`: new hero copy and founder line, About rewrite with AI philosophy, five capability groups (emerging technologies marked as studying), English as advanced, availability line, Lab intro, PRISM/ISOTHERM roles and contributions, project order (PRISM, ISOTHERM, Creación Urbana, commercial web, then Figma product design), SEO titles and Person data.
+
+Still missing:
+- Résumé PDF: set `RESUME` in `src/lib/paths.ts` once the English PDF is in `public/`; the button stays hidden until then.
+- NEON, Ibiza Jeep Tours and Certmas are named in the brief but are not on the site and no verified material was provided.
+- Graduation year left out on purpose (Sofía asked to show "fifth year" only).

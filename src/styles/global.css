@@ -553,6 +553,8 @@ a:hover .type-tile__lines { background-size: calc(100% / 12) 100%, 100% calc(100
 .phead__intro { grid-column: 1 / -1; }
 @media (min-width: 768px) { .phead__intro { grid-column: 1 / 9; } }
 @media (min-width: 1100px) { .phead__intro { grid-column: 7 / 13; } .phead__title { grid-column: 1 / 7; } .phead__grid { align-items: end; } }
+.phead__body { grid-column: 1 / -1; display: grid; gap: 0.9rem; max-width: 62ch; color: var(--ink-2); }
+@media (min-width: 1100px) { .phead__body { grid-column: 7 / 13; } }
 
 /* filters */
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding-block: 1rem; position: sticky; top: var(--header-h); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }

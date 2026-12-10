@@ -19,3 +19,5 @@ export function pagePath(pathname: string) {
 export const EMAIL = 'sophiagiraudo@gmail.com';
 export const LINKEDIN = 'https://linkedin.com/in/sofia-giraudo';
 export const GITHUB = 'https://github.com/sophiagiraudo';
+/** Résumé PDF in /public, e.g. 'sofia-giraudo-resume.pdf'. Leave null until the file exists: the button only renders when set. */
+export const RESUME: string | null = null;

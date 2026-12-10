@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ui, type Locale } from '../i18n/ui';
-import { href, EMAIL, LINKEDIN } from '../lib/paths';
+import { href, asset, EMAIL, LINKEDIN, GITHUB, RESUME } from '../lib/paths';
 import PageHead from './PageHead.astro';
 import Icon from './Icon.astro';
 interface Props { locale: Locale }
@@ -15,8 +15,13 @@ const a = t.about;
     <div class="about-main">
       <div class="block">
         <p class="founder__quote founder__quote--long" data-bp>{a.interest.split('*').map((part, i) => (i % 2 ? <em>{part}</em> : part))}</p>
-        <p class="muted" style="margin-top:1.5rem;max-width:60ch">{a.studioNote}</p>
+        <p style="margin-top:1.5rem;max-width:60ch">{a.labNote}</p>
+        <p class="muted" style="margin-top:1rem;max-width:60ch">{a.studioNote}</p>
       </div>
+      <section class="block" aria-labelledby="ai">
+        <h2 id="ai">{a.aiTitle}</h2>
+        <p style="padding-top:1.25rem;max-width:62ch">{a.aiText}</p>
+      </section>
       <section class="block" aria-labelledby="xp">
         <h2 id="xp">{a.experienceTitle}</h2>
         {a.experience.map((x) => (
@@ -32,7 +37,7 @@ const a = t.about;
       <section class="block" aria-labelledby="skills">
         <h2 id="skills">{a.skillsTitle}</h2>
         <div class="skills">
-          {a.skills.map((s) => <div><h3>{s.group}</h3><ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul></div>)}
+          {a.skills.map((s) => <div><h3>{s.group}</h3>{'note' in s && s.note && <p class="small muted" style="margin:-.25rem 0 .6rem">{s.note}</p>}<ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul></div>)}
         </div>
       </section>
       <section class="block" aria-labelledby="langs">
@@ -46,6 +51,8 @@ const a = t.about;
         <p>{a.recruitersText}</p>
         <a class="btn btn--solid" href={`mailto:${EMAIL}`}>{a.emailMe} <Icon name="arrow" class="arrow" /></a>
         <a class="btn btn--ghost" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>
+        <a class="btn btn--ghost" href={GITHUB} target="_blank" rel="noopener">GitHub <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>
+        {RESUME && <a class="btn btn--ghost" href={asset(RESUME)} download>{a.resume} <Icon name="arrow" class="arrow" /></a>}
         <a class="link small" href={href(locale, 'work/prism/')} style="justify-self:start">{t.work.viewCase}: PRISM →</a>
       </div>
     </aside>

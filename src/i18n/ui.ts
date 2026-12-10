@@ -142,7 +142,6 @@ const en = {
       'SENVAIS is my independent studio. It is just me: there is no team behind it. Work I did for employers and clients is shown with its original context.',
     experienceTitle: 'Experience',
     educationTitle: 'Education',
-    learningTitle: 'Learning',
     skillsTitle: 'Tools and skills',
     languagesTitle: 'Languages',
     present: 'Present',
@@ -152,11 +151,10 @@ const en = {
       { role: 'Web Designer', org: 'Freelance', dates: 'Jul 2022 — Present', text: 'Websites for local and international clients, managing requirements, scope and delivery.' },
     ],
     education: [
+      { title: 'Technical AI Safety', org: 'BlueDot Impact · in person in Córdoba, with BAISH', dates: '2026 · Selected for the in-person cohort · Certificate', url: 'https://bluedot.org/courses/technical-ai-safety' },
       { title: 'Information Systems Engineering', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Since 2023 · Fifth year' },
       { title: 'Front-End Development with React', org: 'Coderhouse', dates: '2022 — 2023 · Course' },
     ],
-    learning:
-      'Since November 2026 I’ve been taking the Technical AI Safety course run by BAISH in Córdoba, based on BlueDot Impact’s curriculum.',
     skills: [
       { group: 'Design', items: ['Figma', 'Adobe Illustrator', 'UI/UX design', 'Design systems for websites', 'Interactive prototyping', 'Information architecture'] },
       { group: 'Build', items: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'WordPress / Elementor', 'Git / GitHub', 'React (coursework)'] },
@@ -355,7 +353,6 @@ const es: UI = {
       'SENVAIS es mi estudio independiente. Soy yo sola: no hay un equipo detrás. Los trabajos que hice para empleadores y clientes se muestran con su contexto original.',
     experienceTitle: 'Experiencia',
     educationTitle: 'Formación',
-    learningTitle: 'Aprendiendo',
     skillsTitle: 'Herramientas y habilidades',
     languagesTitle: 'Idiomas',
     present: 'Actualidad',
@@ -365,11 +362,10 @@ const es: UI = {
       { role: 'Diseñadora Web', org: 'Freelance', dates: 'Jul 2022 — Actualidad', text: 'Sitios web para clientes locales e internacionales, gestionando requisitos, alcance y entrega.' },
     ],
     education: [
+      { title: 'Technical AI Safety', org: 'BlueDot Impact · presencial en Córdoba, con BAISH', dates: '2026 · Seleccionada para la cohorte presencial · Certificado', url: 'https://bluedot.org/courses/technical-ai-safety' },
       { title: 'Ingeniería en Sistemas de Información', org: 'Universidad Tecnológica Nacional (UTN), Córdoba', dates: 'Desde 2023 · Quinto año' },
       { title: 'Desarrollo Front-End con React', org: 'Coderhouse', dates: '2022 — 2023 · Curso' },
     ],
-    learning:
-      'Desde noviembre de 2026 curso el Technical AI Safety Course que organiza BAISH en Córdoba, basado en el programa de BlueDot Impact.',
     skills: [
       { group: 'Diseño', items: ['Figma', 'Adobe Illustrator', 'Diseño UX/UI', 'Sistemas de diseño para sitios web', 'Prototipos interactivos', 'Arquitectura de información'] },
       { group: 'Desarrollo', items: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'WordPress / Elementor', 'Git / GitHub', 'React (curso)'] },

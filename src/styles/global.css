@@ -487,6 +487,9 @@ a:hover .type-tile__ghost, a:focus-visible .type-tile__ghost { filter: blur(0); 
 .block h2 { font-size: var(--fs-micro); font-weight: 520; color: var(--ink-2); padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 0.25rem; }
 .xp { display: grid; grid-template-columns: 1fr; gap: 0.3rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
 .xp h3 { font-size: 1.2rem; font-weight: 560; letter-spacing: -0.02em; line-height: 1.25; }
+.xp-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--line); transition: text-decoration-color 0.2s; }
+.xp-link:hover, .xp-link:focus-visible { text-decoration-color: var(--accent); }
+.xp-link .arrow { width: 0.75em; height: 0.75em; vertical-align: 0.05em; }
 .xp .org { color: var(--ink-2); }
 .xp .num { font-size: var(--fs-micro); color: var(--ink-3); }
 .xp p { color: var(--ink-2); font-size: var(--fs-small); max-width: 60ch; margin-top: 0.3rem; }

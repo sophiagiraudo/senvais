@@ -26,12 +26,8 @@ const a = t.about;
       <section class="block" aria-labelledby="edu">
         <h2 id="edu">{a.educationTitle}</h2>
         {a.education.map((x) => (
-          <div class="xp"><span class="num">{x.dates.split(' · ')[0]}</span><div><h3>{x.title}</h3><p class="org">{x.org}</p>{x.dates.includes(' · ') && <p>{x.dates.split(' · ')[1]}</p>}</div></div>
+          <div class="xp"><span class="num">{x.dates.split(' · ')[0]}</span><div><h3>{'url' in x && x.url ? <a class="xp-link" href={x.url} target="_blank" rel="noopener">{x.title} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a> : x.title}</h3><p class="org">{x.org}</p>{x.dates.includes(' · ') && <p>{x.dates.split(' · ').slice(1).join(' · ')}</p>}</div></div>
         ))}
-      </section>
-      <section class="block" aria-labelledby="learn">
-        <h2 id="learn">{a.learningTitle}</h2>
-        <p style="padding-top:1.25rem;max-width:60ch">{a.learning}</p>
       </section>
       <section class="block" aria-labelledby="skills">
         <h2 id="skills">{a.skillsTitle}</h2>

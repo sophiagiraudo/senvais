@@ -10,19 +10,19 @@
 
 :root {
   color-scheme: light;
-  --paper: #ecebe7;
-  --paper-2: #e3e2dd;
-  --surface: #f4f3f0;
+  --paper: #f7f7f4; /* off-white */
+  --paper-2: #eeeeea;
+  --surface: #fcfcfa;
   --ink: #0f0f0e;
   --ink-2: #4f4e49;
   --ink-3: #6b6a64;
   --line: rgb(15 15 14 / 0.14);
   --line-strong: rgb(15 15 14 / 0.32);
-  --accent: #f2432c; /* coral red: fills, dots and large type (5.1:1 with ink on top) */
-  --accent-ink: #c42f18; /* darker coral for small text: 4.7:1 on paper */
-  --accent-soft: rgb(242 67 44 / 0.1);
+  --accent: #f66f00; /* warm orange: fills, dots and large type (6.6:1 with ink on top) */
+  --accent-ink: #b34700; /* darker orange for small text: 5.1:1 on paper */
+  --accent-soft: rgb(246 111 0 / 0.1);
   --on-accent: #0f0f0e;
-  --glass: rgb(236 235 231 / 0.72);
+  --glass: rgb(247 247 244 / 0.72);
   --shadow: 0 1px 0 rgb(15 15 14 / 0.04), 0 18px 40px -24px rgb(15 15 14 / 0.28);
 
   --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -59,9 +59,9 @@
   --ink-3: #8f8e88;
   --line: rgb(237 236 232 / 0.14);
   --line-strong: rgb(237 236 232 / 0.34);
-  --accent: #ff5a3d; /* 6.3:1 on the dark paper */
-  --accent-ink: #ff6b4f;
-  --accent-soft: rgb(255 90 61 / 0.14);
+  --accent: #ff7a1a; /* 7.6:1 on the dark paper */
+  --accent-ink: #ff8a33;
+  --accent-soft: rgb(255 122 26 / 0.14);
   --on-accent: #0d0d0c;
   --glass: rgb(13 13 12 / 0.7);
   --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 18px 40px -24px rgb(0 0 0 / 0.8);
@@ -211,33 +211,32 @@ ul, ol { padding: 0; list-style: none; }
 @keyframes menu-in { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
 
 /* ---------- opening animation (first page of a visit) ----------
-   The word comes into focus, its period floods the screen in coral,
-   then a circle opens from the centre to reveal the page. Pure CSS, so
-   it always finishes even if the script fails. */
-@property --hole { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+   An orange screen with slow warm waves; the name rises in, then the whole
+   screen slides up to uncover the page. Pure CSS, so it always finishes
+   even if the script fails. */
 :root { --intro-delay: 0.05s; }
 :root.intro { --intro-delay: 1.75s; }
 .intro-curtain { display: none; }
 :root.intro .intro-curtain {
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; overflow: hidden;
-  background: #0f0f0e; color: #ecebe7; cursor: pointer;
-  animation: curtain-bg 0s linear 1.68s forwards, curtain-end 0s linear 2.6s forwards;
+  background: #f66f00; color: #fff8ef; cursor: pointer;
+  animation: curtain-up 0.85s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards, curtain-end 0s linear 2.1s forwards;
 }
 :root.intro-done .intro-curtain { display: none; }
-.intro-curtain__word { font-weight: 640; font-size: clamp(3.4rem, 15vw, 11rem); letter-spacing: -0.075em; line-height: 1; display: flex; align-items: baseline; }
-.intro-curtain__word > span:not(.intro-curtain__dot) { display: inline-block; animation: intro-letter 0.75s var(--ease-out) both, intro-letter-out 0.4s var(--ease-in-out) 1.05s forwards; animation-delay: calc(var(--i) * 55ms), 1.05s; }
-.intro-curtain__dot {
-  display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.04em; border-radius: 50%; background: #f2432c;
-  -webkit-mask: radial-gradient(circle at 50% 50%, transparent calc(var(--hole) - 0.6%), #000 var(--hole));
-  mask: radial-gradient(circle at 50% 50%, transparent calc(var(--hole) - 0.6%), #000 var(--hole));
-  animation: intro-dot-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both, intro-dot-flood 0.62s cubic-bezier(0.7, 0, 0.84, 0) 1.05s forwards, intro-dot-hole 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.68s forwards;
+.intro-curtain::before {
+  content: ''; position: absolute; inset: -30%;
+  background:
+    repeating-radial-gradient(ellipse 85% 65% at 100% 0%, rgb(255 66 0 / 0.6) 0, rgb(255 150 30 / 0) 4.5%, rgb(255 66 0 / 0.6) 9%),
+    linear-gradient(160deg, #ff5200 0%, #f66f00 45%, #ff9a14 100%);
+  animation: curtain-waves 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes intro-letter { from { opacity: 0; filter: blur(16px); transform: translateY(0.18em); } }
-@keyframes intro-letter-out { to { opacity: 0; filter: blur(14px); transform: translateY(-0.12em); } }
+.intro-curtain__word { position: relative; font-weight: 640; font-size: clamp(3.4rem, 15vw, 11rem); letter-spacing: -0.075em; line-height: 1; display: flex; align-items: baseline; clip-path: inset(-0.2em -0.2em 0 -0.2em); }
+.intro-curtain__word > span:not(.intro-curtain__dot) { display: inline-block; animation: intro-letter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.05s + var(--i) * 50ms); }
+.intro-curtain__dot { display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.04em; border-radius: 50%; background: #0f0f0e; animation: intro-dot-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both; }
+@keyframes intro-letter { from { transform: translateY(105%); } }
 @keyframes intro-dot-pop { from { transform: scale(0); } }
-@keyframes intro-dot-flood { to { transform: scale(170); } }
-@keyframes intro-dot-hole { from { transform: scale(170); } to { transform: scale(170); --hole: 72%; } }
-@keyframes curtain-bg { to { background: transparent; } }
+@keyframes curtain-waves { from { transform: translate3d(-6%, 8%, 0) rotate(-4deg) scale(1.1); } }
+@keyframes curtain-up { to { transform: translateY(-100%); } }
 @keyframes curtain-end { to { visibility: hidden; pointer-events: none; } }
 @media (prefers-reduced-motion: reduce) { :root.intro .intro-curtain { display: none; } }
 
@@ -248,16 +247,13 @@ ul, ol { padding: 0; list-style: none; }
 /* ---------- hero ---------- */
 .hero { position: relative; overflow-x: clip; min-height: 100svh; padding-top: calc(var(--header-h) + clamp(1.5rem, 4vh, 3rem)); display: flex; flex-direction: column; isolation: isolate; }
 .hero > .wrap { position: relative; z-index: 1; }
+/* big squares behind the hero, lined up with the seven letters; they light up under the cursor */
 .hero__field {
   position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 62%, transparent 92%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 62%, transparent 92%);
-  opacity: 0; transition: opacity 1.6s var(--ease-out);
+  opacity: 0; transition: opacity 1.2s var(--ease-out);
 }
 .hero__field.is-on { opacity: 1; }
-.hero__meta { row-gap: 0.4rem; padding-bottom: clamp(2rem, 7vh, 5rem); font-size: var(--fs-micro); color: var(--ink-2); }
-.hero__meta > * { grid-column: 1 / -1; }
-.hero__body { row-gap: 2rem; align-items: end; }
+.hero__body { row-gap: 2rem; align-items: end; padding-top: clamp(1.5rem, 6vh, 4.5rem); }
 .hero__title { grid-column: 1 / -1; }
 .hero__title .w { display: inline-block; }
 .hero__title .w:not(.rot) > span { display: inline-block; }
@@ -275,28 +271,11 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 767px) { .feature-chip { grid-template-columns: 128px 1fr; align-items: center; } .feature-chip__row { padding: 0; } }
 .hero__eyebrow { color: var(--ink); grid-column: 1 / -1; }
 .hero .hero__title { font-size: clamp(2.6rem, 0.6rem + 9.4vw, 12rem); line-height: 0.92; }
-/* soft coral light behind the headline, drifting slowly */
-.hero__glow { position: absolute; z-index: 0; pointer-events: none; top: -14%; right: -10%; width: min(56vw, 900px); aspect-ratio: 1; filter: blur(48px); opacity: 0.9; }
-.hero__glow span { position: absolute; inset: 0; border-radius: 50%; }
-.hero__glow span:first-child { background: radial-gradient(circle at 50% 50%, #ff7a3a 0%, #f2432c 32%, rgb(242 67 44 / 0) 66%); }
-.hero__glow span:last-child { inset: 18% 30% 30% 8%; background: radial-gradient(circle, rgb(255 166 77 / 0.85) 0%, rgb(255 166 77 / 0) 65%); mix-blend-mode: screen; }
-:root[data-theme='dark'] .hero__glow { opacity: 0.75; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero__glow span:first-child { animation: glow-a 16s ease-in-out infinite alternate; }
-  .hero__glow span:last-child { animation: glow-b 11s ease-in-out infinite alternate; }
-  .js .hero__glow { animation: glow-in 2.2s var(--ease-out) both; animation-delay: calc(var(--intro-delay) + 0.3s); }
-}
-@keyframes glow-a { to { transform: translate3d(-8%, 6%, 0) scale(1.1); } }
-@keyframes glow-b { to { transform: translate3d(22%, 14%, 0) scale(0.85); } }
-@keyframes glow-in { from { opacity: 0; transform: scale(0.7); } }
-@media (max-width: 767px) { .hero__glow { width: 100vw; right: -50%; top: 0; opacity: 0.6; } }
 .hero__aside .lead, .hero__founder { color: var(--ink); }
 .hero__founder { font-size: var(--fs-small); color: var(--ink-2); }
 .hero__founder a { color: var(--ink); }
 .hero__wm { margin-top: auto; padding-top: clamp(2.5rem, 8vh, 6rem); position: relative; z-index: 1; }
 @media (min-width: 768px) {
-  .hero__meta > :nth-child(1) { grid-column: 1 / 8; }
-  .hero__meta > :nth-child(2) { grid-column: 8 / 13; text-align: right; }
   .hero__title { grid-column: 1 / 12; }
   .hero__aside { grid-column: 1 / 8; }
   .hero__feature { grid-column: 9 / 13; }
@@ -357,13 +336,13 @@ a:hover .round-arrow { background: var(--accent); border-color: var(--accent); c
 
 /* ---------- hero name: SEN · V · AI · IS as seven columns ---------- */
 .hero__eyebrow::before { display: none; }
-.hname__letters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--line); user-select: none; }
+.hname__letters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); user-select: none; }
+.js .hname__letters { border-bottom: 0; }
 .hname__l {
   display: block; text-align: center; font-size: calc((min(100vw, var(--max)) - 2 * var(--margin)) * 0.16); font-weight: 640;
-  letter-spacing: -0.04em; line-height: 0.8; padding-top: 0.08em; border-left: 1px dashed var(--line);
+  letter-spacing: -0.04em; line-height: 0.8; padding-top: 0.08em;
   clip-path: inset(-0.3em -0.1em 0 -0.1em); transition: color 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
 }
-.hname__l:first-child { border-left: 0; }
 .hname__l > span { display: inline-block; }
 .hname__bars { list-style: none; margin: 0; padding: 10px 0 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 0; }
 .hname__bars li { display: flex; padding-inline: 3px; min-width: 0; }
@@ -822,21 +801,21 @@ a:hover .type-tile__lines { background-size: calc(100% / 12) 100%, 100% calc(100
 .pager strong { font-size: clamp(1.8rem, 1.1rem + 3vw, 4rem); font-weight: 580; letter-spacing: -0.045em; line-height: 1; }
 
 /* ---------- contact / footer ---------- */
-/* always dark, with a coral glow rising behind a giant wordmark */
+/* always dark, with an orange glow rising behind a giant wordmark */
 .contact {
   --paper: #0d0d0c; --paper-2: #171715; --surface: #1b1b19;
   --ink: #f4f1ec; --ink-2: rgb(244 241 236 / 0.8); --ink-3: rgb(244 241 236 / 0.62);
   --line: rgb(244 241 236 / 0.16); --line-strong: rgb(244 241 236 / 0.36);
-  --accent: #ff5a3d; --accent-ink: #ff6b4f; --on-accent: #0d0d0c;
+  --accent: #ff7a1a; --accent-ink: #ff8a33; --on-accent: #0d0d0c;
   position: relative; isolation: isolate; overflow: hidden; color: var(--ink); background: #0d0d0c;
   padding-top: var(--section); padding-bottom: 0;
 }
 .contact__glow {
   position: absolute; z-index: -1; inset: 0; pointer-events: none;
   background:
-    radial-gradient(60% 45% at 72% 78%, #ff7a3a 0%, #f2432c 38%, rgb(242 67 44 / 0) 72%),
-    radial-gradient(45% 40% at 18% 92%, rgb(255 110 50 / 0.75) 0%, rgb(255 110 50 / 0) 70%),
-    radial-gradient(80% 50% at 50% 115%, #c42f18 0%, rgb(196 47 24 / 0) 70%);
+    radial-gradient(60% 45% at 72% 78%, #ffa21a 0%, #f66f00 38%, rgb(246 111 0 / 0) 72%),
+    radial-gradient(45% 40% at 18% 92%, rgb(255 140 30 / 0.75) 0%, rgb(255 140 30 / 0) 70%),
+    radial-gradient(80% 50% at 50% 115%, #e04a00 0%, rgb(224 74 0 / 0) 70%);
   filter: blur(10px);
 }
 .contact__glow::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, #0d0d0c 0%, rgb(13 13 12 / 0.85) 30%, rgb(13 13 12 / 0) 62%), linear-gradient(to top, rgb(13 13 12 / 0.9) 0, rgb(13 13 12 / 0) 5.5rem); }
@@ -961,3 +940,22 @@ a:hover .type-tile__lines { background-size: calc(100% / 12) 100%, 100% calc(100
 
 .story__def { width: 100%; cursor: pointer; }
 .group__head + .feature { border-top: 0; padding-top: 0.5rem; }
+
+/* ---------- cursor: a small dot (mouse and trackpad only) ---------- */
+.cursor { display: none; }
+:root.has-cursor .cursor {
+  display: block; position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; width: 0; height: 0;
+  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0); opacity: 0; transition: opacity 0.3s;
+}
+:root.has-cursor .cursor.is-on { opacity: 1; }
+.cursor > i {
+  position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; translate: -50% -50%;
+  background: #0f0f0e; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85);
+  transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out), background-color 0.35s, box-shadow 0.35s;
+}
+.cursor.is-link > i { width: 44px; height: 44px; background: rgb(246 111 0 / 0.22); box-shadow: 0 0 0 1.5px #f66f00; }
+.cursor.is-text > i { width: 0; height: 0; box-shadow: none; }
+.cursor.is-down > i { width: 7px; height: 7px; }
+.cursor.is-link.is-down > i { width: 36px; height: 36px; }
+:root.has-cursor, :root.has-cursor * { cursor: none !important; }
+:root.has-cursor :is(input, textarea, select, [contenteditable]) { cursor: text !important; }

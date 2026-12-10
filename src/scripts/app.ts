@@ -126,6 +126,8 @@ if (story) {
     p.addEventListener('click', () => { stop(); set(story.dataset.active === k && p.tagName === 'BUTTON' ? null : k); });
   });
   story.addEventListener('mouseleave', () => userTook && set(null));
+  // the hero squares say which letter the cursor is over
+  story.addEventListener('senvais:part', (e) => { const k = (e as CustomEvent<string | null>).detail; if (k) { stop(); set(k); } else if (userTook) set(null); });
   story.addEventListener('focusout', (e) => { if (!story.contains(e.relatedTarget as Node)) set(null); });
   if (!reduced.matches && 'IntersectionObserver' in window) {
     let i = 0;
@@ -245,7 +247,7 @@ if (root.hasAttribute('data-blueprint')) {
 }
 
 /* ==========================================================================
-   Motion layer: opening, rotating headline word, dot field, tilt card,
+   Motion layer: opening, rotating headline word, hero grid, cursor, tilt card,
    scrolling page previews and the blueprint tip.
    ========================================================================== */
 const introOn = root.classList.contains('intro');
@@ -283,68 +285,186 @@ if (rot && !reduced.matches) {
   }, introMs + 1200);
 }
 
-/* ---------- dot field behind the hero: reacts to the pointer, a slow wave passes ---------- */
+/* ---------- hero grid: big squares, lined up with the seven letters of the name.
+   The square under the cursor lights up with a slowly moving orange gradient,
+   shows what its letter means and highlights that idea in the name below. ---------- */
 const field = $<HTMLCanvasElement>('[data-field]');
 if (field) {
   const ctx = field.getContext('2d')!;
   const hero = field.parentElement!;
-  let w = 0, h = 0, dpr = 1, gap = 26, cols = 0, rows = 0;
-  let running = false, raf = 0;
-  const target = { x: -9999, y: -9999 }, ptr = { x: -9999, y: -9999 };
-  let ink = '#0f0f0e';
-  const readColors = () => { ink = getComputedStyle(root).getPropertyValue('--ink').trim(); };
+  const anchor = $('.hname__letters', hero);
+  const storyEl = $('[data-story]', hero);
+  const keys: string[] = JSON.parse(field.dataset.keys || '[]');
+  const labels: string[] = JSON.parse(field.dataset.labels || '[]');
+  const wave = document.createElement('canvas');
+  const wctx = wave.getContext('2d')!;
+  const WS = 6; // the gradient is drawn small and scaled up: it is soft anyway
+  let w = 0, h = 0, dpr = 1, cell = 100, span = 1, left = 0, top = 0, jmin = 0, imin = 0, cols = 0, rows = 0;
+  let heat = new Float32Array(0), want = new Float32Array(0);
+  let line = 'rgba(15,15,14,0.09)', mono = 'ui-monospace, monospace';
+  let raf = 0, running = false, last = 0, visible = false;
+  let px = -1, py = -1, hot = -1, lastMove = 0, lastCol = -2, nextBlink = 0;
+
+  const readColors = () => {
+    const cs = getComputedStyle(root);
+    line = root.dataset.theme === 'dark' ? 'rgba(237,236,232,0.1)' : 'rgba(15,15,14,0.09)';
+    mono = cs.getPropertyValue('--font-mono').trim() || mono;
+  };
   const size = () => {
     dpr = Math.min(2, devicePixelRatio || 1);
     w = hero.clientWidth; h = hero.clientHeight;
-    gap = w < 768 ? 22 : 26;
+    const hb = hero.getBoundingClientRect();
+    const ab = anchor?.getBoundingClientRect();
+    const width = ab ? ab.width : w;
+    span = w < 600 ? 2 : 1; // phones: one square covers two letters, so squares stay big
+    cell = (width / 7) * span;
+    left = ab ? ab.left - hb.left : 0;
+    top = ab ? ab.bottom - hb.top : h; // a line runs along the foot of the letters
+    jmin = -Math.ceil(left / cell); imin = -Math.ceil(top / cell);
+    cols = Math.ceil((w - left) / cell) - jmin; rows = Math.ceil((h - top) / cell) - imin;
+    heat = new Float32Array(cols * rows); want = new Float32Array(cols * rows);
     field.width = Math.round(w * dpr); field.height = Math.round(h * dpr);
-    cols = Math.ceil(w / gap) + 1; rows = Math.ceil(h / gap) + 1;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!running) draw(0);
+    wave.width = Math.ceil(w / WS); wave.height = Math.ceil(h / WS);
+    hot = -1;
+    draw(performance.now(), 0);
   };
-  const R = 180;
-  function draw(t: number) {
-    ctx.clearRect(0, 0, w, h);
-    ptr.x += (target.x - ptr.x) * 0.12; ptr.y += (target.y - ptr.y) * 0.12;
-    const hot: [number, number, number, number][] = [];
-    ctx.beginPath();
-    ctx.fillStyle = ink; ctx.globalAlpha = 0.16;
-    const off = (gap / 2);
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        let x = c * gap + off - gap / 2, y = r * gap + off - gap / 2;
-        let rad = 1.05;
-        const wave = reduced.matches ? 0 : Math.sin(x * 0.0045 + y * 0.007 - t * 0.0011);
-        if (wave > 0.9) rad += ((wave - 0.9) / 0.1) * 0.9;
-        const dx = x - ptr.x, dy = y - ptr.y, d = Math.hypot(dx, dy);
-        if (d < R) {
-          const f = (1 - d / R) ** 2;
-          x += (dx / (d || 1)) * f * 12; y += (dy / (d || 1)) * f * 12;
-          hot.push([x, y, rad + f * 2.6, f]);
-          continue;
-        }
-        ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, Math.PI * 2);
+  const cellAt = (x: number, y: number) => {
+    const c = Math.floor((x - left) / cell) - jmin, r = Math.floor((y - top) / cell) - imin;
+    return c >= 0 && c < cols && r >= 0 && r < rows ? r * cols + c : -1;
+  };
+  const letterCol = (c: number) => { const j = (c + jmin) * span; return j >= 0 && j < 7 ? j : -1; };
+
+  function drawWave(t: number) {
+    const W = wave.width, H = wave.height;
+    const g = wctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#ff4d00'); g.addColorStop(0.5, '#f66f00'); g.addColorStop(1, '#ffa21a');
+    wctx.fillStyle = g; wctx.fillRect(0, 0, W, H);
+    const s = reduced.matches ? 0 : t * 0.00035;
+    for (let k = 0; k < 14; k++) {
+      const base = ((k / 13) * 1.5 - 0.25) * H;
+      wctx.beginPath(); wctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += W / 30) {
+        const u = x / W;
+        wctx.lineTo(x, base - u * H * 0.45 + Math.sin(u * 3.2 + s + k * 0.7) * H * 0.07);
       }
+      wctx.lineTo(W, H); wctx.closePath();
+      wctx.fillStyle = k % 2 ? 'rgba(255,72,0,0.16)' : 'rgba(255,170,40,0.14)';
+      wctx.fill();
     }
-    ctx.fill();
-    // dots near the pointer only move aside and darken slightly: no colour
-    ctx.fillStyle = ink;
-    for (const [x, y, , f] of hot) { ctx.globalAlpha = 0.16 + f * 0.22; ctx.beginPath(); ctx.arc(x, y, 1.05 + f * 0.6, 0, Math.PI * 2); ctx.fill(); }
-    ctx.globalAlpha = 1;
   }
-  const loop = (t: number) => { draw(t); raf = requestAnimationFrame(loop); };
-  const play = () => { if (running || reduced.matches) return; running = true; raf = requestAnimationFrame(loop); };
-  const pause = () => { running = false; cancelAnimationFrame(raf); };
+
+  function draw(t: number, dt: number) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    let any = false;
+    for (let n = 0; n < heat.length; n++) {
+      const target = n === hot ? 1 : want[n];
+      if (target > heat[n]) heat[n] = Math.min(target, heat[n] + dt * 0.006); // quick to light
+      else heat[n] = Math.max(0, heat[n] - dt * 0.0009); // slow to fade
+      if (n !== hot) want[n] = Math.max(0, want[n] - dt * 0.0012);
+      if (heat[n] > 0.001) any = true;
+    }
+    if (any) {
+      drawWave(t);
+      ctx.imageSmoothingEnabled = true;
+      ctx.font = `500 11px ${mono}`; ctx.textBaseline = 'top';
+      for (let n = 0; n < heat.length; n++) {
+        const e = heat[n]; if (e <= 0.001) continue;
+        const a = e * e * (3 - 2 * e);
+        const c = n % cols, r = (n / cols) | 0;
+        const x = left + (c + jmin) * cell, y = top + (r + imin) * cell;
+        const x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(w, x + cell), y1 = Math.min(h, y + cell);
+        if (x1 <= x0 || y1 <= y0) continue;
+        ctx.globalAlpha = a;
+        ctx.drawImage(wave, x0 / WS, y0 / WS, (x1 - x0) / WS, (y1 - y0) / WS, x0, y0, x1 - x0, y1 - y0);
+        const lc = letterCol(c);
+        if (lc >= 0 && cell >= 120 && a > 0.4 && labels[lc]) {
+          ctx.globalAlpha = (a - 0.4) / 0.6;
+          ctx.fillStyle = '#fff8ef';
+          const full = labels[lc].toUpperCase();
+          ctx.fillText(ctx.measureText(full).width <= cell - 24 ? full : full.split(' · ')[0], x + 12, y + 12);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    // grid lines on top
+    ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath();
+    for (let c = 0; c <= cols; c++) { const x = Math.round(left + (c + jmin) * cell) + 0.5; if (x > 0 && x < w) { ctx.moveTo(x, 0); ctx.lineTo(x, h); } }
+    for (let r = 0; r <= rows; r++) { const y = Math.round(top + (r + imin) * cell) + 0.5; if (y > 0 && y < h) { ctx.moveTo(0, y); ctx.lineTo(w, y); } }
+    ctx.stroke();
+    return any;
+  }
+
+  const loop = (t: number) => {
+    const dt = last ? Math.min(64, t - last) : 16; last = t;
+    // nobody pointing (phones, or a still mouse): a square lights up now and then
+    if (!reduced.matches && t - lastMove > 2500 && t > nextBlink) {
+      const n = (Math.random() * heat.length) | 0; want[n] = 0.85; nextBlink = t + 650 + Math.random() * 700;
+    }
+    const any = draw(t, dt);
+    if (running && (any || !reduced.matches)) raf = requestAnimationFrame(loop); else { running = false; last = 0; }
+  };
+  const play = () => { if (running || !visible || document.hidden) return; running = true; raf = requestAnimationFrame(loop); };
+  const pause = () => { running = false; last = 0; cancelAnimationFrame(raf); };
+
+  const tell = (key: string | null) => storyEl?.dispatchEvent(new CustomEvent('senvais:part', { detail: key }));
+  const point = (x: number, y: number, onBars: boolean) => {
+    // light every square between the last point and this one, so fast moves leave no gaps
+    if (px >= 0) {
+      const steps = Math.ceil(Math.hypot(x - px, y - py) / (cell / 3));
+      for (let s = 1; s < steps; s++) { const n = cellAt(px + ((x - px) * s) / steps, py + ((y - py) * s) / steps); if (n >= 0) want[n] = 1; }
+    }
+    px = x; py = y; lastMove = performance.now();
+    const n = cellAt(x, y);
+    if (hot >= 0 && hot !== n) want[hot] = 1;
+    hot = n;
+    const lc = n >= 0 ? letterCol(n % cols) : -1;
+    if (!onBars && lc !== lastCol) { lastCol = lc; tell(lc >= 0 ? keys[lc] : null); }
+    play();
+  };
+  const leave = () => { if (hot >= 0) want[hot] = 1; hot = -1; px = py = -1; if (lastCol !== -2) { lastCol = -2; tell(null); } };
+  hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    const b = hero.getBoundingClientRect();
+    point(e.clientX - b.left, e.clientY - b.top, !!(e.target as Element).closest?.('.hname__bars'));
+  }, { passive: true });
+  hero.addEventListener('pointerleave', leave);
+  const touch = (e: TouchEvent) => {
+    const b = hero.getBoundingClientRect(), p = e.touches[0]; if (!p) return;
+    const n = cellAt(p.clientX - b.left, p.clientY - b.top); if (n >= 0) { want[n] = 1; lastMove = performance.now(); play(); }
+  };
+  hero.addEventListener('touchstart', touch, { passive: true });
+  hero.addEventListener('touchmove', touch, { passive: true });
+
   readColors(); size();
   new ResizeObserver(size).observe(hero);
-  new MutationObserver(() => { readColors(); if (!running) draw(0); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  hero.addEventListener('pointermove', (e) => { const b = hero.getBoundingClientRect(); target.x = e.clientX - b.left; target.y = e.clientY - b.top; if (ptr.x < -999) { ptr.x = target.x; ptr.y = target.y; } }, { passive: true });
-  hero.addEventListener('pointerleave', () => { target.x = -9999; target.y = -9999; });
+  document.fonts?.ready.then(size);
+  new MutationObserver(() => { readColors(); if (!running) draw(performance.now(), 0); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   window.setTimeout(() => {
     field.classList.add('is-on');
-    new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? play() : pause())).observe(hero);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : pause(); }).observe(hero);
     document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
   }, introMs + 300);
+}
+
+/* ---------- cursor: a small dot that grows over links (mouse and trackpad only) ---------- */
+const cursor = $('[data-cursor]');
+if (cursor && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  root.classList.add('has-cursor');
+  const linkSel = 'a, button, [role="button"], label, summary, [data-cursor-link]';
+  const textSel = 'input, textarea, select, [contenteditable]';
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    cursor.style.setProperty('--cx', `${e.clientX}px`); cursor.style.setProperty('--cy', `${e.clientY}px`);
+    cursor.classList.add('is-on');
+    const el = e.target as Element;
+    cursor.classList.toggle('is-text', !!el.closest?.(textSel));
+    cursor.classList.toggle('is-link', !el.closest?.(textSel) && !!el.closest?.(linkSel));
+  }, { passive: true });
+  addEventListener('pointerdown', () => cursor.classList.add('is-down'));
+  addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+  document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
+  addEventListener('blur', () => cursor.classList.remove('is-on'));
 }
 
 /* ---------- featured card: gentle tilt and light that follow the pointer ---------- */

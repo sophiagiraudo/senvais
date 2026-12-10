@@ -260,7 +260,7 @@ if (rot && !reduced.matches) {
     const cur = items[i];
     i = (i + 1) % items.length;
     cur.classList.remove('is-on'); cur.classList.add('is-out');
-    window.setTimeout(() => cur.classList.remove('is-out'), 800);
+    window.setTimeout(() => cur.classList.remove('is-out'), 1000);
     items[i].classList.add('is-on');
   };
   const start = () => { if (timer) return; rot.classList.add('is-running'); timer = window.setInterval(step, every); };
@@ -280,7 +280,7 @@ if (field) {
   let w = 0, h = 0, dpr = 1, gap = 26, cols = 0, rows = 0;
   let running = false, raf = 0;
   const target = { x: -9999, y: -9999 }, ptr = { x: -9999, y: -9999 };
-  let ink = '#0f0f0e', accent = '#2a35f0';
+  let ink = '#0f0f0e', accent = '#f2432c';
   const readColors = () => { const cs = getComputedStyle(root); ink = cs.getPropertyValue('--ink').trim(); accent = cs.getPropertyValue('--accent').trim(); };
   const size = () => {
     dpr = Math.min(2, devicePixelRatio || 1);
@@ -394,3 +394,42 @@ if (dock && store.get('senvais-dock') !== 'off' && !root.hasAttribute('data-blue
   };
   addEventListener('scroll', nearEnd, { passive: true });
 }
+
+/* ---------- PRISM frame grows to full screen while scrolling ---------- */
+const zoom = $('[data-zoom]');
+if (zoom && !reduced.matches) {
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const r = zoom.getBoundingClientRect();
+    const span = r.height - innerHeight;
+    const p = span > 0 ? Math.min(1, Math.max(0, -r.top / (span * 0.7))) : 1;
+    const e = 1 - Math.pow(1 - p, 3); // ease out
+    zoom.style.setProperty('--p', e.toFixed(4));
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+}
+
+/* ---------- words light up one by one as the reader scrolls ---------- */
+$$('[data-lightup]').forEach((el) => {
+  const ws = $$('.lw', el);
+  if (reduced.matches) { ws.forEach((w) => w.classList.add('is-lit')); return; }
+  let raf = 0, lit = -1;
+  const update = () => {
+    raf = 0;
+    const r = el.getBoundingClientRect();
+    const start = innerHeight * 0.85, end = innerHeight * 0.35;
+    const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height * 0.6)));
+    const n = Math.round(p * ws.length);
+    if (n === lit) return;
+    lit = n;
+    ws.forEach((w, i) => w.classList.toggle('is-lit', i < n));
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+});

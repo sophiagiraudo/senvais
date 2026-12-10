@@ -136,6 +136,7 @@ const nav = [
     </main>
 
     <footer class="contact" id="contact">
+      <div class="contact__glow" aria-hidden="true"></div>
       <div class="wrap">
         <div class="grid contact__grid">
           <p class="label contact__label">{t.contact.label}</p>
@@ -154,8 +155,21 @@ const nav = [
             </div>
           </div>
         </div>
+        <nav class="foot__nav" aria-label={t.nav.menu}>
+          <a href={href(locale, 'work/')}>{t.nav.work}</a>
+          <a href={href(locale, 'studio/')}>{t.nav.studio}</a>
+          <a href={href(locale, 'lab/')}>{t.nav.lab}</a>
+          <a href={href(locale, 'about/')}>{t.nav.about}</a>
+        </nav>
+      </div>
+      <div class="wrap foot__wm-wrap">
+        <p class="foot__wm" data-reveal aria-hidden="true">{'senvais'.split('').map((l, i) => <span style={`--i:${i}`}>{l}</span>)}<span class="dot" style="--i:7">.</span></p>
+      </div>
+      <div class="wrap">
         <div class="footer-bottom">
           <span>© 2026 senvais. {t.footer.rights}</span>
+          <span>{t.footer.location}</span>
+          <span>{t.hero.localTime} <span class="num" data-clock>--:--</span></span>
           <a href="#main">{t.footer.top} ↑</a>
         </div>
       </div>

@@ -18,13 +18,13 @@ const word = 'senvais'.split('');
 const interest = t.about.interest;
 const wordsA = t.hero.headlineA.split(' ');
 const prismFull = hasShot('prism-full');
+const words = (str: string) => str.split(/\s+/).filter(Boolean);
 ---
 <Base locale={locale}>
   <section class="hero" aria-labelledby="hero-title" data-hero>
     <canvas class="hero__field" data-field aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="grid hero__meta">
-        <p class="in" style="--d:0">{t.hero.eyebrow}</p>
         <p class="in" style="--d:1">{t.hero.localTime} <span class="num" data-clock>--:--</span></p>
       </div>
       <div class="grid hero__body">
@@ -39,31 +39,40 @@ const prismFull = hasShot('prism-full');
           </span>
         </h1>
         <div class="hero__aside">
+          <p class="label hero__eyebrow in" style="--d:5">{t.hero.eyebrow}</p>
           <p class="lead in" style="--d:6">{t.hero.copy}</p>
           <div class="btn-row in" style="--d:7">
             <a class="btn btn--solid" href="#work">{t.hero.explore} <Icon name="arrow" class="arrow" /></a>
             <a class="btn btn--ghost" href="#contact">{t.hero.contact}</a>
           </div>
-          <p class="hero__founder in" style="--d:8">{t.hero.founder} <a class="link" href={href(locale, 'about/')}>Sofía Giraudo</a> · {t.hero.founderRole}. <span class="muted">{t.hero.portfolio}</span></p>
+          <p class="hero__founder in" style="--d:8">{t.hero.founder} <a class="link" href={href(locale, 'about/')}>Sofía Giraudo</a>, {t.hero.founderRole}.</p>
         </div>
-        <a class="feature-chip hero__feature" href={href(locale, 'work/prism/')} data-tilt data-bp>
-          <span class="feature-chip__img">
-            {prismFull ? <Scroller src="prism-full" alt="" locale={locale} sizes="(min-width: 1100px) 24vw, (min-width: 768px) 32vw, 40vw" eager />
-              : <Shot src="prism-overview" alt="" sizes="(min-width: 1100px) 22vw, (min-width: 768px) 30vw, 90vw" eager />}
-          </span>
-          <span class="feature-chip__row">
-            <span>
-              <span class="label">{t.hero.featured}</span>
-              <strong>PRISM</strong>
-              <p>{t.hero.featuredText}</p>
-            </span>
-            <span class="round-arrow"><Icon name="arrow" /></span>
-          </span>
-        </a>
       </div>
     </div>
     <div class="wrap hero__wm">
       <p class="wm" data-wm data-bp aria-hidden="true">{word.map((l, i) => <span class="wm__l" style={`--i:${i}`}><span>{l}</span></span>)}<span class="wm__l dot" style="--i:7"><span>.</span></span></p>
+    </div>
+  </section>
+
+  <section class="zoom" data-zoom aria-labelledby="zoom-title">
+    <div class="zoom__sticky">
+      <div class="zoom__frame">
+        <span class="zoom__media">
+          {prismFull ? <Fragment>
+              <span class="zoom__desk"><Scroller src="prism-full" alt="" locale={locale} mode="auto" sizes="100vw" /></span>
+              {hasShot('prism-full-m') && <span class="zoom__mob"><Scroller src="prism-full-m" alt="" locale={locale} mode="auto" sizes="100vw" /></span>}
+            </Fragment>
+            : <Shot src="prism-overview" alt="" sizes="100vw" />}
+        </span>
+        <span class="zoom__cap">
+          <span>
+            <span class="label">{t.hero.featured}</span>
+            <strong id="zoom-title">PRISM</strong>
+            <span class="zoom__text">{t.hero.featuredText}</span>
+          </span>
+          <a class="zoom__cta" href={href(locale, 'work/prism/')}>{t.hero.featuredCta} <span class="round-arrow"><Icon name="arrow" /></span><span class="sr-only">: PRISM</span></a>
+        </span>
+      </div>
     </div>
   </section>
 
@@ -85,7 +94,10 @@ const prismFull = hasShot('prism-full');
   <section class="section founder" aria-labelledby="founder-title">
     <div class="wrap grid founder__grid">
       <p class="label founder__label" id="founder-title">{t.about.label}</p>
-      <p class="founder__quote founder__quote--long" data-bp>{t.about.lead.split('.')[0]}. <span class="founder__quote-rest">{interest.split('*').map((part, i) => (i % 2 ? <em>{part}</em> : part))}</span></p>
+      <p class="founder__quote founder__quote--long" data-bp data-lightup>
+        <span class="founder__quote-head">{words(t.about.lead.split('.')[0] + '.').map((w) => <Fragment><span class="lw">{w}</span>{' '}</Fragment>)}</span>
+        <span class="founder__quote-rest">{interest.split('*').map((part, i) => words(part).map((w) => <Fragment><span class:list={['lw', { 'lw--hi': i % 2 }]}>{w}</span>{' '}</Fragment>))}</span>
+      </p>
       <div class="founder__side">
         <p class="muted">{t.about.studioNote}</p>
         <div class="btn-row">

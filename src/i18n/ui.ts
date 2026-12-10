@@ -52,12 +52,13 @@ const en = {
     rotate: ['engineering.', 'AI.', 'product.'],
     copy: 'Designing and building digital products that turn complex problems into intuitive solutions through design, engineering and artificial intelligence.',
     founder: 'Founded by',
-    founderRole: 'Digital Product Designer, Creative Developer & Systems Engineering Student',
+    founderRole: 'product designer and creative developer',
     portfolio: 'This is my personal studio and portfolio.',
     explore: 'Explore work',
     contact: 'Get in touch',
     featured: 'Featured product',
     featuredText: 'Compare AI models with the evidence in view.',
+    featuredCta: 'See the case study',
     scroll: 'Scroll',
   },
   name: {
@@ -198,6 +199,7 @@ const en = {
   footer: {
     rights: 'Independent studio and portfolio of Sofía Giraudo.',
     top: 'Back to top',
+    location: 'Córdoba, Argentina',
   },
   cs: {
     back: 'Back to work',
@@ -279,12 +281,13 @@ const es: UI = {
     rotate: ['la ingeniería.', 'la IA.', 'el producto.'],
     copy: 'Diseño y construyo productos digitales que convierten problemas complejos en soluciones intuitivas, combinando diseño, ingeniería e inteligencia artificial.',
     founder: 'Fundado por',
-    founderRole: 'diseñadora de producto digital, desarrolladora creativa y estudiante de Ingeniería en Sistemas',
+    founderRole: 'diseñadora de producto y desarrolladora creativa',
     portfolio: 'Este es mi estudio y portfolio personal.',
     explore: 'Ver trabajos',
     contact: 'Escribime',
     featured: 'Producto destacado',
     featuredText: 'Compará modelos de IA con la evidencia a la vista.',
+    featuredCta: 'Ver el caso',
     scroll: 'Bajá',
   },
   name: {
@@ -425,6 +428,7 @@ const es: UI = {
   footer: {
     rights: 'Estudio independiente y portfolio de Sofía Giraudo.',
     top: 'Volver arriba',
+    location: 'Córdoba, Argentina',
   },
   cs: {
     back: 'Volver a trabajos',

@@ -6,7 +6,7 @@ const { src, label, eager = false } = Astro.props;
 ---
 <div class="phone-video">
   <video autoplay muted loop playsinline preload={eager ? 'auto' : 'metadata'} poster={asset(`video/${src}.jpg`)} width="390" height="844" aria-label={label} data-autoplay>
-    <source src={asset(`video/${src}.webm`)} type="video/webm" />
-    <source src={asset(`video/${src}.mp4`)} type="video/mp4" />
+    <source src={asset(`video/${src}.webm?v=2`)} type="video/webm" />
+    <source src={asset(`video/${src}.mp4?v=2`)} type="video/mp4" />
   </video>
 </div>

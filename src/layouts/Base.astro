@@ -66,9 +66,10 @@ const nav = [
           d.dataset.theme = dark ? 'dark' : 'light';
           if (localStorage.getItem('senvais-blueprint') === '1') d.setAttribute('data-blueprint', '');
         } catch (e) {}
-        // Opening animation: once per visit, never with reduced motion.
+        // Opening animation: on every load of the home, once per visit elsewhere; never with reduced motion.
         try {
-          if (!sessionStorage.getItem('senvais-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var home = /^\/senvais\/(es\/)?$/.test(location.pathname);
+          if ((home || !sessionStorage.getItem('senvais-intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             d.classList.add('intro');
             sessionStorage.setItem('senvais-intro', '1');
           }

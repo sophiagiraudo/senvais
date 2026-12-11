@@ -470,7 +470,14 @@ a:hover .round-arrow { background: var(--accent); border-color: var(--accent); c
   .js [data-lightup] .lw { opacity: 0.16; transition: opacity 0.35s ease, color 0.35s ease; }
   .js [data-lightup] .lw.is-lit { opacity: 1; }
 }
-.founder__quote .lw--hi { color: var(--accent); font-weight: 560; }
+.founder__quote .lw--hi {
+  /* the key words: bigger, in the serif, filled with the opening screen's orange waves */
+  font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.32em; letter-spacing: -0.01em; line-height: 1;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: var(--waves); background-size: 320% 320%, 100% 100%; background-position: 0% 0%, 0 0;
+  padding: 0.12em 0.06em 0.04em; margin: -0.12em -0.06em -0.04em;
+}
+@media (prefers-reduced-motion: no-preference) { .founder__quote .lw--hi { animation: letter-waves 9s ease-in-out infinite alternate; } }
 .founder__quote-head { display: block; }
 
 /* ---------- section heads ---------- */
@@ -1100,3 +1107,6 @@ a:hover .round-arrow, .zoom__cta:hover .round-arrow, .btn--solid:hover, .hname[d
   .founder { padding-top: 3.5rem; }
   .work-designs { padding-bottom: 2.5rem !important; }
 }
+/* About: section titles at the home's scale, not tiny labels */
+.block h2.about-h { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem); font-weight: 560; letter-spacing: -0.035em; line-height: 1; color: var(--ink); padding-bottom: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
+.block h2.about-h::before { content: ''; width: 0.32em; height: 0.32em; background: var(--accent); flex: none; }

@@ -8,45 +8,46 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = ui[locale];
 const a = t.about;
+const words = (str: string) => str.split(/\s+/).filter(Boolean);
 ---
 <Base locale={locale} title={a.title} current="about" description={a.lead}>
   <PageHead label={a.role} title={a.title} intro={a.lead} />
   <div class="wrap grid about-grid" style="padding-bottom:var(--section)">
     <div class="about-main">
       <div class="block">
-        <p class="founder__quote founder__quote--long" data-bp>{a.interest.split('*').map((part, i) => (i % 2 ? <em>{part}</em> : part))}</p>
-        <p style="margin-top:1.5rem;max-width:60ch">{a.labNote}</p>
-        <p class="muted" style="margin-top:1rem;max-width:60ch">{a.studioNote}</p>
+        <p class="founder__quote founder__quote--long" data-bp data-lightup>{a.interest.split('*').map((part, i) => words(part).map((w) => <Fragment><span class:list={['lw', { 'lw--hi': i % 2 }]}>{w}</span>{' '}</Fragment>))}</p>
+        <p style="margin-top:1.5rem;max-width:60ch" data-reveal>{a.labNote}</p>
+        <p class="muted" style="margin-top:1rem;max-width:60ch" data-reveal>{a.studioNote}</p>
       </div>
       <section class="block" aria-labelledby="ai">
-        <h2 id="ai">{a.aiTitle}</h2>
-        <p style="padding-top:1.25rem;max-width:62ch">{a.aiText}</p>
+        <h2 id="ai" class="about-h" data-reveal>{a.aiTitle}</h2>
+        <p style="padding-top:1.25rem;max-width:62ch" data-reveal>{a.aiText}</p>
       </section>
       <section class="block" aria-labelledby="xp">
-        <h2 id="xp">{a.experienceTitle}</h2>
+        <h2 id="xp" class="about-h" data-reveal>{a.experienceTitle}</h2>
         {a.experience.map((x) => (
-          <div class="xp"><span class="num">{x.dates}</span><div><h3>{x.role}</h3><p class="org">{x.org}</p><p>{x.text}</p></div></div>
+          <div class="xp" data-reveal><span class="num">{x.dates}</span><div><h3>{x.role}</h3><p class="org">{x.org}</p><p>{x.text}</p></div></div>
         ))}
       </section>
       <section class="block" aria-labelledby="edu">
-        <h2 id="edu">{a.educationTitle}</h2>
+        <h2 id="edu" class="about-h" data-reveal>{a.educationTitle}</h2>
         {a.education.map((x) => (
-          <div class="xp"><span class="num">{x.dates.split(' · ')[0]}</span><div><h3>{'url' in x && x.url ? <a class="xp-link" href={x.url} target="_blank" rel="noopener">{x.title} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a> : x.title}</h3><p class="org">{x.org}</p>{x.dates.includes(' · ') && <p>{x.dates.split(' · ').slice(1).join(' · ')}</p>}</div></div>
+          <div class="xp" data-reveal><span class="num">{x.dates.split(' · ')[0]}</span><div><h3>{'url' in x && x.url ? <a class="xp-link" href={x.url} target="_blank" rel="noopener">{x.title} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a> : x.title}</h3><p class="org">{x.org}</p>{x.dates.includes(' · ') && <p>{x.dates.split(' · ').slice(1).join(' · ')}</p>}</div></div>
         ))}
       </section>
       <section class="block" aria-labelledby="skills">
-        <h2 id="skills">{a.skillsTitle}</h2>
+        <h2 id="skills" class="about-h" data-reveal>{a.skillsTitle}</h2>
         <div class="skills">
-          {a.skills.map((s) => <div><h3>{s.group}</h3>{'note' in s && s.note && <p class="small muted" style="margin:-.25rem 0 .6rem">{s.note}</p>}<ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul></div>)}
+          {a.skills.map((s) => <div data-reveal><h3>{s.group}</h3>{'note' in s && s.note && <p class="small muted" style="margin:-.25rem 0 .6rem">{s.note}</p>}<ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul></div>)}
         </div>
       </section>
       <section class="block" aria-labelledby="langs">
-        <h2 id="langs">{a.languagesTitle}</h2>
+        <h2 id="langs" class="about-h" data-reveal>{a.languagesTitle}</h2>
         <p style="padding-top:1.25rem">{a.languages}</p>
       </section>
     </div>
     <aside class="about-side" aria-labelledby="hire-title">
-      <figure class="about-photo"><img src={asset("img/sofia-900.webp")} srcset={`${asset("img/sofia-480.webp")} 480w, ${asset("img/sofia-900.webp")} 900w`} sizes="(min-width: 1000px) 30vw, 340px" width="900" height="1200" alt={locale === "es" ? "Retrato de Sofía Giraudo" : "Portrait of Sofía Giraudo"} loading="eager" /></figure>
+      <figure class="about-photo frame" data-reveal="wipe"><img src={asset("img/sofia-900.webp")} srcset={`${asset("img/sofia-480.webp")} 480w, ${asset("img/sofia-900.webp")} 900w`} sizes="(min-width: 1000px) 30vw, 340px" width="900" height="1200" alt={locale === "es" ? "Retrato de Sofía Giraudo" : "Portrait of Sofía Giraudo"} loading="eager" /></figure>
       <div class="hire" data-bp>
         <h2 id="hire-title">{a.recruiters}</h2>
         <p>{a.recruitersText}</p>

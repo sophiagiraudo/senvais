@@ -381,7 +381,7 @@ const es: UI = {
     lead:
       'Soy Sofía Giraudo, diseñadora de producto digital, desarrolladora creativa y estudiante de Ingeniería en Sistemas de Información en Córdoba, Argentina. Hace cinco años que diseño y construyo experiencias digitales, y combino pensamiento creativo, comprensión técnica y foco en resolver problemas para convertir ideas complejas en productos intuitivos y con sentido.',
     interest:
-      'Me interesa especialmente el cruce entre diseño, ingeniería e inteligencia artificial: cómo las tecnologías emergentes pueden ayudarnos a crear experiencias digitales *más inteligentes, accesibles y confiables*.',
+      'Me interesa especialmente el cruce entre diseño, ingeniería e inteligencia artificial: cómo las tecnologías emergentes pueden ayudarnos a crear experiencias digitales *más inteligentes, accesibles y confiables.*',
     studioNote:
       'SENVAIS es un estudio de diseño independiente y laboratorio de innovación fundado por Sofía Giraudo, que explora el cruce entre diseño, ingeniería y tecnologías emergentes. Los trabajos para empleadores y clientes se muestran con su contexto original.',
     labNote:

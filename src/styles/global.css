@@ -1079,8 +1079,9 @@ a:hover .round-arrow, .zoom__cta:hover .round-arrow, .btn--solid:hover, .hname[d
 }
 
 /* ---------- phone screen recordings (FORMA) ---------- */
-.phone-video { aspect-ratio: 390 / 844; border-radius: clamp(18px, 2.4vw, 34px); overflow: hidden; background: #f4f2ec; box-shadow: 0 0 0 6px #10231b, 0 24px 60px -20px rgb(0 0 0 / 0.45); }
-.phone-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.phone-video { aspect-ratio: 390 / 844; border-radius: clamp(18px, 2.4vw, 34px); overflow: hidden; background: #10231b; box-shadow: 0 0 0 6px #10231b, 0 24px 60px -20px rgb(0 0 0 / 0.45); }
+.phone-video { position: relative; }
+.phone-video video { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; object-fit: cover; transform: scale(1.02); }
 .vcover { display: grid; place-items: center; aspect-ratio: 16 / 10; background: radial-gradient(120% 90% at 50% 0%, #2f4a3c, #13261d 70%); padding-block: clamp(1.5rem, 4vw, 3rem); }
 .vcover .phone-video { height: 100%; width: auto; }
 .tile .vcover { width: 100%; height: 100%; aspect-ratio: auto; padding-block: 8%; }
@@ -1089,3 +1090,4 @@ a:hover .round-arrow, .zoom__cta:hover .round-arrow, .btn--solid:hover, .hname[d
 .flow__screens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: clamp(0.75rem, 1.5vw, 1.25rem); }
 .flow__screens img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
 @media (min-width: 900px) { .flow { grid-template-columns: 320px minmax(0, 1fr); } }
+.feature__media .vcover { width: 100%; height: 100%; aspect-ratio: auto; padding-block: 7%; }

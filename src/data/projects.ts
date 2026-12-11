@@ -365,8 +365,8 @@ const all: Project[] = [
     role: t('Product design · Mobile UX/UI · Visual direction · Design system · Prototype', 'Diseño de producto · UX/UI mobile · Dirección visual · Sistema de diseño · Prototipo'),
     year: '2026',
     tools: ['Figma', 'Claude Code'],
-    link: { url: 'https://www.figma.com/proto/YQAov1gDAVQSAN8jTDwh94/FORMA-%E2%80%94-Personal-Wealth-%7C-Product-Design?node-id=1-2209&starting-point-node-id=1-2792&hide-ui=1', type: 'prototype' },
-    links: [{ url: 'https://www.figma.com/proto/YQAov1gDAVQSAN8jTDwh94/FORMA-%E2%80%94-Personal-Wealth-%7C-Product-Design?node-id=1-4281&hide-ui=1', label: t('See the presentation', 'Ver la presentación') }],
+    link: { url: 'https://www.figma.com/proto/YQAov1gDAVQSAN8jTDwh94/FORMA-%E2%80%94-Personal-Wealth-%7C-Product-Design?node-id=1-2792&starting-point-node-id=1%3A2792&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1', type: 'prototype' },
+    links: [{ url: 'https://www.figma.com/proto/YQAov1gDAVQSAN8jTDwh94/FORMA-%E2%80%94-Personal-Wealth-%7C-Product-Design?node-id=1-4281&scaling=scale-down-width&content-scaling=fixed&page-id=1%3A16', label: t('See the presentation', 'Ver la presentación') }],
     video: 'forma-onboarding',
     summary: t(
       'Financial wellbeing, reimagined: a mobile-first personal wealth concept that makes money feel clearer, calmer and more human.',

@@ -2,6 +2,7 @@
 import { projects, groups } from '../data/projects';
 import { ui, type Locale } from '../i18n/ui';
 import Tile from './Tile.astro';
+import Feature from './Feature.astro';
 interface Props { locale: Locale; include?: ('design' | 'web')[] }
 const { locale, include = ['design', 'web'] } = Astro.props;
 const t = ui[locale];
@@ -12,8 +13,12 @@ const t = ui[locale];
       <h3 class="h3" id={`g-${g}`}>{t.work.groups[g]}</h3>
       <p>{t.work.groupIntro[g]}</p>
     </div>
-    <div class={`tiles tiles--${g}`}>
-      {projects.filter((p) => p.group === g).map((p, i) => <Tile p={p} locale={locale} i={i} />)}
-    </div>
+    {/* projects with a screen recording get the large layout, like PRISM above */}
+    {projects.filter((p) => p.group === g && p.video).map((p) => <Feature p={p} locale={locale} />)}
+    {projects.some((p) => p.group === g && !p.video) && (
+      <div class={`tiles tiles--${g}`}>
+        {projects.filter((p) => p.group === g && !p.video).map((p, i) => <Tile p={p} locale={locale} i={i} />)}
+      </div>
+    )}
   </section>
 ))}

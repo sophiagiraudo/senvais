@@ -26,7 +26,7 @@ await pg.goto('file:///' + path.resolve('raw/teaser.html').replace(/\\/g, '/'));
 await pg.waitForLoadState('load');
 if (process.argv[2] === 'still') { await pg.evaluate(() => window.setT(0.3)); await pg.screenshot({ path: 'raw/teaser-still.png' }); await b.close(); process.exit(0); }
 const N = FPS * SECS;
-const ff = spawn(FFMPEG, ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '21', '-preset', 'slow', '-movflags', '+faststart', '-vf', 'scale=1280:-2', `${OUT}/forma-teaser.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
+const ff = spawn(FFMPEG, ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '21', '-preset', 'slow', '-movflags', '+faststart', '-vf', 'scale=1280:-2:in_range=pc:out_range=tv,format=yuv420p', '-color_range', 'tv', `${OUT}/forma-teaser.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
 for (let f = 0; f < N; f++) {
   await pg.evaluate((p) => window.setT(p), f / N);
   const buf = await pg.screenshot({ type: 'jpeg', quality: 92 });

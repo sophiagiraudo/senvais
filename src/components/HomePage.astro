@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { ui, type Locale } from '../i18n/ui';
 import { projects } from '../data/projects';
-import { href, EMAIL, LINKEDIN } from '../lib/paths';
+import { href, LINKEDIN } from '../lib/paths';
 import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import Feature from './Feature.astro';
@@ -97,7 +97,7 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
     </div>
   </section>
 
-  <section class="section" aria-label={`${t.work.groups.web}, ${t.work.groups.design}`} style="padding-top:clamp(3rem,6vw,6rem)">
+  <section class="section work-designs" aria-label={`${t.work.groups.web}, ${t.work.groups.design}`} style="padding-top:clamp(3rem,6vw,6rem)">
     <div class="wrap">
       <WorkGroups locale={locale} />
     </div>
@@ -115,7 +115,6 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
         <div class="btn-row">
           <a class="btn btn--solid" href={href(locale, 'about/')}>{t.about.more} <Icon name="arrow" class="arrow" /></a>
           <a class="btn btn--ghost" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>
-          <a class="btn btn--ghost" href={`mailto:${EMAIL}`}>{t.about.emailMe}</a>
         </div>
       </div>
     </div>

@@ -162,9 +162,9 @@ const en = {
     languagesTitle: 'Languages',
     present: 'Present',
     experience: [
-      { role: 'WordPress Developer', org: 'Government of the Province of Córdoba', dates: 'Jul 2026 to now', text: 'Websites and landing pages for public campaigns and events. Contributing to the redesign of the government portal’s structure and navigation, so every citizen has a clearer, friendlier experience when using public services.' },
-      { role: 'Senior Web Designer / WordPress Developer', org: 'Grupo EON', dates: 'Nov 2022 to Nov 2026', text: 'Designed and built corporate websites, e-commerce sites and public portals, from requirements and information architecture to visual design, development, QA and delivery, coordinating up to five projects at a time.' },
-      { role: 'Web Designer', org: 'Freelance', dates: 'Jul 2022 to now', text: 'Websites and product interfaces for local and international clients, owning requirements, scope, design and delivery.' },
+      { role: 'UX/UI Designer & Web Developer', org: 'Government of the Province of Córdoba', dates: 'Jul 2026 – Present', text: 'I design and develop citizen-centered digital experiences, translating functional requirements into intuitive, accessible, and efficient interfaces. I contribute to redefining the information architecture, user flows, and visual identity of government platforms, integrating AI-powered tools into design and development workflows.' },
+      { role: 'Senior Web Designer, UX/UI Designer & WordPress Developer', org: 'Grupo EON', dates: 'Nov 2022 – Nov 2026', text: 'Designed and developed digital experiences for businesses, e-commerce platforms, and public institutions, managing the entire project lifecycle, from requirements analysis and information architecture to interface design, development, integrations, and quality assurance. Coordinated up to five simultaneous projects, combining visual expertise, technical knowledge, and business objectives.' },
+      { role: 'Digital Product Designer & Creative Developer', org: 'Freelance', dates: 'Jul 2022 – Present', text: 'I design and develop digital products at the intersection of design, engineering, and artificial intelligence. I turn challenges and opportunities into functional solutions through UX/UI design, design systems, prototyping, frontend development, and emerging technologies. I work on independent projects and collaborate with local and international clients, combining strategic thinking, technological experimentation, and aesthetic sensitivity.' },
     ],
     education: [
       { title: 'Technical AI Safety', org: 'BlueDot Impact · in person in Córdoba, with BAISH', dates: '2026 · Selected for the in-person cohort · Certificate', url: 'https://bluedot.org/courses/technical-ai-safety' },
@@ -304,7 +304,7 @@ const es: UI = {
       { key: 'sen', letters: 'SEN', title: 'Sensibilidad humana', text: 'Partir de las personas: lo que necesitan, notan y sienten.' },
       { key: 'v', letters: 'V', title: 'Visión creativa', text: 'Un punto de vista claro sobre forma, tipografía y composición.' },
       { key: 'ai', letters: 'AI', title: 'Inteligencia artificial', text: 'Una herramienta para explorar y construir más rápido, con criterio.' },
-      { key: 'is', letters: 'IS', title: 'Sistemas de información', text: 'La ingeniería que hace que un diseño sea real y confiable.' },
+      { key: 'is', letters: 'IS', title: 'Sistemas de información', text: 'La ingeniería que vuelve un diseño real y confiable.' },
     ],
   },
   work: {
@@ -358,7 +358,7 @@ const es: UI = {
       { title: 'Estrategia de producto', text: 'Convertir una idea difusa en un problema claro, un alcance acotado y una primera versión que valga la pena.' },
       { title: 'Diseño UX/UI', text: 'Interfaces fáciles de entender a primera vista, diseñadas en Figma y probadas en el navegador.' },
       { title: 'Arquitectura de información', text: 'Ordenar contenidos y navegación para que la gente encuentre lo que busca sin pensarlo.' },
-      { title: 'Sistemas de diseño', text: 'Tokens, escalas tipográficas y componentes para sitios web, para que todo el producto sea coherente.' },
+      { title: 'Sistemas de diseño', text: 'Tokens, escalas tipográficas y componentes para sitios web, así todo el producto se mantiene coherente.' },
       { title: 'Prototipos interactivos', text: 'Prototipos navegables para probar una idea antes de invertir en ella.' },
       { title: 'Desarrollo frontend creativo', text: 'Sitios responsive y accesibles en HTML, CSS, JavaScript y WordPress, con movimiento donde suma.' },
       { title: 'Flujos de trabajo con IA', text: 'Herramientas como Claude Code para explorar alternativas y unir diseño y desarrollo, mientras las decisiones creativas y técnicas siguen siendo mías.' },
@@ -385,7 +385,7 @@ const es: UI = {
     studioNote:
       'SENVAIS es un estudio de diseño independiente y laboratorio de innovación fundado por Sofía Giraudo, que explora el cruce entre diseño, ingeniería y tecnologías emergentes. Los trabajos para empleadores y clientes se muestran con su contexto original.',
     labNote:
-      'Con SENVAIS experimento con ideas nuevas, desarrollo productos digitales y exploro lo que puede hacer la tecnología centrada en las personas. Creo que el diseño no se trata solo de cómo se ve algo, sino de cómo funciona, qué resuelve y qué hace posible.',
+      'En SENVAIS pruebo ideas nuevas, desarrollo productos digitales y exploro lo que puede hacer la tecnología centrada en las personas. Creo que el diseño no se trata solo de cómo se ve algo, sino de cómo funciona, qué resuelve y qué hace posible.',
     aiTitle: 'Cómo trabajo con IA',
     aiText:
       'No uso la IA para reemplazar el pensamiento de diseño. La uso para experimentar más rápido, explorar alternativas y acortar la distancia entre diseño y desarrollo, sin delegar las decisiones creativas y técnicas: definir el problema, la dirección del producto, la arquitectura de información y la identidad visual, y revisar cada resultado antes de publicarlo.',
@@ -395,9 +395,9 @@ const es: UI = {
     languagesTitle: 'Idiomas',
     present: 'Actualidad',
     experience: [
-      { role: 'Desarrolladora WordPress', org: 'Gobierno de la Provincia de Córdoba', dates: 'Jul 2026 a hoy', text: 'Sitios y landing pages para campañas y eventos públicos. Participo en el rediseño de la estructura y la navegación del portal del gobierno, para que cada ciudadano tenga una experiencia más clara, cercana y amable al usar los servicios públicos.' },
-      { role: 'Diseñadora Web Senior / Desarrolladora WordPress', org: 'Grupo EON', dates: 'Nov 2022 a Nov 2026', text: 'Diseñé y desarrollé sitios corporativos, e-commerce y portales públicos: requisitos, arquitectura de información, diseño visual, desarrollo, QA y entrega, coordinando hasta cinco proyectos en paralelo.' },
-      { role: 'Diseñadora Web', org: 'Freelance', dates: 'Jul 2022 a hoy', text: 'Sitios web e interfaces de producto para clientes locales e internacionales, a cargo de requisitos, alcance, diseño y entrega.' },
+      { role: 'Diseñadora UX/UI & Desarrolladora Web', org: 'Gobierno de la Provincia de Córdoba', dates: 'Jul 2026 – Actualidad', text: 'Diseño y desarrollo experiencias digitales centradas en el ciudadano, transformando necesidades funcionales en interfaces intuitivas, accesibles y eficientes. Participo en la redefinición de la arquitectura de información, los flujos de usuario y la identidad visual de plataformas gubernamentales, integrando herramientas de inteligencia artificial en los procesos de diseño y desarrollo.' },
+      { role: 'Diseñadora Web Senior, UX/UI & Desarrolladora WordPress', org: 'Grupo EON', dates: 'Nov 2022 – Nov 2026', text: 'Diseñé y desarrollé experiencias digitales para empresas, e-commerce y organismos públicos, gestionando el ciclo completo de cada proyecto: desde el análisis de requisitos y la arquitectura de información hasta el diseño de interfaces, desarrollo, integraciones y control de calidad. Coordiné hasta cinco proyectos en paralelo, combinando criterio estético, conocimiento técnico y objetivos de negocio.' },
+      { role: 'Digital Product Designer & Creative Developer', org: 'Freelance', dates: 'Jul 2022 – Actualidad', text: 'Diseño y desarrollo productos digitales en la intersección entre diseño, ingeniería e inteligencia artificial. Transformo problemas y oportunidades en soluciones funcionales mediante UX/UI, sistemas de diseño, prototipado, desarrollo frontend y tecnologías emergentes. Trabajo en proyectos propios y para clientes nacionales e internacionales, combinando pensamiento estratégico, experimentación tecnológica y sensibilidad estética.' },
     ],
     education: [
       { title: 'Technical AI Safety', org: 'BlueDot Impact · presencial en Córdoba, con BAISH', dates: '2026 · Seleccionada para la cohorte presencial · Certificado', url: 'https://bluedot.org/courses/technical-ai-safety' },

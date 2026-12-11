@@ -43,15 +43,22 @@ export interface Project {
   process?: T[];
   noScreens?: T;
   gallery?: Shot[];
-  /** visual-first case study: each chapter is a short text and one large exported composition */
-  story?: { id: string; title: T; text: T; shot: Shot }[];
+  /** visual-first case study: each chapter is a short text and one large exported composition,
+   *  or a screen recording (public/video/<video>.mp4|webm|jpg) with the screens it goes through */
+  story?: { id: string; title: T; text: T; shot?: Shot; video?: string; screens?: Shot[] }[];
+  /** phone screen recording used as the cover (public/video/<video>.*) */
+  video?: string;
+  /** extra public links shown next to the main one */
+  links?: { url: string; label: T }[];
+  /** kept in the data but not shown on the site for now */
+  hidden?: boolean;
   credit?: T;
   captured?: string;
 }
 
 const t = (en: string, es: string): T => ({ en, es });
 
-export const projects: Project[] = [
+const all: Project[] = [
   {
     slug: 'prism',
     name: 'PRISM',
@@ -358,6 +365,9 @@ export const projects: Project[] = [
     role: t('Product design · Mobile UX/UI · Visual direction · Design system · Prototype', 'Diseño de producto · UX/UI mobile · Dirección visual · Sistema de diseño · Prototipo'),
     year: '2026',
     tools: ['Figma', 'Claude Code'],
+    link: { url: 'https://www.figma.com/proto/YQAov1gDAVQSAN8jTDwh94/FORMA-%E2%80%94-Personal-Wealth-%7C-Product-Design?node-id=1-2209&starting-point-node-id=1-2792&hide-ui=1', type: 'prototype' },
+    links: [{ url: 'https://www.figma.com/proto/YQAov1gDAVQSAN8jTDwh94/FORMA-%E2%80%94-Personal-Wealth-%7C-Product-Design?node-id=1-4281&hide-ui=1', label: t('See the presentation', 'Ver la presentación') }],
+    video: 'forma-onboarding',
     summary: t(
       'Financial wellbeing, reimagined: a mobile-first personal wealth concept that makes money feel clearer, calmer and more human.',
       'El bienestar financiero, repensado: un concepto mobile de finanzas personales para que el dinero se sienta más claro, más sereno y más humano.',
@@ -385,28 +395,50 @@ export const projects: Project[] = [
     ],
     story: [
       {
-        id: 'experiences',
-        title: t('Six core experiences', 'Seis experiencias principales'),
-        text: t('Onboarding, net worth, portfolio, goals, simulator and insights: six jobs in one calm system, with example data always labelled as such.', 'Bienvenida, patrimonio, cartera, objetivos, simulador y novedades: seis tareas en un mismo sistema sereno, con los datos de ejemplo siempre señalados como tales.'),
-        shot: { src: 'forma-experiences', alt: t('Six FORMA phone screens in a row: onboarding, home, portfolio, goals, simulator and insights, each with the question it answers.', 'Seis pantallas de FORMA en fila: bienvenida, inicio, cartera, objetivos, simulador y novedades, cada una con la pregunta que responde.') },
+        id: 'onboarding',
+        title: t('Onboarding', 'Bienvenida'),
+        text: t('Three short steps: what brings you here, how you want things explained, and straight into your money. Nothing is asked that the app does not use.', 'Tres pasos cortos: qué te trae, cómo querés que te expliquen las cosas y directo a tu dinero. No se pide nada que la app no use.'),
+        video: 'forma-onboarding',
+        screens: [
+          { src: 'forma-a01', mobile: true, alt: t('Welcome screen: “Make wealth feel simple.”', 'Pantalla de bienvenida: “Make wealth feel simple.”') },
+          { src: 'forma-a01b', mobile: true, alt: t('Choosing what brings you to FORMA.', 'Elegir qué te trae a FORMA.') },
+          { src: 'forma-a01c', mobile: true, alt: t('Choosing how things are explained: simple or detailed.', 'Elegir cómo se explican las cosas: simple o con detalle.') },
+        ],
+      },
+      {
+        id: 'home',
+        title: t('Home and portfolio', 'Inicio y cartera'),
+        text: t('Net worth in one number, how it moved and where it sits. The portfolio breaks investments into plain parts, and Insights answers questions in everyday words.', 'El patrimonio en un número, cómo se movió y dónde está. La cartera divide las inversiones en partes simples, y Novedades responde preguntas con palabras de todos los días.'),
+        video: 'forma-home',
+        screens: [
+          { src: 'forma-a02', mobile: true, alt: t('Home: net worth of $42,850 with a one-year chart.', 'Inicio: patrimonio de USD 42.850 con un gráfico de un año.') },
+          { src: 'forma-a03', mobile: true, alt: t('Portfolio: $25,000 split into ETFs, bonds and stocks.', 'Cartera: USD 25.000 divididos en ETF, bonos y acciones.') },
+          { src: 'forma-a03b', mobile: true, alt: t('Asset detail: individual stocks over twelve months.', 'Detalle de un activo: acciones individuales en doce meses.') },
+          { src: 'forma-a06', mobile: true, alt: t('Insights: plain answers about your money.', 'Novedades: respuestas simples sobre tu dinero.') },
+        ],
       },
       {
         id: 'goals',
         title: t('Financial goals', 'Objetivos financieros'),
-        text: t('The signature screen. Goals are tied to real-life aspirations, like a place of your own, each with an original illustration, progress and a target date. They live inside Savings, so nothing is counted twice.', 'La pantalla insignia. Los objetivos se atan a deseos de la vida real, como un lugar propio, cada uno con una ilustración original, su avance y una fecha meta. Viven dentro de Ahorros, así nada se cuenta dos veces.'),
-        shot: { src: 'forma-goals', alt: t('Goals close-up: “Goals with a name, a date and a face.” next to a phone showing the goal “A place of my own”, $2,000 of $20,000 saved.', 'Detalle de objetivos: “Goals with a name, a date and a face.” junto a un teléfono con el objetivo “A place of my own”, USD 2.000 de 20.000 ahorrados.') },
+        text: t('The signature screen. Goals are tied to real-life aspirations, like a place of your own, each with an original illustration, progress and a target date. Creating one takes a name, an amount and a date.', 'La pantalla insignia. Los objetivos se atan a deseos de la vida real, como un lugar propio, cada uno con una ilustración original, su avance y una fecha meta. Crear uno lleva un nombre, un monto y una fecha.'),
+        video: 'forma-goals',
+        screens: [
+          { src: 'forma-a04', mobile: true, alt: t('Goals list: “Make room for what matters.”', 'Lista de objetivos: “Make room for what matters.”') },
+          { src: 'forma-a04b', mobile: true, alt: t('Goal detail: A place of my own, $2,000 of $20,000.', 'Detalle del objetivo: un lugar propio, USD 2.000 de 20.000.') },
+          { src: 'forma-a04c', mobile: true, alt: t('Creating a new goal: name, amount, date and illustration.', 'Crear un objetivo: nombre, monto, fecha e ilustración.') },
+          { src: 'forma-a04d', mobile: true, alt: t('Confirmation: “Your goal is in place.”', 'Confirmación: “Your goal is in place.”') },
+        ],
       },
       {
         id: 'simulator',
         title: t('Future simulator', 'Simulador de futuro'),
-        text: t('The same plan under four hypothetical annual returns, from −2% to 6%, with every assumption written out. These are illustrative projections, not predictions or guarantees, and none of the rates is recommended.', 'El mismo plan con cuatro rendimientos anuales hipotéticos, de −2% a 6%, con cada supuesto escrito. Son proyecciones ilustrativas, no pronósticos ni garantías, y ninguna tasa se recomienda.'),
-        shot: { src: 'forma-simulator', alt: t('Future simulator: “See a range, not a promise.” with the assumptions listed and four phones showing results for −2%, 0%, 3% and 6% a year.', 'Simulador: “See a range, not a promise.” con los supuestos listados y cuatro teléfonos con resultados para −2%, 0%, 3% y 6% anual.') },
-      },
-      {
-        id: 'journey',
-        title: t('The journey', 'El recorrido'),
-        text: t('Understand your money. Shape your goals. Visualize your future. Three steps that connect net worth, savings goals and scenarios.', 'Entendé tu dinero. Dale forma a tus objetivos. Visualizá tu futuro. Tres pasos que conectan patrimonio, objetivos de ahorro y escenarios.'),
-        shot: { src: 'forma-journey', alt: t('The journey on a dark green background: three phones for understanding your money, shaping your goals and visualizing your future.', 'El recorrido sobre fondo verde oscuro: tres teléfonos para entender tu dinero, dar forma a tus objetivos y visualizar tu futuro.') },
+        text: t('The same plan under four hypothetical annual returns, from −2% to 6%, with every assumption written out. These are illustrative projections, not predictions or guarantees.', 'El mismo plan con cuatro rendimientos anuales hipotéticos, de −2% a 6%, con cada supuesto escrito. Son proyecciones ilustrativas, no pronósticos ni garantías.'),
+        video: 'forma-simulator',
+        screens: [
+          { src: 'forma-a05', mobile: true, alt: t('Simulator at 6% a year: $67,358 in ten years.', 'Simulador al 6% anual: USD 67.358 en diez años.') },
+          { src: 'forma-a05c', mobile: true, alt: t('Simulator at 0%: $46,000, only what you put in.', 'Simulador al 0%: USD 46.000, solo lo que aportaste.') },
+          { src: 'forma-a05d', mobile: true, alt: t('Simulator at −2%: $40,839, an estimated loss.', 'Simulador al −2%: USD 40.839, una pérdida estimada.') },
+        ],
       },
       {
         id: 'system',
@@ -427,6 +459,7 @@ export const projects: Project[] = [
   {
     slug: 'cruz-roja',
     name: 'Cruz Roja México',
+    hidden: true,
     group: 'design',
     size: 'm',
     type: t('Product design · admin panel', 'Diseño de producto · panel de administración'),
@@ -447,6 +480,8 @@ export const projects: Project[] = [
     captured: '2026-12-10',
   },
 ];
+
+export const projects = all.filter((p) => !p.hidden);
 
 export const groups: Group[] = ['product', 'web', 'design'];
 

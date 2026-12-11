@@ -7,6 +7,7 @@ import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import TypeTile from './TypeTile.astro';
 import Scroller from './Scroller.astro';
+import PhoneVideo from './PhoneVideo.astro';
 import { hasShot } from '../lib/shots';
 interface Props { p: Project; locale: Locale }
 const { p, locale } = Astro.props;
@@ -63,10 +64,13 @@ const isFigma = p.group === 'design';
         </dl>
         <div class:list={['cs-actions', { 'cs-actions--empty': !p.link && !p.repo }]}>
           {p.link && <a class="btn btn--solid" href={p.link.url} target="_blank" rel="noopener">{c.linkTypes[p.link.type]} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>}
+          {p.links?.map((l) => <a class="btn btn--ghost" href={l.url} target="_blank" rel="noopener">{l.label[locale]} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>)}
           {p.repo && <a class="btn btn--ghost" href={p.repo} target="_blank" rel="noopener">{c.source} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>}
         </div>
         <div class="cs-cover" data-reveal>
-          {full && p.cover
+          {p.video
+            ? <div class="frame vcover" data-bp><PhoneVideo src={p.video} label={p.cover?.alt[locale] ?? p.name} eager /></div>
+            : full && p.cover
             ? <figure class="browser" data-bp>
                 <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{host}</span></div>
                 <div class="browser__view"><Scroller src={`${p.slug}-full`} alt={`${t.scroller.label} ${p.name}. ${p.cover.alt[locale]}`} locale={locale} mode="auto" sizes="100vw" eager /></div>
@@ -101,12 +105,19 @@ const isFigma = p.group === 'design';
           <h2 id={`${s.id}-h`}><span class="num">{pad(opening.length + i + 1)}</span>{s.title[locale]}</h2>
           <p>{s.text[locale]}</p>
         </div>
-        <figure class="story__fig" data-reveal>
-          <a class="frame" href={asset(`shots/${s.shot.src}-2400.webp`)} target="_blank" rel="noopener">
-            <Shot src={s.shot.src} alt={s.shot.alt[locale]} sizes="(min-width: 1400px) 1360px, 100vw" />
-          </a>
-          <figcaption><span>{s.title[locale]}</span><span class="story__open">{c.enlarge} <Icon name="arrow-ne" size={14} /><span class="sr-only"> ({t.a11y.external})</span></span></figcaption>
-        </figure>
+        {s.video ? (
+          <div class="flow" data-reveal>
+            <PhoneVideo src={s.video} label={s.title[locale]} />
+            {s.screens && <ul class="flow__screens">{s.screens.map((g) => <li><Shot src={g.src} alt={g.alt[locale]} mobile sizes="(min-width: 900px) 15vw, 40vw" /></li>)}</ul>}
+          </div>
+        ) : s.shot && (
+          <figure class="story__fig" data-reveal>
+            <a class="frame" href={asset(`shots/${s.shot.src}-2400.webp`)} target="_blank" rel="noopener">
+              <Shot src={s.shot.src} alt={s.shot.alt[locale]} sizes="(min-width: 1400px) 1360px, 100vw" />
+            </a>
+            <figcaption><span>{s.title[locale]}</span><a class="story__open" href={asset(`shots/${s.shot.src}-2400.webp`)} target="_blank" rel="noopener">{c.enlarge} <Icon name="arrow-ne" size={14} /><span class="sr-only"> ({t.a11y.external})</span></a></figcaption>
+          </figure>
+        )}
       </section>
     ))}
 

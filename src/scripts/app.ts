@@ -622,3 +622,11 @@ $$('[data-lightup]').forEach((el) => {
   addEventListener('resize', onScroll);
   update();
 });
+
+/* ---------- screen recordings: still for reduced motion, paused when off screen ---------- */
+const vids = $$<HTMLVideoElement>('video[data-autoplay]');
+if (reduced.matches) vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+else if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }));
+  vids.forEach((v) => io.observe(v));
+}

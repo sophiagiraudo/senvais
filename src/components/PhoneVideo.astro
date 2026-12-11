@@ -1,0 +1,12 @@
+---
+// Looping, muted screen recording of a phone prototype (public/video/<src>.webm|mp4, poster <src>.jpg).
+import { asset } from '../lib/paths';
+interface Props { src: string; label: string; eager?: boolean }
+const { src, label, eager = false } = Astro.props;
+---
+<div class="phone-video">
+  <video autoplay muted loop playsinline preload={eager ? 'auto' : 'metadata'} poster={asset(`video/${src}.jpg`)} width="390" height="844" aria-label={label} data-autoplay>
+    <source src={asset(`video/${src}.webm`)} type="video/webm" />
+    <source src={asset(`video/${src}.mp4`)} type="video/mp4" />
+  </video>
+</div>

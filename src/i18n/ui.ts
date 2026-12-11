@@ -162,7 +162,7 @@ const en = {
     languagesTitle: 'Languages',
     present: 'Present',
     experience: [
-      { role: 'WordPress Developer', org: 'Government of the Province of Córdoba', dates: 'Jul 2026 to now', text: 'Websites and landing pages for public campaigns and events. Contributing to the redesign of the government portal’s structure and navigation, so citizens find services faster.' },
+      { role: 'WordPress Developer', org: 'Government of the Province of Córdoba', dates: 'Jul 2026 to now', text: 'Websites and landing pages for public campaigns and events. Contributing to the redesign of the government portal’s structure and navigation, so every citizen has a clearer, friendlier experience when using public services.' },
       { role: 'Senior Web Designer / WordPress Developer', org: 'Grupo EON', dates: 'Nov 2022 to Nov 2026', text: 'Designed and built corporate websites, e-commerce sites and public portals, from requirements and information architecture to visual design, development, QA and delivery, coordinating up to five projects at a time.' },
       { role: 'Web Designer', org: 'Freelance', dates: 'Jul 2022 to now', text: 'Websites and product interfaces for local and international clients, owning requirements, scope, design and delivery.' },
     ],
@@ -395,7 +395,7 @@ const es: UI = {
     languagesTitle: 'Idiomas',
     present: 'Actualidad',
     experience: [
-      { role: 'Desarrolladora WordPress', org: 'Gobierno de la Provincia de Córdoba', dates: 'Jul 2026 a hoy', text: 'Sitios y landing pages para campañas y eventos públicos. Participo en el rediseño de la estructura y la navegación del portal del gobierno, para que la gente encuentre los trámites más rápido.' },
+      { role: 'Desarrolladora WordPress', org: 'Gobierno de la Provincia de Córdoba', dates: 'Jul 2026 a hoy', text: 'Sitios y landing pages para campañas y eventos públicos. Participo en el rediseño de la estructura y la navegación del portal del gobierno, para que cada ciudadano tenga una experiencia más clara, cercana y amable al usar los servicios públicos.' },
       { role: 'Diseñadora Web Senior / Desarrolladora WordPress', org: 'Grupo EON', dates: 'Nov 2022 a Nov 2026', text: 'Diseñé y desarrollé sitios corporativos, e-commerce y portales públicos: requisitos, arquitectura de información, diseño visual, desarrollo, QA y entrega, coordinando hasta cinco proyectos en paralelo.' },
       { role: 'Diseñadora Web', org: 'Freelance', dates: 'Jul 2022 a hoy', text: 'Sitios web e interfaces de producto para clientes locales e internacionales, a cargo de requisitos, alcance, diseño y entrega.' },
     ],

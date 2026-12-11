@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { ui, type Locale } from '../i18n/ui';
 import { projects, neighbours, type Project, type T } from '../data/projects';
-import { href } from '../lib/paths';
+import { href, asset } from '../lib/paths';
 import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import TypeTile from './TypeTile.astro';
@@ -16,9 +16,10 @@ const { index, prev, next } = neighbours(p.slug);
 const pad = (n: number) => String(n).padStart(2, '0');
 
 type Sec = { id: string; title: string; paras?: T[]; list?: T[]; note?: T };
+const story = p.story ?? [];
 const sections: Sec[] = [
   { id: 'overview', title: c.overview, paras: p.overview },
-  p.problem && { id: 'problem', title: c.problem, paras: p.problem },
+  p.problem && { id: 'problem', title: story.length ? c.vision : c.problem, paras: p.problem },
   p.audience && { id: 'audience', title: c.audience, paras: p.audience },
   p.features && { id: 'features', title: c.features, list: p.features },
   p.contributions && { id: 'contributions', title: c.contributions, list: p.contributions },
@@ -27,14 +28,18 @@ const sections: Sec[] = [
   p.limits && { id: 'limits', title: c.limits, list: p.limits },
   p.process && { id: 'process', title: c.process, paras: p.process },
 ].filter(Boolean) as Sec[];
+// a visual-first case study: the opening text, then one chapter per exported composition, then the notes
+const closing = story.length ? sections.filter((s) => s.id === 'limits' || s.id === 'process') : [];
+const opening = sections.filter((s) => !closing.includes(s));
+const toc = [...opening, ...story.map((s) => ({ id: s.id, title: s.title[locale] })), ...closing];
 
 const desktopShots = (p.gallery ?? []).filter((g) => !g.mobile);
 const mobileShots = (p.gallery ?? []).filter((g) => g.mobile);
 const capturedDate = p.captured ? new Date(p.captured + 'T12:00:00Z').toLocaleDateString(locale === 'es' ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
-const tag = p.link.type === 'prototype' ? t.work.protoTile : t.work.figmaTile;
+const tag = p.link?.type === 'prototype' ? t.work.protoTile : t.work.figmaTile;
 const full = hasShot(`${p.slug}-full`);
 const fullM = hasShot(`${p.slug}-full-m`);
-const host = new URL(p.link.url).host.replace(/^www\./, '');
+const host = p.link ? new URL(p.link.url).host.replace(/^www\./, '') : '';
 const isFigma = p.group === 'design';
 ---
 <Base locale={locale} title={p.name} description={p.summary[locale]} current="work">
@@ -56,8 +61,8 @@ const isFigma = p.group === 'design';
           {p.year && <div><dt>{c.year}</dt><dd class="num">{p.year}</dd></div>}
           <div class="wide"><dt>{c.tools}</dt><dd>{p.tools.join(', ')}</dd></div>
         </dl>
-        <div class="cs-actions">
-          <a class="btn btn--solid" href={p.link.url} target="_blank" rel="noopener">{c.linkTypes[p.link.type]} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>
+        <div class:list={['cs-actions', { 'cs-actions--empty': !p.link && !p.repo }]}>
+          {p.link && <a class="btn btn--solid" href={p.link.url} target="_blank" rel="noopener">{c.linkTypes[p.link.type]} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>}
           {p.repo && <a class="btn btn--ghost" href={p.repo} target="_blank" rel="noopener">{c.source} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">({t.a11y.external})</span></a>}
         </div>
         <div class="cs-cover" data-reveal>
@@ -76,10 +81,10 @@ const isFigma = p.group === 'design';
 
     <div class="wrap grid cs-body">
       <nav class="cs-toc" aria-label={p.name} data-toc>
-        <ol>{sections.map((s, i) => <li><a href={`#${s.id}`}><span class="num">{pad(i + 1)}</span>{s.title}</a></li>)}</ol>
+        <ol>{toc.map((s, i) => <li><a href={`#${s.id}`}><span class="num">{pad(i + 1)}</span>{s.title}</a></li>)}</ol>
       </nav>
       <div class="cs-content">
-        {sections.map((s, i) => (
+        {opening.map((s, i) => (
           <section class="cs-section" id={s.id} aria-labelledby={`${s.id}-h`}>
             <h2 id={`${s.id}-h`}><span class="num">{pad(i + 1)}</span>{s.title}</h2>
             {s.paras && <div class="prose">{s.paras.map((x) => <p>{x[locale]}</p>)}</div>}
@@ -89,6 +94,37 @@ const isFigma = p.group === 'design';
         ))}
       </div>
     </div>
+
+    {story.map((s, i) => (
+      <section class="wrap story" id={s.id} aria-labelledby={`${s.id}-h`}>
+        <div class="grid story__head">
+          <h2 id={`${s.id}-h`}><span class="num">{pad(opening.length + i + 1)}</span>{s.title[locale]}</h2>
+          <p>{s.text[locale]}</p>
+        </div>
+        <figure class="story__fig" data-reveal>
+          <a class="frame" href={asset(`shots/${s.shot.src}-2400.webp`)} target="_blank" rel="noopener">
+            <Shot src={s.shot.src} alt={s.shot.alt[locale]} sizes="(min-width: 1400px) 1360px, 100vw" />
+          </a>
+          <figcaption><span>{s.title[locale]}</span><span class="story__open">{c.enlarge} <Icon name="arrow-ne" size={14} /><span class="sr-only"> ({t.a11y.external})</span></span></figcaption>
+        </figure>
+      </section>
+    ))}
+
+    {closing.length > 0 && (
+      <div class="wrap grid cs-body cs-body--end">
+        <div class="cs-content">
+          {closing.map((s, i) => (
+            <section class="cs-section" id={s.id} aria-labelledby={`${s.id}-h`}>
+              <h2 id={`${s.id}-h`}><span class="num">{pad(opening.length + story.length + i + 1)}</span>{s.title}</h2>
+              {s.paras && <div class="prose">{s.paras.map((x) => <p>{x[locale]}</p>)}</div>}
+              {s.list && <ol class="cs-list">{s.list.map((x, j) => <li><span class="num">{pad(j + 1)}</span><span>{x[locale]}</span></li>)}</ol>}
+            </section>
+          ))}
+          <p class="cs-captured">{c.exported}</p>
+          {p.credit && <p class="cs-credit">{p.credit[locale]}</p>}
+        </div>
+      </div>
+    )}
 
     {(desktopShots.length > 0 || mobileShots.length > 0 || fullM) && (
       <section class="wrap" aria-labelledby="gallery-h">

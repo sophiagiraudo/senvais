@@ -11,7 +11,7 @@ All screenshots were captured with Playwright (Chromium, logged out) on **10 Dec
 | creacion-urbana, -2, -mobile | https://sophiagiraudo.github.io/creacion-urbana/ |
 | kairos, kairos-2, kairos-mobile | https://kairos.instawp.xyz/ |
 | searchmas, searchmas-2, searchmas-mobile | https://searchmas.ai/ |
-| peusso | Public Figma prototype link (first frame, cookie banner cropped) |
+| forma-* | Exported by Sofía's session from the private FORMA Figma file (Showcase frames, PNG 2x → WebP 800/1600/2400, 11 Dec 2026). The source file and its link are never published. |
 
 `public/og.png` and the favicon are original artwork made for this site (`scripts/og.mjs`).
 Fonts: Geist, Geist Mono (SIL OFL 1.1), Instrument Serif (SIL OFL 1.1), self-hosted via Fontsource.

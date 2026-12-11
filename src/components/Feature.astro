@@ -28,7 +28,7 @@ const full = hasShot(`${p.slug}-full`);
     <p class="feature__summary">{p.summary[locale]}</p>
     <div class="btn-row">
       <a class="btn btn--solid" href={href(locale, `work/${p.slug}/`)}>{t.work.viewCase} <Icon name="arrow" class="arrow" /><span class="sr-only">: {p.name}</span></a>
-      <a class="btn btn--ghost" href={p.link.url} target="_blank" rel="noopener">{t.work.openLive} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">: {p.name} ({t.a11y.external})</span></a>
+      {p.link && <a class="btn btn--ghost" href={p.link.url} target="_blank" rel="noopener">{t.work.openLive} <Icon name="arrow-ne" class="arrow arrow--ne" /><span class="sr-only">: {p.name} ({t.a11y.external})</span></a>}
     </div>
   </div>
 </article>

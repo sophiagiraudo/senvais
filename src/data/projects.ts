@@ -28,7 +28,8 @@ export interface Project {
   role: T;
   year?: string;
   tools: string[];
-  link: { url: string; type: LinkType };
+  /** public link; left out for work whose source must stay private */
+  link?: { url: string; type: LinkType };
   repo?: string;
   summary: T;
   cover?: Shot;
@@ -42,6 +43,9 @@ export interface Project {
   process?: T[];
   noScreens?: T;
   gallery?: Shot[];
+  /** visual-first case study: each chapter is a short text and one large exported composition */
+  story?: { id: string; title: T; text: T; shot: Shot }[];
+  credit?: T;
   captured?: string;
 }
 
@@ -345,6 +349,82 @@ export const projects: Project[] = [
     captured: '2026-12-10',
   },
   {
+    slug: 'forma',
+    name: 'FORMA',
+    group: 'design',
+    size: 'l',
+    type: t('Product design · mobile personal wealth concept', 'Diseño de producto · concepto mobile de finanzas personales'),
+    context: t('Independent product design concept · example data', 'Concepto de diseño de producto independiente · datos de ejemplo'),
+    role: t('Product design · Mobile UX/UI · Visual direction · Design system · Prototype', 'Diseño de producto · UX/UI mobile · Dirección visual · Sistema de diseño · Prototipo'),
+    year: '2026',
+    tools: ['Figma', 'Claude Code'],
+    summary: t(
+      'Financial wellbeing, reimagined: a mobile-first personal wealth concept that makes money feel clearer, calmer and more human.',
+      'El bienestar financiero, repensado: un concepto mobile de finanzas personales para que el dinero se sienta más claro, más sereno y más humano.',
+    ),
+    cover: { src: 'forma-hero', alt: t('FORMA on a forest-green background: the headline “Make wealth feel simple.” next to three phones showing net worth, a savings goal and the future simulator.', 'FORMA sobre fondo verde bosque: el título “Make wealth feel simple.” junto a tres teléfonos con el patrimonio, un objetivo de ahorro y el simulador.') },
+    overview: [
+      t(
+        'What if managing your money felt less like managing a spreadsheet and more like taking care of your future? FORMA explores a calmer, more human approach to personal finance through clear wealth visualization, meaningful savings goals and transparent future scenarios.',
+        '¿Y si ocuparte de tu dinero se pareciera menos a llenar una planilla y más a cuidar tu futuro? FORMA explora una forma más serena y humana de manejar las finanzas personales: el patrimonio explicado con claridad, objetivos de ahorro con sentido y escenarios futuros transparentes.',
+      ),
+      t(
+        'It is a financial wellbeing companion, not a wallet, a broker or an advisor. Every figure is example data, entered by hand; there is no bank connection.',
+        'Es un acompañante de bienestar financiero, no una billetera, un broker ni un asesor. Todas las cifras son datos de ejemplo, cargados a mano; no hay conexión con bancos.',
+      ),
+    ],
+    problem: [
+      t(
+        'Financial interfaces can feel overwhelming: balances live in different places, jargon gets in the way and projections feel abstract. People with modest savings and a first investment are often left unsure about their money.',
+        'Las interfaces financieras pueden abrumar: los saldos están en lugares distintos, la jerga estorba y las proyecciones se sienten abstractas. Quien tiene ahorros modestos y una primera inversión muchas veces queda con dudas sobre su dinero.',
+      ),
+      t(
+        'The design intention: borrow the warmth and editorial restraint of wellness and lifestyle design so planning feels approachable, while exact numbers, units and periods keep it trustworthy. It is a hypothesis to test, not a validated result.',
+        'La intención de diseño: tomar la calidez y la sobriedad editorial del diseño de bienestar y estilo de vida para que planificar se sienta accesible, mientras los números exactos, las unidades y los períodos le dan confianza. Es una hipótesis para probar, no un resultado validado.',
+      ),
+    ],
+    story: [
+      {
+        id: 'experiences',
+        title: t('Six core experiences', 'Seis experiencias principales'),
+        text: t('Onboarding, net worth, portfolio, goals, simulator and insights: six jobs in one calm system, with example data always labelled as such.', 'Bienvenida, patrimonio, cartera, objetivos, simulador y novedades: seis tareas en un mismo sistema sereno, con los datos de ejemplo siempre señalados como tales.'),
+        shot: { src: 'forma-experiences', alt: t('Six FORMA phone screens in a row: onboarding, home, portfolio, goals, simulator and insights, each with the question it answers.', 'Seis pantallas de FORMA en fila: bienvenida, inicio, cartera, objetivos, simulador y novedades, cada una con la pregunta que responde.') },
+      },
+      {
+        id: 'goals',
+        title: t('Financial goals', 'Objetivos financieros'),
+        text: t('The signature screen. Goals are tied to real-life aspirations, like a place of your own, each with an original illustration, progress and a target date. They live inside Savings, so nothing is counted twice.', 'La pantalla insignia. Los objetivos se atan a deseos de la vida real, como un lugar propio, cada uno con una ilustración original, su avance y una fecha meta. Viven dentro de Ahorros, así nada se cuenta dos veces.'),
+        shot: { src: 'forma-goals', alt: t('Goals close-up: “Goals with a name, a date and a face.” next to a phone showing the goal “A place of my own”, $2,000 of $20,000 saved.', 'Detalle de objetivos: “Goals with a name, a date and a face.” junto a un teléfono con el objetivo “A place of my own”, USD 2.000 de 20.000 ahorrados.') },
+      },
+      {
+        id: 'simulator',
+        title: t('Future simulator', 'Simulador de futuro'),
+        text: t('The same plan under four hypothetical annual returns, from −2% to 6%, with every assumption written out. These are illustrative projections, not predictions or guarantees, and none of the rates is recommended.', 'El mismo plan con cuatro rendimientos anuales hipotéticos, de −2% a 6%, con cada supuesto escrito. Son proyecciones ilustrativas, no pronósticos ni garantías, y ninguna tasa se recomienda.'),
+        shot: { src: 'forma-simulator', alt: t('Future simulator: “See a range, not a promise.” with the assumptions listed and four phones showing results for −2%, 0%, 3% and 6% a year.', 'Simulador: “See a range, not a promise.” con los supuestos listados y cuatro teléfonos con resultados para −2%, 0%, 3% y 6% anual.') },
+      },
+      {
+        id: 'journey',
+        title: t('The journey', 'El recorrido'),
+        text: t('Understand your money. Shape your goals. Visualize your future. Three steps that connect net worth, savings goals and scenarios.', 'Entendé tu dinero. Dale forma a tus objetivos. Visualizá tu futuro. Tres pasos que conectan patrimonio, objetivos de ahorro y escenarios.'),
+        shot: { src: 'forma-journey', alt: t('The journey on a dark green background: three phones for understanding your money, shaping your goals and visualizing your future.', 'El recorrido sobre fondo verde oscuro: tres teléfonos para entender tu dinero, dar forma a tus objetivos y visualizar tu futuro.') },
+      },
+      {
+        id: 'system',
+        title: t('Design system', 'Sistema de diseño'),
+        text: t('Quiet by default, precise when it counts: Instrument Serif for headlines, Inter for interface and numbers, a palette of ivory, sage, terracotta and forest green, original illustrations and reusable components, with text colour pairs designed for WCAG AA contrast.', 'Sereno por defecto, preciso cuando importa: Instrument Serif para títulos, Inter para interfaz y números, una paleta de marfil, salvia, terracota y verde bosque, ilustraciones originales y componentes reutilizables, con pares de color de texto pensados para contraste WCAG AA.'),
+        shot: { src: 'forma-design-system', alt: t('Design system overview: colour palette, the two typefaces and a panel of buttons, chips, a slider, goal cards and the tab bar.', 'Resumen del sistema de diseño: paleta de colores, las dos tipografías y un panel con botones, chips, un deslizador, tarjetas de objetivos y la barra de pestañas.') },
+      },
+    ],
+    limits: [
+      t('An independent design concept, not a real product: no interviews, user testing, metrics, clients or launch are claimed.', 'Un concepto de diseño independiente, no un producto real: no se afirman entrevistas, pruebas con usuarios, métricas, clientes ni lanzamiento.'),
+      t('All figures are fictional example data and not financial advice. The AI assistant shown in Insights is conceptual: its answers are simulated.', 'Todas las cifras son datos ficticios de ejemplo y no son asesoramiento financiero. El asistente con IA que aparece en Novedades es conceptual: sus respuestas son simuladas.'),
+    ],
+    process: [
+      t('An AI-assisted design concept. I wrote the brief, defined the product positioning and art direction, and directed and reviewed every iteration; the Figma file, with its screens, components and prototype, was built with an AI assistant (Claude Code) working in Figma.', 'Un concepto de diseño asistido por IA. Escribí el brief, definí el posicionamiento del producto y la dirección de arte, y dirigí y revisé cada iteración; el archivo de Figma, con sus pantallas, componentes y prototipo, se construyó con un asistente de IA (Claude Code) trabajando en Figma.'),
+    ],
+    credit: t('Independent product design concept · 2026 · Sofía Giraudo / SENVAIS Studio', 'Concepto de diseño de producto independiente · 2026 · Sofía Giraudo / SENVAIS Studio'),
+  },
+  {
     slug: 'cruz-roja',
     name: 'Cruz Roja México',
     group: 'design',
@@ -365,27 +445,6 @@ export const projects: Project[] = [
       { src: 'cruz-roja-detail', alt: t('Emergency form: reason, priority, injuries and location, with an incoming call banner.', 'Formulario de emergencia: motivo, prioridad, lesionados y ubicación, con un aviso de llamada entrante.'), caption: t('Emergency form during a call.', 'Formulario de emergencia durante una llamada.') },
     ],
     captured: '2026-12-10',
-  },
-  {
-    slug: 'peusso',
-    name: 'Peusso',
-    group: 'design',
-    size: 'm',
-    type: t('Interactive prototype · e-commerce', 'Prototipo interactivo · e-commerce'),
-    context: t('Professional work', 'Trabajo profesional'),
-    role: t('Interface design and prototyping in Figma', 'Diseño de interfaz y prototipo en Figma'),
-    tools: ['Figma'],
-    link: { url: 'https://www.figma.com/proto/RQt0Kriq2KO31qH5D1iRLE/Peusso---Home?node-id=0-1&t=vFw3zuhB6XFeB9Qs-1', type: 'prototype' },
-    summary: t('A clickable prototype of the home page for Peusso, an electrical and lighting retailer.', 'Un prototipo navegable de la página de inicio de Peusso, una casa de electricidad e iluminación.'),
-    cover: { src: 'peusso', alt: t('Peusso home page prototype: search bar, category menu and a promotional banner offering 12 interest-free instalments.', 'Prototipo del inicio de Peusso: buscador, menú de categorías y un banner de 12 cuotas sin interés.') },
-    overview: [
-      t('An online-store home page for Peusso (“Energía en expansión desde 1942”), built as an interactive Figma prototype with eight screens you can click through.', 'La página de inicio de una tienda online para Peusso (“Energía en expansión desde 1942”), hecha como prototipo interactivo en Figma con ocho pantallas navegables.'),
-    ],
-    features: [
-      t('Product search, account and cart always in reach at the top.', 'Buscador, cuenta y carrito siempre a mano arriba.'),
-      t('Category navigation for electricity, lighting and outlet.', 'Navegación por categorías: electricidad, iluminación y outlet.'),
-      t('A promotional carousel, a row of purchase benefits (instalments, shipping, payment methods, support) and best sellers by category.', 'Un carrusel de promociones, una fila de beneficios (cuotas, envíos, medios de pago, atención) y los más vendidos por categoría.'),
-    ],
   },
 ];
 

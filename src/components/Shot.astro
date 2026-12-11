@@ -3,15 +3,18 @@
 import sharp from 'sharp';
 import path from 'node:path';
 import { asset } from '../lib/paths';
+import { hasShot } from '../lib/shots';
 interface Props { src: string; alt: string; mobile?: boolean; sizes?: string; eager?: boolean; class?: string }
 const { src, alt, mobile = false, sizes = '(min-width: 768px) 60vw, 100vw', eager = false, class: cls } = Astro.props;
+// a 2400w version, when there is one, keeps small type sharp on large and high-density screens
+const xl = !mobile && hasShot(`${src}-2400`);
 const [small, large] = mobile ? [400, 780] : [800, 1600];
 const meta = await sharp(path.join(process.cwd(), 'public/shots', `${src}-${small}.webp`)).metadata();
 ---
 <img
   class={cls}
   src={asset(`shots/${src}-${small}.webp`)}
-  srcset={`${asset(`shots/${src}-${small}.webp`)} ${small}w, ${asset(`shots/${src}-${large}.webp`)} ${large}w`}
+  srcset={`${asset(`shots/${src}-${small}.webp`)} ${small}w, ${asset(`shots/${src}-${large}.webp`)} ${large}w${xl ? `, ${asset(`shots/${src}-2400.webp`)} 2400w` : ''}`}
   sizes={sizes}
   width={meta.width}
   height={meta.height}

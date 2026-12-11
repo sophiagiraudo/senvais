@@ -12,17 +12,17 @@ interface Props { p: Project; locale: Locale; i?: number }
 const { p, locale, i = 0 } = Astro.props;
 const t = ui[locale];
 const n = String(projects.indexOf(p) + 1).padStart(2, '0');
-const tag = p.link.type === 'prototype' ? t.work.protoTile : p.link.type === 'figma' ? t.work.figmaTile : t.work.siteTile;
+const tag = p.link?.type === 'prototype' ? t.work.protoTile : p.link?.type === 'figma' ? t.work.figmaTile : t.work.siteTile;
 const sizes = p.size === 'm' ? '(min-width: 768px) 33vw, 100vw' : '(min-width: 768px) 58vw, 100vw';
-// Product design and most client sites show their name in type; only these two show their screens,
-// and they are spaced out in the list so pictures and type alternate.
-const pictured = ['creacion-urbana', 'congenia'].includes(p.slug);
+// Most projects show their name in type; these show their screens (FORMA its own presentation image),
+// spaced out in the list so pictures and type alternate.
+const pictured = ['creacion-urbana', 'congenia', 'forma'].includes(p.slug);
 // type tiles take turns between three tones
-const tones = { sahade: 'ink', kairos: 'waves', searchmas: 'glow', 'cruz-roja': 'waves', peusso: 'ink' } as const;
+const tones = { sahade: 'ink', kairos: 'waves', searchmas: 'glow', 'cruz-roja': 'waves' } as const;
 const tone = tones[p.slug as keyof typeof tones] ?? (['ink', 'waves', 'glow'] as const)[projects.indexOf(p) % 3];
 const full = pictured && p.scroll && hasShot(`${p.slug}-full`);
 ---
-<a class={`tile tile--${p.size}`} href={href(locale, `work/${p.slug}/`)} data-reveal="wipe" style={`--d:${(i % 3) * 110}ms`}>
+<a class:list={['tile', `tile--${p.size}`, { 'tile--pic': pictured }]} href={href(locale, `work/${p.slug}/`)} data-reveal="wipe" style={`--d:${(i % 3) * 110}ms`}>
   <div class="frame">
     {full && p.cover
       ? <Scroller src={`${p.slug}-full`} alt={p.cover.alt[locale]} locale={locale} sizes={sizes} />

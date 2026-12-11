@@ -48,6 +48,7 @@ export interface Project {
   story?: { id: string; title: T; text: T; shot?: Shot; video?: string; screens?: Shot[] }[];
   /** phone screen recording used as the cover (public/video/<video>.*) */
   video?: string;
+  teaser?: string;
   /** extra public links shown next to the main one */
   links?: { url: string; label: T }[];
   /** kept in the data but not shown on the site for now */
@@ -368,6 +369,7 @@ const all: Project[] = [
     link: { url: 'https://www.figma.com/proto/YQAov1gDAVQSAN8jTDwh94/FORMA-%E2%80%94-Personal-Wealth-%7C-Product-Design?node-id=1-2792&starting-point-node-id=1%3A2792&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1', type: 'prototype' },
     links: [{ url: 'https://www.figma.com/proto/YQAov1gDAVQSAN8jTDwh94/FORMA-%E2%80%94-Personal-Wealth-%7C-Product-Design?node-id=1-4281&scaling=scale-down-width&content-scaling=fixed&page-id=1%3A16', label: t('See the presentation', 'Ver la presentación') }],
     video: 'forma-onboarding',
+    teaser: 'forma-teaser',
     summary: t(
       'Financial wellbeing, reimagined: a mobile-first personal wealth concept that makes money feel clearer, calmer and more human.',
       'El bienestar financiero, repensado: un concepto mobile de finanzas personales para que el dinero se sienta más claro, más sereno y más humano.',

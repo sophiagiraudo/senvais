@@ -3,7 +3,7 @@
 import type { Project } from '../data/projects';
 import { projects } from '../data/projects';
 import { ui, type Locale } from '../i18n/ui';
-import { href } from '../lib/paths';
+import { href, asset } from '../lib/paths';
 import Shot from './Shot.astro';
 import Scroller from './Scroller.astro';
 import { hasShot } from '../lib/shots';
@@ -18,7 +18,8 @@ const full = hasShot(`${p.slug}-full`);
 ---
 <article class:list={['grid feature', { 'feature--flip': flip }]}>
   <a class="frame frame--16x10 feature__media" href={href(locale, `work/${p.slug}/`)} tabindex="-1" aria-hidden="true" data-reveal="wipe" data-bp>
-    {p.video ? <div class="vcover"><PhoneVideo src={p.video} label="" /></div>
+    {p.teaser ? <video class="teaser" autoplay muted loop playsinline preload="metadata" poster={asset(`video/${p.teaser}.jpg`)} data-autoplay><source src={asset(`video/${p.teaser}.webm`)} type="video/webm" /><source src={asset(`video/${p.teaser}.mp4`)} type="video/mp4" /></video>
+      : p.video ? <div class="vcover"><PhoneVideo src={p.video} label="" /></div>
       : full ? <Scroller src={`${p.slug}-full`} alt="" locale={locale} sizes="(min-width: 900px) 66vw, 100vw" />
       : p.cover && <Shot src={p.cover.src} alt="" sizes="(min-width: 900px) 66vw, 100vw" />}
     <span class="frame__badge">{p.link?.type === 'prototype' ? t.work.protoTile : t.nav.lab} · {p.year}</span>

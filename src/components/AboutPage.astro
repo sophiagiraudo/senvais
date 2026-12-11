@@ -46,6 +46,7 @@ const a = t.about;
       </section>
     </div>
     <aside class="about-side" aria-labelledby="hire-title">
+      <figure class="about-photo"><img src={asset("img/sofia-900.webp")} srcset={`${asset("img/sofia-480.webp")} 480w, ${asset("img/sofia-900.webp")} 900w`} sizes="(min-width: 1000px) 30vw, 340px" width="900" height="1200" alt={locale === "es" ? "Retrato de Sofía Giraudo" : "Portrait of Sofía Giraudo"} loading="eager" /></figure>
       <div class="hire" data-bp>
         <h2 id="hire-title">{a.recruiters}</h2>
         <p>{a.recruitersText}</p>

@@ -151,6 +151,8 @@ const en = {
       'I’m particularly interested in the intersection of design, engineering and artificial intelligence: how emerging technologies can help us build *more intelligent, accessible and trustworthy* digital experiences.',
     studioNote:
       'SENVAIS is an independent design studio and innovation lab founded by Sofía Giraudo, exploring the intersection of design, engineering and emerging technologies. Work done for employers and clients is shown with its original context.',
+    aboutNote:
+      '{logo} is my independent design studio and innovation lab, where I experiment with new ideas, develop digital products and explore what human-centered technology can do. I believe design is not just about how something looks, but about how it works, what it solves and what it makes possible. Work done for employers and clients is shown with its original context.',
     labNote:
       'Through SENVAIS, I experiment with new ideas, develop digital products and explore the possibilities of human-centered technology. I believe design is not just about how something looks, but about how it works, what it solves and what it makes possible.',
     aiTitle: 'How I work with AI',
@@ -384,6 +386,8 @@ const es: UI = {
       'Me interesa especialmente el cruce entre diseño, ingeniería e inteligencia artificial: cómo las tecnologías emergentes pueden ayudarnos a crear experiencias digitales *más inteligentes, accesibles y confiables.*',
     studioNote:
       'SENVAIS es un estudio de diseño independiente y laboratorio de innovación fundado por Sofía Giraudo, que explora el cruce entre diseño, ingeniería y tecnologías emergentes. Los trabajos para empleadores y clientes se muestran con su contexto original.',
+    aboutNote:
+      '{logo} es mi estudio de diseño independiente y laboratorio de innovación: ahí pruebo ideas nuevas, desarrollo productos digitales y exploro lo que puede hacer la tecnología centrada en las personas. Creo que el diseño no se trata solo de cómo se ve algo, sino de cómo funciona, qué resuelve y qué hace posible. Los trabajos para empleadores y clientes se muestran con su contexto original.',
     labNote:
       'En SENVAIS pruebo ideas nuevas, desarrollo productos digitales y exploro lo que puede hacer la tecnología centrada en las personas. Creo que el diseño no se trata solo de cómo se ve algo, sino de cómo funciona, qué resuelve y qué hace posible.',
     aiTitle: 'Cómo trabajo con IA',

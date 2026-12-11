@@ -718,8 +718,8 @@ a:hover .type-tile--waves .type-tile__tag { background: #0d0d0c; border-color: #
 }
 
 /* ---------- page header (inner pages) ---------- */
-.phead { padding-top: calc(var(--header-h) + clamp(3rem, 9vh, 7rem)); padding-bottom: clamp(3rem, 6vw, 5rem); }
-.phead__grid { row-gap: 1.5rem; }
+.phead { padding-top: calc(var(--header-h) + clamp(3rem, 9vh, 7rem)); padding-bottom: clamp(1.5rem, 3vw, 3rem); }
+.phead__grid { row-gap: 1rem; }
 .phead__label { grid-column: 1 / -1; }
 .phead__title { grid-column: 1 / -1; }
 .phead__intro { grid-column: 1 / -1; }
@@ -1113,3 +1113,8 @@ a:hover .round-arrow, .zoom__cta:hover .round-arrow, .btn--solid:hover, .hname[d
 /* the brand's dot is a small square, not a round period */
 .brand .dot, .wm .dot { position: relative; color: transparent; }
 .brand .dot::after, .wm .dot::after { content: ''; position: absolute; left: 0.06em; bottom: 0.02em; width: 0.17em; height: 0.17em; background: var(--accent); }
+@media (min-width: 600px) and (max-width: 999px) {
+  .about-side { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+  .about-side > .about-photo { margin: 0; }
+}
+.brand--inline { font-size: 1.12em; vertical-align: baseline; }

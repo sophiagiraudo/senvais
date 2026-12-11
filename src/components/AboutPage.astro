@@ -16,8 +16,7 @@ const words = (str: string) => str.split(/\s+/).filter(Boolean);
     <div class="about-main">
       <div class="block">
         <p class="founder__quote founder__quote--long" data-bp data-lightup>{a.interest.split('*').map((part, i) => words(part).map((w) => <Fragment><span class:list={['lw', { 'lw--hi': i % 2 }]}>{w}</span>{' '}</Fragment>))}</p>
-        <p style="margin-top:1.5rem;max-width:60ch" data-reveal>{a.labNote}</p>
-        <p class="muted" style="margin-top:1rem;max-width:60ch" data-reveal>{a.studioNote}</p>
+        <p style="margin-top:1.5rem;max-width:60ch" data-reveal>{a.aboutNote.split('{logo}').map((part, i) => <Fragment>{i > 0 && <span class="brand brand--inline">senvais<span class="dot">.</span></span>}{part}</Fragment>)}</p>
       </div>
       <section class="block" aria-labelledby="ai">
         <h2 id="ai" class="about-h" data-reveal>{a.aiTitle}</h2>
